@@ -1,0 +1,28 @@
+[
+ {
+  "ruleId": "rules-of-node-connectivity-26-bificj",
+  "ruleLeft": ",\\Bb{if(i \\Pc j)}{,\\Bb{if(m \\Pu)}{,\\Tc c_1,}{,\\Tc c_2,},}{,\\Bb{if(m \\Pu)}{,\\Tc c_3,}{,\\Tc c_4,},},",
+  "ruleRight": ",\\Bb{if(m \\Pu)}{,\\Bb{if(i \\Pc j)}{,\\Tc c_1,}{,\\Tc c_3,},}{,\\Bb{if(i \\Pc j)}{,\\Tc c_2,}{,\\Tc c_4,},},",
+  "stepLeft": ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{i \\Pu}{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, i \\Od s_2, }{, i \\Od s_1, t_1 \\Os, i \\Od s_2, }, }{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }{, i \\Od s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+  "stepRight": ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Bb{i \\Pu}{, \\Ot s_1, t_1 \\Os, i \\Od s_2, }{, \\Ot s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, \\Bb{i \\Pu}{, i \\Od s_1, t_1 \\Os, i \\Od s_2, }{, i \\Od s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+  "bindings": {
+   "c_1": "\\Ot s_1,t_1 \\Os,i \\Od s_2",
+   "c_3": "i \\Od s_1,t_1 \\Os,i \\Od s_2",
+   "c_2": "\\Ot s_1,t_1 \\Os,i \\Ob t_2,\\Bb{t_2 \\Pc j}{,\\Ot s_2,}{,i \\Od s_2,},t_2 \\Os",
+   "c_4": "i \\Od s_1,t_1 \\Os,i \\Ob t_2,\\Bb{t_2 \\Pc j}{,\\Ot s_2,}{,i \\Od s_2,},t_2 \\Os"
+  }
+ },
+ {
+  "ruleId": "rules-of-node-connectivity-26-bificj",
+  "ruleLeft": ",\\Bb{if(i \\Pc j)}{,\\Bb{if(m \\Pu)}{,\\Tc c_1,}{,\\Tc c_2,},}{,\\Bb{if(m \\Pu)}{,\\Tc c_3,}{,\\Tc c_4,},},",
+  "ruleRight": ",\\Bb{if(m \\Pu)}{,\\Bb{if(i \\Pc j)}{,\\Tc c_1,}{,\\Tc c_3,},}{,\\Bb{if(i \\Pc j)}{,\\Tc c_2,}{,\\Tc c_4,},},",
+  "stepLeft": ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Bb{s_1 \\Pu}{, \\Ot s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, \\Bb{s_1 \\Pu}{, i \\Od s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+  "stepRight": ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{s_1 \\Pu}{, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }, }{, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }{, i \\Od s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+  "bindings": {
+   "c_1": "\\Ot s_2,t_2 \\Os,s_2 \\Os,s_1 \\Os,\\Tc c_1",
+   "c_2": "\\Ot s_2,t_2 \\Os,\\Bb{s_2 \\Pu}{,s_2 \\Os,s_1 \\Os,\\Tc c_3,}{,s_2 \\Os,s_1 \\Os,\\Tc c_2,}",
+   "c_3": "i \\Od s_2,t_2 \\Os,s_2 \\Os,s_1 \\Os,\\Tc c_1",
+   "c_4": "i \\Od s_2,t_2 \\Os,\\Bb{s_2 \\Pu}{,s_2 \\Os,s_1 \\Os,\\Tc c_3,}{,s_2 \\Os,s_1 \\Os,\\Tc c_2,}"
+  }
+ }
+]

@@ -1,0 +1,58 @@
+{
+ "13": [
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_2 \\nPu, j_2 \\nPu, i_1 \\On, j_1 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_2 \\nPu, i_1 \\On, j_2 \\nPu, j_1 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, i_2 \\nPu, j_2 \\nPu, j_1 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, i_2 \\nPu, j_1 \\On, j_2 \\nPu, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\nPu, j_2 \\nPu, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\nPu, Rc(i_1;j_1), j_2 \\nPu, Rc(i_2;j_2),},"
+ ],
+ "15": [
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\nPu, Rc(i_1;j_1), j_2 \\nPu, i_2 \\On, j_2 \\On, Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\nPu, j_2 \\nPu, Rc(i_1;j_1), i_2 \\On, j_2 \\On, Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\nPu, j_2 \\nPu, i_2 \\On, Rc(i_1;j_1), j_2 \\On, Rc(i_2;j_2),},"
+ ],
+ "16": [
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, i_2 \\nPu, j_1 \\On, j_2 \\nPu, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_2 \\nPu, i_1 \\On, j_1 \\On, j_2 \\nPu, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, i_2 \\nPu, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, j_2 \\nPu, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_2 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, j_2 \\nPu, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_2 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_2 \\nPu, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_2 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, j_2 \\nPu, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_2 \\nPu, i_1 \\Ps i_2, j_2 \\nPu, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},"
+ ],
+ "17": [
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_2 \\nPu, i_1 \\Ps i_2, j_2 \\nPu, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, i_2 \\nPu, j_2 \\nPu, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, i_1 \\nPu, j_2 \\nPu, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2, j_2 \\nPu, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2, j_1 \\nPu, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, j_1 \\nPu, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, i_1 \\nPu, j_1 \\Ps j_2,}{, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\nPu, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},"
+ ],
+ "18": [
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\nPu, j_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, j_1 \\nPu, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\nPu, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", \\In \\Ps i_1, i_1 \\nPu, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\Ps i_2, j_1 \\Ps j_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},"
+ ],
+ "19": [
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, j_1 \\Ps j_2, i_1 \\Ps i_2, i_1 \\On, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, j_1 \\Ps j_2, i_1 \\On, i_1 \\Ps i_2, j_1 \\On, i_2 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, j_1 \\Ps j_2, i_1 \\On, i_1 \\Ps i_2, i_2 \\On, j_1 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, j_1 \\Ps j_2, i_1 \\On, i_2 \\On, i_1 \\Ps i_2, j_1 \\On, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, j_1 \\Ps j_2, i_1 \\On, i_2 \\On, j_1 \\On, i_1 \\Ps i_2, j_2 \\On, Rc(i_1;j_1), Rc(i_2;j_2),},"
+ ],
+ "20": [
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, j_1 \\Ps j_2, i_2 \\On, j_1 \\On, j_2 \\On, i_1 \\Ps i_2, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, i_2 \\On, j_1 \\Ps j_2, j_1 \\On, j_2 \\On, i_1 \\Ps i_2, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, i_2 \\On, j_1 \\On, j_1 \\Ps j_2, j_2 \\On, i_1 \\Ps i_2, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\In \\Ps i_1, \\Bb{if(j_1 \\Pu)}{, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, i_2 \\On, j_1 \\On, j_2 \\On, j_1 \\Ps j_2, i_1 \\Ps i_2, Rc(i_1;j_1), Rc(i_2;j_2),},"
+ ],
+ "21": [
+  ", i_1 \\nPu, \\Bb{if(j_1 \\Pu)}{, \\In \\Ps i_1, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, \\In \\Ps i_1, i_1 \\On, i_2 \\On, j_1 \\On, j_2 \\On, i_1 \\Ps i_2, j_1 \\Ps j_2, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\Bb{if(j_1 \\Pu)}{, \\In \\Ps i_1, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, \\In \\Pn i_1, i_2 \\On, j_1 \\On, j_2 \\On, i_1 \\Ps i_2, j_1 \\Ps j_2, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\Bb{if(j_1 \\Pu)}{, \\In \\Ps i_1, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, i_2 \\On, \\In \\Pn i_1, j_1 \\On, j_2 \\On, i_1 \\Ps i_2, j_1 \\Ps j_2, Rc(i_1;j_1), Rc(i_2;j_2),},",
+  ", i_1 \\nPu, \\Bb{if(j_1 \\Pu)}{, \\In \\Ps i_1, i_1 \\Ps i_2, j_1 \\Ps j_2,}{, i_1 \\On, i_2 \\On, j_1 \\On, \\In \\Pn i_1, j_2 \\On, i_1 \\Ps i_2, j_1 \\Ps j_2, Rc(i_1;j_1), Rc(i_2;j_2),},"
+ ]
+}

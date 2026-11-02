@@ -1,9 +1,5 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import {
-  fromOperatorFirst,
-  markOperatorFirst,
-  type ExpressionParseMode,
-} from '@engine/inferenceRules/operatorFirst';
+import React, { createContext, useContext, useMemo } from 'react';
+import type { ExpressionParseMode } from '@engine/inferenceRules/operatorFirst';
 
 export type { ExpressionParseMode };
 
@@ -20,36 +16,21 @@ interface ExpressionParseContextValue {
 
 const ExpressionParseContext = createContext<ExpressionParseContextValue | null>(null);
 
-const STORAGE_KEY = 'expression-parse-mode';
+const identity = (expr: string) => expr;
+const noopSetMode = (_mode: ExpressionParseMode) => {};
 
+/** Always book/normal order (operator-first disabled). */
 export const ExpressionParseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [mode, setModeState] = useState<ExpressionParseMode>(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) === 'operator-first' ? 'operator-first' : 'normal';
-    } catch {
-      return 'normal';
-    }
-  });
-
-  const setMode = useCallback((next: ExpressionParseMode) => {
-    setModeState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const value = useMemo<ExpressionParseContextValue>(() => {
-    const operatorFirst = mode === 'operator-first';
-    return {
-      mode,
-      setMode,
-      prepare: (expr) => (operatorFirst ? markOperatorFirst(expr) : expr),
-      display: (expr) => (operatorFirst ? fromOperatorFirst(expr) : expr),
-      toBook: (expr) => (operatorFirst ? fromOperatorFirst(expr) : expr),
-    };
-  }, [mode, setMode]);
+  const value = useMemo<ExpressionParseContextValue>(
+    () => ({
+      mode: 'normal',
+      setMode: noopSetMode,
+      prepare: identity,
+      display: identity,
+      toBook: identity,
+    }),
+    []
+  );
 
   return <ExpressionParseContext.Provider value={value}>{children}</ExpressionParseContext.Provider>;
 };
@@ -59,10 +40,10 @@ export function useExpressionParseMode(): ExpressionParseContextValue {
   if (!ctx) {
     return {
       mode: 'normal',
-      setMode: () => {},
-      prepare: (expr) => expr,
-      display: (expr) => expr,
-      toBook: (expr) => expr,
+      setMode: noopSetMode,
+      prepare: identity,
+      display: identity,
+      toBook: identity,
     };
   }
   return ctx;

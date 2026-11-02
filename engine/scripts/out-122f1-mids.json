@@ -1,0 +1,110 @@
+{
+ "45->46": {
+  "libOnly": true,
+  "hops": [
+   "theorems-of-node-null-comparison-50-bifiu",
+   "theorems-of-node-null-comparison-51-bifiu"
+  ],
+  "mids": [
+   ", \\Bb{i \\Pu}{, i \\Od s_1, i \\Od s_2, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, \\Bb{i \\Pu}{, i \\Od s_1, i \\Od s_2, }{, i \\Od s_1, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, \\Bb{i \\Pu}{, i \\Od s_1, i \\Od s_2, }{, i \\Od s_1, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, \\Bb{i \\Pu}{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Od s_2, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },"
+  ]
+ },
+ "47->48 (with binding)": {
+  "libOnly": true,
+  "hops": [
+   "theorems-of-node-null-comparison-11-mbnlbif",
+   "equiv-code-dist",
+   "equiv-code-dist",
+   "rules-of-node-connectivity-26-bificj",
+   "theorems-of-node-null-comparison-7-tmlbifi",
+   "theorems-of-node-null-comparison-10-mdnlbif",
+   "theorems-of-node-null-comparison-12-mslbifi",
+   "theorems-of-node-null-comparison-12-mslbifi",
+   "equiv-code-dist"
+  ],
+  "mids": [
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, \\Bb{i \\Pu}{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Od s_2, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{i \\Pu}{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Od s_2, }{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{i \\Pu}{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, i \\Od s_2, }{, i \\Od s_1, t_1 \\Os, i \\Od s_2, }, }{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{i \\Pu}{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, i \\Od s_2, }{, i \\Od s_1, t_1 \\Os, i \\Od s_2, }, }{, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }{, i \\Od s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Bb{i \\Pu}{, \\Ot s_1, t_1 \\Os, i \\Od s_2, }{, \\Ot s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, \\Bb{i \\Pu}{, i \\Od s_1, t_1 \\Os, i \\Od s_2, }{, i \\Od s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, \\Bb{i \\Pu}{, t_1 \\Os, i \\Od s_2, }{, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, \\Bb{i \\Pu}{, i \\Od s_1, t_1 \\Os, i \\Od s_2, }{, i \\Od s_1, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, \\Bb{i \\Pu}{, t_1 \\Os, i \\Od s_2, }{, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Od s_1, \\Bb{i \\Pu}{, t_1 \\Os, i \\Od s_2, }{, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Od s_1, \\Bb{i \\Pu}{, t_1 \\Os, i \\Od s_2, }{, t_1 \\Os, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, t_1 \\Os, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Od s_1, t_1 \\Os, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },"
+  ]
+ },
+ "49->50": {
+  "libOnly": true,
+  "hops": [
+   "equiv-code-dist",
+   "theorems-of-node-null-comparison-10-mdnlbif",
+   "theorems-of-node-null-comparison-12-mslbifi",
+   "equiv-code-dist",
+   "theorems-of-node-null-comparison-7-tmlbifi",
+   "theorems-of-node-null-comparison-10-mdnlbif",
+   "rules-of-node-connectivity-26-bificj",
+   "theorems-of-node-null-comparison-11-mbnlbif",
+   "equiv-code-dist",
+   "equiv-code-dist",
+   "theorems-of-node-null-comparison-15-bifiu",
+   "equiv-code-dist",
+   "equiv-code-dist"
+  ],
+  "mids": [
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, i \\Od s_2, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, \\Bb{s_1 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, \\Bb{s_1 \\Pu}{, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, \\Bb{s_1 \\Pu}{, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Od s_2, \\Bb{s_1 \\Pu}{, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Bb{s_1 \\Pu}{, \\Ot s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Od s_2, \\Bb{s_1 \\Pu}{, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Bb{s_1 \\Pu}{, \\Ot s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, \\Bb{s_1 \\Pu}{, i \\Od s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, i \\Ob t_2, \\Bb{s_1 \\Pu}{, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }, }{, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }{, i \\Od s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, \\Bb{s_1 \\Pu}{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }{, i \\Od s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, \\Bb{s_1 \\Pu}{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }{, i \\Od s_2, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{i \\Pu}{, \\Bb{s_1 \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, }{, \\Bb{s_1 \\Pu}{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, i \\Od s_2, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, s_2 \\Os, s_1 \\Os, \\Tc c_1, }, }{, \\Bb{i \\Pu}{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, s_2 \\Os, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },"
+  ]
+ },
+ "51->52": {
+  "libOnly": true,
+  "hops": [
+   "create-id",
+   "swap-release-release",
+   "equiv-code-dist",
+   "create-temp",
+   "create-id",
+   "rules-of-node-connectivity-9-sificj",
+   "create-subnode",
+   "theorems-of-node-null-comparison-4-sifiu"
+  ],
+  "mids": [
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, i \\Od s_2, s_2 \\Os, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, s_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, s_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, s_2 \\Os, t_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, s_2 \\Os, }{, i \\Od s_2, s_2 \\Os, }, t_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, , }{, i \\Od s_2, s_2 \\Os, }, t_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, , }{, , }, t_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, i \\Ob t_2, t_2 \\Os, }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, \\Bb{i \\Pu}{, , }{, , }, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },"
+  ]
+ },
+ "52->53": {
+  "libOnly": true,
+  "hops": [
+   "rules-of-relationship-of-subnode-0-lbifibj",
+   "rules-of-relationship-of-subnode-19-mslbifi"
+  ],
+  "mids": [
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pu}{, i \\Od s_2, }{, i \\Ob t_2, \\Bb{t_2 \\Pc j}{, \\Ot s_2, }{, i \\Od s_2, }, t_2 \\Os, }, \\Bb{s_2 \\Pu}{, s_2 \\Os, s_1 \\Os, \\Tc c_3, }{, s_2 \\Os, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, s_1 \\Os, \\Tc c_1, }{, \\Bb{i \\Pb j}{, s_1 \\Os, \\Tc c_3, }{, s_1 \\Os, \\Tc c_2, }, },",
+   ", \\Bb{i \\Pu}{, i \\Od s_1, }{, i \\Ob t_1, \\Bb{t_1 \\Pc j}{, \\Ot s_1, }{, i \\Od s_1, }, t_1 \\Os, }, \\Bb{s_1 \\Pu}{, s_1 \\Os, \\Tc c_1, }{, s_1 \\Os, \\Bb{i \\Pb j}{, \\Tc c_3, }{, \\Tc c_2, }, },"
+  ]
+ }
+}

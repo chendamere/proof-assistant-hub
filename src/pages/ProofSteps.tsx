@@ -36,6 +36,19 @@ import {
 
 type ProofStepsTable = Record<string, string[]>;
 
+/** Empty `,` steps split ↔ converse directions (same sentinel as verify-all-chapters). */
+function isConverseBoundaryStep(step: string | undefined | null): boolean {
+  if (step == null) return false;
+  const n = normalizeSpacing(step);
+  return n === ',' || n === '';
+}
+
+const CONVERSE_BOUNDARY_MATCH: MatchInfo = {
+  matchedRuleId: 'converse-boundary',
+  description: 'Converse (↔) boundary — directions verified separately',
+  inferenceRuleName: 'Converse boundary',
+};
+
 /** Chapter order and book indices (1-based). */
 const CHAPTER_ORDER: string[] = [
   'Rules_of_Operators',
@@ -354,6 +367,23 @@ const ProofSteps: React.FC = () => {
         setTransitionVerifying(null);
         return;
       }
+      if (isConverseBoundaryStep(left) || isConverseBoundaryStep(right)) {
+        setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [transitionIndex]: true } }));
+        setTransitionMatchInfo((prev) => ({
+          ...prev,
+          [key]: {
+            ...prev[key],
+            [transitionIndex]: {
+              ...CONVERSE_BOUNDARY_MATCH,
+              ruleLeft: left ?? ',',
+              ruleRight: right ?? ',',
+            },
+          },
+        }));
+        transitionVerifyingRef.current = null;
+        setTransitionVerifying(null);
+        return;
+      }
       const parsedOverride = parseRuleOverride(ruleOverride ?? '', `${key}-override`);
       if (parsedOverride && !ruleExistsInDatabase(toBook(parsedOverride.leftSide), toBook(parsedOverride.rightSide))) {
         setRuleValidationError((prev) => ({ ...prev, [transitionId]: 'Rule not found in database' }));
@@ -580,6 +610,17 @@ const ProofSteps: React.FC = () => {
           const transitionId = `${key}::${i}`;
           const left = pairs[i]!.left;
           const right = pairs[i]!.right;
+          if (isConverseBoundaryStep(left) || isConverseBoundaryStep(right)) {
+            results[i] = true;
+            const matchInfo: MatchInfo = {
+              ...CONVERSE_BOUNDARY_MATCH,
+              ruleLeft: left ?? ',',
+              ruleRight: right ?? ',',
+            };
+            setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [i]: true } }));
+            setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [i]: matchInfo } }));
+            continue;
+          }
           if (left != null && right != null && normalizeSpacing(left) === normalizeSpacing(right)) {
             results[i] = true;
             const matchInfo: MatchInfo = {
@@ -1512,7 +1553,7 @@ const TheoremCard = React.memo(function TheoremCard({
       )}
       <Badge variant="outline" className="text-xs">
         <ListOrdered className="w-3 h-3 mr-1" />
-        {theorem.steps.length} steps
+        {transitionCount(theorem.steps, inductionProofs)} steps
       </Badge>
       {verification && verification.total > 0 && (
         <Badge

@@ -268,196 +268,145 @@ const BranchRenderer: React.FC<{
   depth?: number;
   onChildHeightChange?: (height: number) => void;
 }> = ({ branchData, size, depth = 0, onChildHeightChange }) => {
-  const [bracketHeight, setBracketHeight] = React.useState<number>(() => {
-    // Calculate initial bracket height based on depth
-    const baseHeight = size * 4.5;
-    const depthReduction = depth * 0.8;
-    const depthMultiplier = Math.max(0, 1 - depthReduction);
-    return baseHeight * depthMultiplier;
-  });
-  
-  // Track heights for each branch separately
-  const [branch1Height, setBranch1Height] = React.useState<number>(0);
-  const [branch2Height, setBranch2Height] = React.useState<number>(0);
-  
-  // Refs to measure each branch content
-  const branch1Ref = React.useRef<HTMLSpanElement>(null);
-  const branch2Ref = React.useRef<HTMLSpanElement>(null);
-  
+  const minArmHeight = Math.max(size * 1.2, 14);
+  const [bracketHeight, setBracketHeight] = React.useState(() => minArmHeight * 2 + size * 2.5 + size);
+  const [branch1Height, setBranch1Height] = React.useState(0);
+  const [branch2Height, setBranch2Height] = React.useState(0);
+  const contentColumnRef = React.useRef<HTMLSpanElement>(null);
+  const reportedHeightRef = React.useRef(0);
+
   if (!branchData) return null;
-  
+
   const { type, condition, branch1, branch2 } = branchData;
-  
-  // Helper function to check if content contains nested branches
-  const hasNestedBranches = React.useCallback((content: string): boolean => {
-    const branchPatterns = ['\\Bb', '\\Bs', '\\Blb', '\\Br', '\\Brb', '\\Bls', '\\Brs'];
-    return branchPatterns.some(pattern => content.includes(pattern));
-  }, []);
-  
-  const branch1HasNested = hasNestedBranches(branch1);
-  const branch2HasNested = hasNestedBranches(branch2);
-  
-  // Calculate minimum bracket height for non-nested branches
-  const minBracketHeight = size ; // Minimum height for alignment
-  
-  // Callback for when branch1 child branches need more height
+
   const handleBranch1HeightChange = React.useCallback((childHeight: number) => {
     setBranch1Height(childHeight);
-    // Increase overall bracket height if needed
-    setBracketHeight(prevHeight => {
-      const newHeight = Math.max(prevHeight, childHeight, branch2Height || minBracketHeight)*0.5;
-      if (onChildHeightChange) {
-        onChildHeightChange(newHeight);
-      }
-      return newHeight;
-    });
-  }, [size, branch2Height, minBracketHeight, onChildHeightChange]);
-  
-  // Callback for when branch2 child branches need more height
+  }, []);
+
   const handleBranch2HeightChange = React.useCallback((childHeight: number) => {
     setBranch2Height(childHeight);
-    // Increase overall bracket height if needed
-    setBracketHeight(prevHeight => {
-      const newHeight = Math.max(prevHeight, branch1Height || minBracketHeight, childHeight)*0.5;
-      if (onChildHeightChange) {
-        onChildHeightChange(newHeight);
+  }, []);
+
+  // Size the bracket from measured column + nested arm reports (no shrink factor)
+  React.useLayoutEffect(() => {
+    const gap = size * 2.5;
+    const pad = size;
+    const arm1 = Math.max(branch1Height, minArmHeight);
+    const arm2 = Math.max(branch2Height, minArmHeight);
+    let total = arm1 + arm2 + gap + pad;
+    const measured = contentColumnRef.current?.offsetHeight ?? 0;
+    if (measured > 0) total = Math.max(total, measured);
+    setBracketHeight((prev) => (Math.abs(prev - total) < 0.5 ? prev : total));
+    if (onChildHeightChange && Math.abs(reportedHeightRef.current - total) >= 0.5) {
+      reportedHeightRef.current = total;
+      onChildHeightChange(total);
+    }
+  }, [branch1Height, branch2Height, minArmHeight, size, onChildHeightChange, branch1, branch2]);
+
+  // Re-measure after paint when nested content settles
+  React.useEffect(() => {
+    const el = contentColumnRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      const h = el.offsetHeight;
+      if (h <= 0) return;
+      setBracketHeight((prev) => (Math.abs(prev - h) < 0.5 ? prev : h));
+      if (onChildHeightChange && Math.abs(reportedHeightRef.current - h) >= 0.5) {
+        reportedHeightRef.current = h;
+        onChildHeightChange(h);
       }
-      return newHeight;
     });
-  }, [size, branch1Height, minBracketHeight, onChildHeightChange]);
-  
-  // Render content inside branches recursively, incrementing depth
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [onChildHeightChange, branch1, branch2]);
+
   const renderBranchContent = (content: string, isBranch1: boolean): React.ReactNode => {
-    // Keep arm commas; outer Brs/Blb commas are hidden in ExpressionRenderer token pass.
     if (!content.trim()) return <span className="opacity-0">.</span>;
-    // Increment depth for nested branches
-    const childDepth = depth + 1;
-    const heightCallback = isBranch1 ? handleBranch1HeightChange : handleBranch2HeightChange;
     return (
-      <ExpressionRenderer 
-        expression={content} 
-        size={size} 
-        branchDepth={childDepth}
-        onBranchHeightChange={heightCallback}
+      <ExpressionRenderer
+        expression={content}
+        size={size}
+        branchDepth={depth + 1}
+        onBranchHeightChange={isBranch1 ? handleBranch1HeightChange : handleBranch2HeightChange}
       />
     );
   };
-  
+
   const content1 = renderBranchContent(branch1, true);
   const content2 = renderBranchContent(branch2, false);
-  
-  // Update bracket height when branch heights change
-  React.useEffect(() => {
-    // If a branch has nested content, use its height; otherwise use minimum
-    const branch1FinalHeight = branch1HasNested ? branch1Height : minBracketHeight *  (branch2HasNested ? 1: 1.2);
-    const branch2FinalHeight = branch2HasNested ? branch2Height : minBracketHeight *  (branch1HasNested ? 1: 1.2);
-    
-    // Overall bracket height should accommodate both branches
-    const totalHeight = Math.max(
-      branch1FinalHeight + branch2FinalHeight + (size * 2.5), // gap between branches
-      bracketHeight
-    );
-    
-    setBracketHeight(totalHeight);
-    if (onChildHeightChange && totalHeight > bracketHeight) {
-      onChildHeightChange(totalHeight);
-    }
-  }, [branch1Height, branch2Height, branch1HasNested, branch2HasNested, minBracketHeight, size]);
-  
-  // Determine which brackets to show based on type
+
   const showLeftBracket = type === 'Bb' || type === 'Blb' || type === 'Bls';
   const showRightBracket = type === 'Bb' || type === 'Br' || type === 'Brb' || type === 'Brs';
-  
-  // Border styles for brackets using CSS
-  const leftBracketClass = "border-l border-t border-b border-foreground";
-  const rightBracketClass = "border-r border-t border-b border-foreground";
-  
-  // Calculate font size offset: text-sm is 0.875rem (14px at default 16px base)
-  // Half of font size for upward offset
-  const transformOffset = 0.3+((!branch1HasNested&&branch2HasNested) ? -1 : 0)+((branch1HasNested&&!branch2HasNested) ? 1 : 0);
-  const yoffset = transformOffset.toString() + 'rem';
+  const leftBracketClass = 'border-l border-t border-b border-foreground';
+  const rightBracketClass = 'border-r border-t border-b border-foreground';
 
   return (
-    <span className="inline-flex items-center align-middle"
-
-    >
-      {/* Condition before brackets */}
+    <span className="inline-flex items-center align-middle">
       {condition && (
         <span className="inline-flex items-center">
           <ExpressionRenderer expression={condition} size={size} />
         </span>
       )}
-      
-      {/* Bracketed branch content */}
-      <span 
-        className="inline-flex items-center branch-bracket-group" 
-        style={{ 
+
+      <span
+        className="inline-flex items-center branch-bracket-group"
+        style={{
           boxSizing: 'border-box',
-          paddingLeft: '10px'
+          paddingLeft: '10px',
+          minHeight: `${bracketHeight}px`,
         }}
       >
-        {/* Left bracket */}
         {showLeftBracket && (
-          <span 
-            className={`${leftBracketClass} flex-shrink-0`} 
-            style={{ 
-              width: '3px', 
-              height: `${bracketHeight}px`, 
+          <span
+            className={`${leftBracketClass} flex-shrink-0`}
+            style={{
+              width: '3px',
+              height: `${bracketHeight}px`,
               alignSelf: 'center',
-              transform: `translateX(${0}px)`
-            }} 
+            }}
           />
         )}
-        
-        {/* Branch content - stacked vertically with proportional spacing */}
-        <span 
-          className="inline-flex flex-col justify-between" 
-          style={{ 
-            minWidth: '12px', 
-            gap: `${size * 2.5}px`, 
+
+        <span
+          ref={contentColumnRef}
+          className="inline-flex flex-col justify-between"
+          style={{
+            minWidth: '12px',
+            gap: `${size * 2.5}px`,
             padding: `${size * 0.5}px 0`,
-            transform: `translateY(-${yoffset})`
           }}
         >
-          {/* Top branch content - aligned with top bracket line */}
-          <span 
-            ref={branch1Ref}
+          <span
             className="inline-flex items-center px-1 whitespace-nowrap"
             style={{
-              minHeight: branch1HasNested ? 'auto' : `${minBracketHeight}px`,
+              minHeight: `${minArmHeight}px`,
               display: 'inline-flex',
               alignItems: 'center',
-              transform: (branch1HasNested&&!branch2HasNested) ? 'translateY(-20px)' : 'translateY(0px)'
-
             }}
           >
             {content1}
           </span>
-          
-          {/* Bottom branch content - aligned with bottom bracket line */}
-          <span 
-            ref={branch2Ref}
+
+          <span
             className="inline-flex items-center px-1 whitespace-nowrap"
             style={{
-              minHeight: branch2HasNested ? 'auto' : `${minBracketHeight}px`,
+              minHeight: `${minArmHeight}px`,
               display: 'inline-flex',
               alignItems: 'center',
-              transform: (branch2HasNested&&!branch1HasNested) ? 'translateY(20px)' : 'translateY(0px)'
             }}
           >
             {content2}
           </span>
         </span>
-        
-        {/* Right bracket */}
+
         {showRightBracket && (
-          <span 
-            className={`${rightBracketClass} flex-shrink-0`} 
-            style={{ 
-              width: '3px', 
-              height: `${bracketHeight}px`, 
-              alignSelf: 'center'
-            }} 
+          <span
+            className={`${rightBracketClass} flex-shrink-0`}
+            style={{
+              width: '3px',
+              height: `${bracketHeight}px`,
+              alignSelf: 'center',
+            }}
           />
         )}
       </span>

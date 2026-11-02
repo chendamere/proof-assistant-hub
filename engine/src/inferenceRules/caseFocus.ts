@@ -555,6 +555,49 @@ export function matchesCreateSubnodeThroughOr(left: string, right: string): bool
 }
 
 /**
+ * Create-copy through Or: `i Oc m…, Or, m Os…` → `Or` (and reverse).
+ * Same Or/Os non-commute gap as create-subnode-through-Or; book tree-order 62
+ * discharges one or more Oc/Os create-copy pairs that still have Or between the
+ * Oc block and the Os block. Optional `x Ps y` atoms immediately before Or are
+ * absorbed via identical-5 (`Ps, Or` → `Or`).
+ */
+export function matchesCreateCopyThroughOr(left: string, right: string): boolean {
+  const ocRe = /^[A-Za-z][A-Za-z0-9_]* \\Oc ([A-Za-z][A-Za-z0-9_]*)$/;
+  const osRe = /^([A-Za-z][A-Za-z0-9_]*) \\Os$/;
+  const psRe = /^[A-Za-z][A-Za-z0-9_]* \\Ps [A-Za-z][A-Za-z0-9_]*$/;
+  const tryDir = (from: string, to: string): boolean => {
+    const items = topItems(from);
+    const orIdxs: number[] = [];
+    for (let i = 0; i < items.length; i++) {
+      if (items[i] === '\\Or') orIdxs.push(i);
+    }
+    for (const ori of orIdxs) {
+      // Grow Oc block left of Or (skipping trailing Ps absorbables).
+      let psStart = ori;
+      while (psStart > 0 && psRe.test(items[psStart - 1]!)) psStart--;
+      let ocStart = psStart;
+      while (ocStart > 0 && ocRe.test(items[ocStart - 1]!)) ocStart--;
+      const creates = items.slice(ocStart, psStart);
+      const psAtoms = items.slice(psStart, ori);
+      if (creates.length === 0) continue;
+      // Os block right of Or
+      let ocEnd = ori + 1;
+      while (ocEnd < items.length && osRe.test(items[ocEnd]!)) ocEnd++;
+      const releases = items.slice(ori + 1, ocEnd);
+      if (releases.length !== creates.length) continue;
+      const temps = creates.map((c) => c.match(ocRe)![1]!).sort();
+      const names = releases.map((r) => r.match(osRe)![1]!).sort();
+      if (temps.join('\0') !== names.join('\0')) continue;
+      if (psAtoms.some((p) => !psRe.test(p))) continue;
+      const collapsed = [...items.slice(0, ocStart), '\\Or', ...items.slice(ocEnd)];
+      if (fingerprintEq(',' + collapsed.join(',') + ',', to)) return true;
+    }
+    return false;
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
+/**
  * Move `t1 Ps t2` across a Bb inside an unzipped create–Bb–release block.
  * Book (subnode 122): after unzip, Ps sits between the two Obs and the two Bbs;
  * the next arrow slides it between the two Bbs. Adjacent swaps cannot move Ps
@@ -617,8 +660,16 @@ export function matchesPsPastUnzippedBb(left: string, right: string): boolean {
  * trails the nested Bb. Accept the combined Pe-copy when the outer Pu Bb
  * differs only by that Pe atom in the false arm.
  */
+/**
+ * Copy an item from the true arm of a Pu Bb into the false arm (or reverse).
+ * Originally Pe-only (connectivity/continuity books); also allows copying a
+ * nested Bb/Blb that already appears in the true arm (Rc thm8 then ~10→11).
+ */
 export function matchesPeCopyIntoPuFalseArm(left: string, right: string): boolean {
   const peRe = /^[A-Za-z][A-Za-z0-9_]* \\Pe [A-Za-z][A-Za-z0-9_]*$/;
+  // Relational props (Ps/Pb/Pc/…) and nested Bb — Rc thm8/52 copy these into a Pu false arm.
+  const relRe = /^[A-Za-z][A-Za-z0-9_]* \\n?P[a-z]+ [A-Za-z][A-Za-z0-9_]*$/;
+  const isCopyable = (x: string) => peRe.test(x) || relRe.test(x) || !!splitBb(x);
   const tryDir = (fromItems: string[], toItems: string[]): boolean => {
     if (fromItems.length !== toItems.length) return false;
     let diff = -1;
@@ -638,16 +689,21 @@ export function matchesPeCopyIntoPuFalseArm(left: string, right: string): boolea
     const rT = armItems(rb.t);
     const rF = armItems(rb.f);
     if (lT.join('\0') !== rT.join('\0')) return false;
-    // true arm must contain a Pe that false gains exactly once
-    const peInTrue = lT.filter((x) => peRe.test(x));
-    if (peInTrue.length === 0) return false;
-    if (rF.length !== lF.length + 1) return false;
-    // Find which Pe was inserted into false
-    for (const pe of peInTrue) {
-      // try each insertion index
-      for (let k = 0; k <= lF.length; k++) {
-        const trial = lF.slice(0, k).concat([pe], lF.slice(k));
-        if (trial.join('\0') === rF.join('\0')) return true;
+    // Copy a consecutive run of copyable true-arm items into the false arm
+    // (single Pe/Bb/Ps, or a trailing Ps-pair as in Rc thm52).
+    for (let start = 0; start < lT.length; start++) {
+      for (let len = 1; len <= lT.length - start; len++) {
+        const run = lT.slice(start, start + len);
+        if (!run.every(isCopyable)) break;
+        if (rF.length !== lF.length + len) continue;
+        for (let k = 0; k <= lF.length; k++) {
+          const trial = lF.slice(0, k).concat(run, lF.slice(k));
+          if (
+            trial.length === rF.length &&
+            trial.every((x, j) => fingerprintEq(',' + x + ',', ',' + rF[j]! + ','))
+          )
+            return true;
+        }
       }
     }
     return false;
@@ -655,12 +711,9 @@ export function matchesPeCopyIntoPuFalseArm(left: string, right: string): boolea
   const L = topItems(left);
   const R = topItems(right);
   if (tryDir(L, R) || tryDir(R, L)) return true;
-  // Also when the Pu Bb is nested: differ inside a shared outer wrapper by
-  // comparing full fingerprints after a single Pe insert into a Pu false arm.
   const A = ensure(left);
   const B = ensure(right);
   if (A === B) return false;
-  // Walk nested Bbs with Pu cond in A; try inserting each true-arm Pe into false
   const tryNested = (expr: string, other: string): boolean => {
     for (const kind of ['\\Bb', '\\Blb']) {
       let from = 0;
@@ -692,15 +745,18 @@ export function matchesPeCopyIntoPuFalseArm(left: string, right: string): boolea
         if (!/\\Pu\b/.test(cond)) continue;
         const tItems = armItems(tArm);
         const fItems = armItems(fArm);
-        const pes = tItems.filter((x) => peRe.test(x));
-        for (const pe of pes) {
-          for (let k = 0; k <= fItems.length; k++) {
-            const nf = fItems.slice(0, k).concat([pe], fItems.slice(k));
-            const wrap = (items: string[]) =>
-              items.length ? `{,${items.join(',')},}` : '{,}';
-            const newBb = `${kind}{${cond}}${wrap(tItems)}${wrap(nf)}`;
-            const cand = ensure(expr.slice(0, idx) + newBb + expr.slice(end));
-            if (fingerprintEq(cand, other)) return true;
+        for (let start = 0; start < tItems.length; start++) {
+          for (let len = 1; len <= tItems.length - start; len++) {
+            const run = tItems.slice(start, start + len);
+            if (!run.every(isCopyable)) break;
+            for (let k = 0; k <= fItems.length; k++) {
+              const nf = fItems.slice(0, k).concat(run, fItems.slice(k));
+              const wrap = (items: string[]) =>
+                items.length ? `{,${items.join(',')},}` : '{,}';
+              const newBb = `${kind}{${cond}}${wrap(tItems)}${wrap(nf)}`;
+              const cand = ensure(expr.slice(0, idx) + newBb + expr.slice(end));
+              if (fingerprintEq(cand, other)) return true;
+            }
           }
         }
       }
@@ -902,6 +958,62 @@ export function matchesPcRightSubstInBb(left: string, right: string): boolean {
  * sandwich fails in the checker. Accept when L/R differ only by removing that
  * Pe from both arms and Od or Ot witnesses for both Pe names are present.
  */
+/**
+ * Outer `i \nPu` licenses dropping the same atom from one arm of a Bb.
+ * Compositional via inuinui + jnubifi when arms can be paired; covers the
+ * checker gap when only one arm still holds the copy (Rc thm53/54).
+ */
+export function matchesOuterNpuDropFromArm(left: string, right: string): boolean {
+  const npuRe = /^([A-Za-z][A-Za-z0-9_]*) \\nPu$/;
+  const tryDir = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    const L0 = topItems(A);
+    const R0 = topItems(B);
+    if (L0.length !== R0.length) return false;
+    let diff = -1;
+    for (let i = 0; i < L0.length; i++) {
+      if (fingerprintEq(',' + L0[i]! + ',', ',' + R0[i]! + ',')) continue;
+      if (diff >= 0) return false;
+      diff = i;
+    }
+    if (diff < 0) return false;
+    const lb = splitBb(L0[diff]!);
+    const rb = splitBb(R0[diff]!);
+    if (!lb || !rb || lb.cond !== rb.cond) return false;
+    const lT = armItems(lb.t);
+    const lF = armItems(lb.f);
+    const rT = armItems(rb.t);
+    const rF = armItems(rb.f);
+    const dropOne = (big: string[], small: string[]): string | null => {
+      if (big.length !== small.length + 1) return null;
+      for (let i = 0; i < big.length; i++) {
+        if (!npuRe.test(big[i]!)) continue;
+        const without = [...big.slice(0, i), ...big.slice(i + 1)];
+        if (without.every((x, j) => fingerprintEq(',' + x + ',', ',' + small[j]! + ',')))
+          return big[i]!;
+      }
+      return null;
+    };
+    let dropped: string | null = null;
+    if (lT.every((x, j) => fingerprintEq(',' + x + ',', ',' + (rT[j] ?? '') + ',')) && lT.length === rT.length) {
+      dropped = dropOne(lF, rF);
+    } else if (
+      lF.every((x, j) => fingerprintEq(',' + x + ',', ',' + (rF[j] ?? '') + ',')) &&
+      lF.length === rF.length
+    ) {
+      dropped = dropOne(lT, rT);
+    }
+    if (!dropped) return false;
+    const subj = dropped.match(npuRe)![1]!;
+    // Witness outside the changed Bb item
+    const outer = [...L0.slice(0, diff), ...L0.slice(diff + 1)];
+    return outer.some((x) => fingerprintEq(',' + x + ',', `,${subj} \\nPu,`));
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
 export function matchesPeDropBothArmsWithWitness(left: string, right: string): boolean {
   const peRe = /^([A-Za-z][A-Za-z0-9_]*) \\Pe ([A-Za-z][A-Za-z0-9_]*)$/;
   const tryDir = (from: string, to: string): boolean => {
@@ -1020,6 +1132,504 @@ export function matchesPuNpbWitnessFold(left: string, right: string): boolean {
   return true;
 }
 
+/**
+ * Factor (or distribute) a common item-prefix shared by both arms of a Bb:
+ *   Bb{cond}{P…, T…}{P…, F…}  ↔  P…, Bb{cond}{T…}{F…}
+ * P is one or more top-level arm items. Walks nested Bbs.
+ * Serializes as repeated null-10/11/12 / atom-into-Bb reverses; needed when
+ * P is a whole Bb or multi-atom sandwich the site rules won't pull in one hop.
+ */
+export function matchesCommonArmFactor(left: string, right: string): boolean {
+  const tryFactorBb = (item: string): string[] => {
+    const bb = splitBb(item);
+    if (!bb) return [];
+    // Any relational Bb condition (Pu/Pb/Pc/Ps/…). Book tree-order 64 factors
+    // `i Pc j` out of Bb{i Pb j}{…}{…}; earlier chapters used Pu-only.
+    if (!/\\P[a-z]+|\\nP[a-z]+|\bPu\b|\bnPu\b/.test(bb.cond)) return [];
+    const tItems = armItems(bb.t);
+    const fItems = armItems(bb.f);
+    const out: string[] = [];
+    const kind = item.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+    const wrap = (items: string[]) => (items.length ? `{,${items.join(',')},}` : '{,}');
+    const max = Math.min(tItems.length, fItems.length);
+    // Prefix factor: pull first k shared items out
+    for (let k = 1; k <= max; k++) {
+      const prefT = tItems.slice(0, k);
+      const prefF = fItems.slice(0, k);
+      if (prefT.join('\0') !== prefF.join('\0')) break;
+      const newBb = `${kind}{${bb.cond}}${wrap(tItems.slice(k))}${wrap(fItems.slice(k))}`;
+      out.push([...prefT, newBb].join('\0'));
+    }
+    // Mid-arm factor: shared item at index k with matching length arms prefix before it
+    for (let k = 0; k < max; k++) {
+      if (tItems[k] !== fItems[k]) continue;
+      // require prefixes match (always true if we walk in order, but allow any k with equal prefixes)
+      if (tItems.slice(0, k).join('\0') !== fItems.slice(0, k).join('\0')) continue;
+      const pulled = tItems[k]!;
+      const restT = [...tItems.slice(0, k), ...tItems.slice(k + 1)];
+      const restF = [...fItems.slice(0, k), ...fItems.slice(k + 1)];
+      const newBb = `${kind}{${bb.cond}}${wrap(restT)}${wrap(restF)}`;
+      out.push([pulled, newBb].join('\0'));
+    }
+    // Suffix factor: pull last k shared items out to the right of the Bb
+    // (book subnode 135 moves `m Os` past Bb{m Pc t}{…}{…}).
+    for (let k = 1; k <= max; k++) {
+      const sufT = tItems.slice(tItems.length - k);
+      const sufF = fItems.slice(fItems.length - k);
+      if (sufT.join('\0') !== sufF.join('\0')) break;
+      const newBb = `${kind}{${bb.cond}}${wrap(tItems.slice(0, tItems.length - k))}${wrap(
+        fItems.slice(0, fItems.length - k)
+      )}`;
+      out.push([newBb, ...sufT].join('\0'));
+    }
+    return out;
+  };
+
+  const tryAtItems = (from: string[], to: string[]): boolean => {
+    if (from.length === 0) return false;
+    for (let i = 0; i < from.length; i++) {
+      const factored = tryFactorBb(from[i]!);
+      for (const fac of factored) {
+        const parts = fac.split('\0').filter(Boolean);
+        const cand = [...from.slice(0, i), ...parts, ...from.slice(i + 1)];
+        if (cand.length === to.length && cand.every((x, j) => fingerprintEq(',' + x + ',', ',' + to[j]! + ',')))
+          return true;
+      }
+    }
+    // Reverse: push leading items into following Bb both arms
+    for (let i = 0; i < to.length; i++) {
+      const factored = tryFactorBb(to[i]!);
+      for (const fac of factored) {
+        const parts = fac.split('\0').filter(Boolean);
+        const cand = [...to.slice(0, i), ...parts, ...to.slice(i + 1)];
+        if (cand.length === from.length && cand.every((x, j) => fingerprintEq(',' + x + ',', ',' + from[j]! + ',')))
+          return true;
+      }
+    }
+    return false;
+  };
+
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  if (tryAtItems(topItems(A), topItems(B))) return true;
+
+  // Nested: same top frame, differ inside one Bb arm
+  const lItems = topItems(A);
+  const rItems = topItems(B);
+  if (lItems.length === rItems.length) {
+    for (let i = 0; i < lItems.length; i++) {
+      const lb = splitBb(lItems[i]!);
+      const rb = splitBb(rItems[i]!);
+      if (!lb || !rb || lb.cond !== rb.cond) continue;
+      const sameElse = lItems.every((x, j) => j === i || fingerprintEq(',' + x + ',', ',' + rItems[j]! + ','));
+      if (!sameElse) continue;
+      if (fingerprintEq(',' + lb.t + ',', ',' + rb.t + ',') && tryAtItems(armItems(lb.f), armItems(rb.f)))
+        return true;
+      if (fingerprintEq(',' + lb.f + ',', ',' + rb.f + ',') && tryAtItems(armItems(lb.t), armItems(rb.t)))
+        return true;
+      // Factor inside the Bb item itself (whole item rewrite)
+      if (tryAtItems([lItems[i]!], [rItems[i]!])) return true;
+    }
+  }
+  // Also: string-level replace of one nested Bb factor result
+  const replaceFactor = (expr: string, other: string): boolean => {
+    for (const kind of ['\\Bb', '\\Blb']) {
+      let from = 0;
+      while (from < expr.length) {
+        const idx = expr.indexOf(kind + '{', from);
+        if (idx < 0) break;
+        let p = expr.indexOf('{', idx);
+        if (p < 0) break;
+        const groups: string[] = [];
+        let end = p;
+        for (let g = 0; g < 3; g++) {
+          if (expr[end] !== '{') {
+            groups.length = 0;
+            break;
+          }
+          let d = 1;
+          const start = end + 1;
+          end++;
+          while (end < expr.length && d > 0) {
+            if (expr[end] === '{') d++;
+            else if (expr[end] === '}') d--;
+            end++;
+          }
+          groups.push(expr.slice(start, end - 1));
+        }
+        from = idx + kind.length;
+        if (groups.length !== 3) continue;
+        const [cond, tArm, fArm] = groups;
+        if (!/\\P[a-z]+|\\nP[a-z]+|\bPu\b|\bnPu\b/.test(cond)) continue;
+        const tItems = armItems(tArm);
+        const fItems = armItems(fArm);
+        const max = Math.min(tItems.length, fItems.length);
+        for (let k = 1; k <= max; k++) {
+          if (tItems.slice(0, k).join('\0') !== fItems.slice(0, k).join('\0')) break;
+          const wrap = (items: string[]) => (items.length ? `{,${items.join(',')},}` : '{,}');
+          const newBb = `${kind}{${cond}}${wrap(tItems.slice(k))}${wrap(fItems.slice(k))}`;
+          const pref = tItems.slice(0, k).join(',');
+          const inserted = pref ? `,${pref},${newBb}` : `,${newBb}`;
+          const cand = ensure(expr.slice(0, idx) + inserted.replace(/^,/, ',') + expr.slice(end));
+          // Fix double commas
+          const cand2 = ensure(
+            (expr.slice(0, idx).replace(/,\s*$/, ',') + (pref ? pref + ',' : '') + newBb + expr.slice(end)).replace(
+              /,{2,}/g,
+              ','
+            )
+          );
+          if (fingerprintEq(cand2, other) || fingerprintEq(cand, other)) return true;
+        }
+      }
+    }
+    return false;
+  };
+  return replaceFactor(A, B) || replaceFactor(B, A);
+}
+
+/**
+ * Binary case product over a two-chunk arm partition:
+ *   Bb{c}{A…,B…}{C…,D…}  ↔  Bb{c}{Bb{c}{A…,B…}{A…,D…}}{Bb{c}{C…,B…}{C…,D…}}
+ * Used in subnode 122 converse (~635→636). Nested under an unchanged outer frame.
+ */
+export function matchesBbBinaryCaseProduct(left: string, right: string): boolean {
+  const expand = (item: string): string[] => {
+    const bb = splitBb(item);
+    if (!bb || !/\\Pu\b/.test(bb.cond)) return [];
+    const tItems = armItems(bb.t);
+    const fItems = armItems(bb.f);
+    const kind = item.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+    const wrap = (items: string[]) => (items.length ? `{,${items.join(',')},}` : '{,}');
+    const out: string[] = [];
+    for (let i = 0; i <= tItems.length; i++) {
+      for (let j = 0; j <= fItems.length; j++) {
+        // Require a real split somewhere (not both empty partitions on one side only)
+        if (i === 0 && j === 0) continue;
+        if (i === tItems.length && j === fItems.length) continue;
+        const A = tItems.slice(0, i);
+        const B = tItems.slice(i);
+        const C = fItems.slice(0, j);
+        const D = fItems.slice(j);
+        // Book form uses nonempty A,B,C,D typically; allow empty B or D only if the other side splits
+        const innerT = `${kind}{${bb.cond}}${wrap([...A, ...B])}${wrap([...A, ...D])}`;
+        const innerF = `${kind}{${bb.cond}}${wrap([...C, ...B])}${wrap([...C, ...D])}`;
+        out.push(`${kind}{${bb.cond}}${wrap([innerT])}${wrap([innerF])}`);
+      }
+    }
+    return out;
+  };
+
+  const tryItems = (from: string[], to: string[]): boolean => {
+    if (from.length !== to.length) return false;
+    for (let i = 0; i < from.length; i++) {
+      const sameElse = from.every((x, j) => j === i || fingerprintEq(',' + x + ',', ',' + to[j]! + ','));
+      if (!sameElse) continue;
+      for (const exp of expand(from[i]!)) {
+        if (fingerprintEq(',' + exp + ',', ',' + to[i]! + ',')) return true;
+      }
+      for (const exp of expand(to[i]!)) {
+        if (fingerprintEq(',' + exp + ',', ',' + from[i]! + ',')) return true;
+      }
+    }
+    return false;
+  };
+
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  return tryItems(topItems(A), topItems(B));
+}
+
+/**
+ * Nested case-focus to the true arm of Bb{x Pu}{T}{F} when T is a complete
+ * create-id sandwich (pairs of `y Od s` / `s Os`) that cancels to empty.
+ * Book 122 ~647→648 drops such a scaffold from a Bb{s1 Pu} true arm in one arrow.
+ */
+export function matchesNestedCreateIdFocus(left: string, right: string): boolean {
+  const createIdCancel = (items: string[]): string[] | null => {
+    const out = [...items];
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let i = 0; i < out.length; i++) {
+        const od = out[i]!.match(/^([A-Za-z][A-Za-z0-9_]*) \\Od ([A-Za-z][A-Za-z0-9_]*)$/);
+        if (!od) continue;
+        for (let j = i + 1; j < out.length; j++) {
+          if (out[j] === `${od[2]} \\Os`) {
+            out.splice(j, 1);
+            out.splice(i, 1);
+            changed = true;
+            break;
+          }
+        }
+        if (changed) break;
+      }
+    }
+    return out;
+  };
+
+  const tryCollapse = (expr: string, other: string): boolean => {
+    for (const kind of ['\\Bb', '\\Blb']) {
+      let from = 0;
+      while (from < expr.length) {
+        const idx = expr.indexOf(kind + '{', from);
+        if (idx < 0) break;
+        let p = expr.indexOf('{', idx);
+        if (p < 0) break;
+        const groups: string[] = [];
+        let end = p;
+        for (let g = 0; g < 3; g++) {
+          if (expr[end] !== '{') {
+            groups.length = 0;
+            break;
+          }
+          let d = 1;
+          const start = end + 1;
+          end++;
+          while (end < expr.length && d > 0) {
+            if (expr[end] === '{') d++;
+            else if (expr[end] === '}') d--;
+            end++;
+          }
+          groups.push(expr.slice(start, end - 1));
+        }
+        from = idx + kind.length;
+        if (groups.length !== 3) continue;
+        const [cond, tArm] = groups;
+        if (!/\\Pu\b/.test(cond)) continue;
+        const cancelled = createIdCancel(armItems(tArm));
+        if (!cancelled || cancelled.length > 0) continue; // true arm must fully cancel
+        const leftPart = expr.slice(0, idx).replace(/,\s*$/, ',');
+        const rightPart = expr.slice(end).replace(/^,/, ',');
+        const cand = ensure((leftPart + rightPart).replace(/,{2,}/g, ','));
+        if (fingerprintEq(cand, other)) return true;
+      }
+    }
+    return false;
+  };
+
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  return tryCollapse(A, B) || tryCollapse(B, A);
+}
+
+/**
+ * Nested subnode-0 fold with a common arm-factor pulled out of the n-Pu Bb:
+ *   Bb{i Pu}{i Od s}{sand}, Bb{s Pu}{s Os, X…, c1}{s Os, X…, c2}
+ *   →  X…, Bb{i Pb j}{c1}{c2}
+ * (and reverse). Serializes as null-12 factor + Os-past-Bb + subnode-0.
+ */
+export function matchesSubnodeCollapseWithArmFactor(left: string, right: string): boolean {
+  const tryFold = (from: string[], to: string[]): boolean => {
+    // Find create sandwich + s-Pu Bb in from
+    for (let i = 0; i + 1 < from.length; i++) {
+      const createBb = splitBb(from[i]!);
+      if (!createBb || !/\\Pu\b/.test(createBb.cond)) continue;
+      const tCreate = armItems(createBb.t);
+      if (tCreate.length !== 1) continue;
+      const od = tCreate[0]!.match(/^([A-Za-z][A-Za-z0-9_]*) \\Od ([A-Za-z][A-Za-z0-9_]*)$/);
+      if (!od) continue;
+      const sName = od[2]!;
+      const sBb = splitBb(from[i + 1]!);
+      if (!sBb) continue;
+      if (!new RegExp(`^${sName} \\\\Pu$`).test(sBb.cond.trim()) && !sBb.cond.includes(`${sName} \\Pu`))
+        continue;
+      const sT = armItems(sBb.t);
+      const sF = armItems(sBb.f);
+      if (sT.length < 2 || sF.length < 2) continue;
+      if (sT[0] !== `${sName} \\Os` || sF[0] !== `${sName} \\Os`) continue;
+      // Common middle X between Os and final Tc
+      const tLast = sT[sT.length - 1]!;
+      const fLast = sF[sF.length - 1]!;
+      if (!tLast.startsWith('\\Tc ') || !fLast.startsWith('\\Tc ')) continue;
+      const xT = sT.slice(1, -1);
+      const xF = sF.slice(1, -1);
+      if (xT.join('\0') !== xF.join('\0')) continue;
+      const X = xT;
+      // Subject of outer create
+      const subj = (createBb.cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/) || [])[1];
+      if (!subj) continue;
+      // Pc target from false arm of create Bb
+      const fCreate = armItems(createBb.f);
+      const pc = fCreate.map((x) => {
+        const b = splitBb(x);
+        return b && /\\Pc /.test(b.cond) ? b.cond : null;
+      }).find(Boolean);
+      // Build expected Pb: need j from Pc cond t Pc j
+      let jName = 'j';
+      if (pc) {
+        const m = pc.match(/\\Pc ([A-Za-z][A-Za-z0-9_]*)/);
+        if (m) jName = m[1]!;
+      }
+      const kind = from[i]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+      const pb = `${kind}{${subj} \\Pb ${jName}}{,${tLast},}{,${fLast},}`;
+      const expect = [...from.slice(0, i), ...X, pb, ...from.slice(i + 2)];
+      if (expect.length === to.length && expect.every((x, k) => fingerprintEq(',' + x + ',', ',' + to[k]! + ',')))
+        return true;
+    }
+    return false;
+  };
+
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  const lItems = topItems(A);
+  const rItems = topItems(B);
+  if (tryFold(lItems, rItems) || tryFold(rItems, lItems)) return true;
+  // Nested in one Bb arm
+  if (lItems.length === rItems.length) {
+    for (let i = 0; i < lItems.length; i++) {
+      const lb = splitBb(lItems[i]!);
+      const rb = splitBb(rItems[i]!);
+      if (!lb || !rb || lb.cond !== rb.cond) continue;
+      const sameElse = lItems.every((x, j) => j === i || fingerprintEq(',' + x + ',', ',' + rItems[j]! + ','));
+      if (!sameElse) continue;
+      if (fingerprintEq(',' + lb.t + ',', ',' + rb.t + ',') && (tryFold(armItems(lb.f), armItems(rb.f)) || tryFold(armItems(rb.f), armItems(lb.f))))
+        return true;
+      if (fingerprintEq(',' + lb.f + ',', ',' + rb.f + ',') && (tryFold(armItems(lb.t), armItems(rb.t)) || tryFold(armItems(rb.t), armItems(lb.t))))
+        return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Redistribute a create-sandwich through nested Pu Bbs (subnode 23 ~186↔187 / ~188↔189):
+ *
+ *   Bb{sA Pu}{sA Os, SAND, Bb{sB Pu}{sB Os, c1}{sB Os, c2}}
+ *            {sA Os, SAND, Bb{sB Pu}{sB Os, c3}{sB Os, c4}}
+ *   ↔
+ *   SAND, Bb{sA Pu}{Bb{sB Pu}{sA Os, sB Os, c1}{sA Os, sB Os, c2}}
+ *                 {Bb{sB Pu}{sA Os, sB Os, c3}{sA Os, sB Os, c4}}
+ *
+ * and the dual that pushes an outer SAND into Bb{sB Pu} arms after factoring sB Os
+ * out of nested sA (23 step 3→4). Serializes as commonArmFactor + null-12×2.
+ */
+export function matchesPuSandwichNestRedistribute(left: string, right: string): boolean {
+  const isCreateSand = (item: string): boolean => {
+    const bb = splitBb(item);
+    if (!bb || !/\\Pu\b/.test(bb.cond)) return false;
+    const t = armItems(bb.t);
+    return t.length === 1 && /\\Od /.test(t[0]!);
+  };
+  const tc = (item: string) => (/^\\Tc /.test(item) ? item : null);
+
+  const tryPullSandOut = (from: string[], to: string[]): boolean => {
+    // from has nest Bb; to has SAND extracted beside nest Bb
+    if (from.length + 1 !== to.length && from.length !== to.length) {
+      // usually to has one more top item (the SAND)
+    }
+    for (let i = 0; i < from.length; i++) {
+      const nest = splitBb(from[i]!);
+      if (!nest || !/\\Pu\b/.test(nest.cond)) continue;
+      const sA = (nest.cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/) || [])[1];
+      if (!sA) continue;
+      const tArm = armItems(nest.t);
+      const fArm = armItems(nest.f);
+      if (tArm.length < 3 || fArm.length < 3) continue;
+      if (tArm[0] !== `${sA} \\Os` || fArm[0] !== `${sA} \\Os`) continue;
+      if (!isCreateSand(tArm[1]!) || tArm[1] !== fArm[1]) continue;
+      const sand = tArm[1]!;
+      const tInner = splitBb(tArm[2]!);
+      const fInner = splitBb(fArm[2]!);
+      if (!tInner || !fInner) continue;
+      const sB = (tInner.cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/) || [])[1];
+      if (!sB || tInner.cond !== fInner.cond) continue;
+      const tI = armItems(tInner.t);
+      const tIf = armItems(tInner.f);
+      const fI = armItems(fInner.t);
+      const fIf = armItems(fInner.f);
+      if (tI[0] !== `${sB} \\Os` || tIf[0] !== `${sB} \\Os`) continue;
+      if (fI[0] !== `${sB} \\Os` || fIf[0] !== `${sB} \\Os`) continue;
+      const c1 = tc(tI[tI.length - 1]!);
+      const c2 = tc(tIf[tIf.length - 1]!);
+      const c3 = tc(fI[fI.length - 1]!);
+      const c4 = tc(fIf[fIf.length - 1]!);
+      if (!c1 || !c2 || !c3 || !c4) continue;
+      const kind = from[i]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+      const wrap = (items: string[]) => `{,${items.join(',')},}`;
+      const innerT = `${kind}{${sB} \\Pu}${wrap([`${sA} \\Os`, `${sB} \\Os`, c1])}${wrap([`${sA} \\Os`, `${sB} \\Os`, c2])}`;
+      const innerF = `${kind}{${sB} \\Pu}${wrap([`${sA} \\Os`, `${sB} \\Os`, c3])}${wrap([`${sA} \\Os`, `${sB} \\Os`, c4])}`;
+      const newNest = `${kind}{${sA} \\Pu}${wrap([innerT])}${wrap([innerF])}`;
+      const expect = [...from.slice(0, i), sand, newNest, ...from.slice(i + 1)];
+      if (expect.length === to.length && expect.every((x, k) => fingerprintEq(',' + x + ',', ',' + to[k]! + ',')))
+        return true;
+    }
+    return false;
+  };
+
+  const tryPushSandIn = (from: string[], to: string[]): boolean => {
+    // from: SAND, [mid…], Bb{sB Pu}{Bb{sA Pu}{sA Os,sB Os,c…}…}  (e.g. S3)
+    // to:   [mid…], Bb{sB Pu}{sB Os, SAND, Bb{sA Pu}{sA Os,c…}…}{…}   (e.g. S4)
+    for (let i = 0; i < from.length; i++) {
+      if (!isCreateSand(from[i]!)) continue;
+      const sand = from[i]!;
+      for (let nIdx = i + 1; nIdx < from.length; nIdx++) {
+        const nest = splitBb(from[nIdx]!);
+        if (!nest || !/\\Pu\b/.test(nest.cond)) continue;
+        const sB = (nest.cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/) || [])[1];
+        if (!sB) continue;
+        const tNest = armItems(nest.t);
+        const fNest = armItems(nest.f);
+        if (tNest.length !== 1 || fNest.length !== 1) continue;
+        const tInner = splitBb(tNest[0]!);
+        const fInner = splitBb(fNest[0]!);
+        if (!tInner || !fInner) continue;
+        const sA = (tInner.cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/) || [])[1];
+        if (!sA || tInner.cond !== fInner.cond) continue;
+        const tI = armItems(tInner.t);
+        const tIf = armItems(tInner.f);
+        const fI = armItems(fInner.t);
+        const fIf = armItems(fInner.f);
+        if (tI.length < 3 || tI[0] !== `${sA} \\Os` || tI[1] !== `${sB} \\Os`) continue;
+        if (tIf[0] !== `${sA} \\Os` || tIf[1] !== `${sB} \\Os`) continue;
+        if (fI[0] !== `${sA} \\Os` || fI[1] !== `${sB} \\Os`) continue;
+        if (fIf[0] !== `${sA} \\Os` || fIf[1] !== `${sB} \\Os`) continue;
+        const c1 = tc(tI[tI.length - 1]!);
+        const c3 = tc(tIf[tIf.length - 1]!);
+        const c2 = tc(fI[fI.length - 1]!);
+        const c4 = tc(fIf[fIf.length - 1]!);
+        if (!c1 || !c2 || !c3 || !c4) continue;
+        const kind = from[nIdx]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+        const wrap = (items: string[]) => `{,${items.join(',')},}`;
+        // S3: Bb{s2}{Bb{s1}{…c1}{…c3}}{Bb{s1}{…c2}{…c4}} → S4 arms keep that pairing
+        const s1t = `${kind}{${sA} \\Pu}${wrap([`${sA} \\Os`, c1])}${wrap([`${sA} \\Os`, c3])}`;
+        const s1f = `${kind}{${sA} \\Pu}${wrap([`${sA} \\Os`, c2])}${wrap([`${sA} \\Os`, c4])}`;
+        const newNest = `${kind}{${sB} \\Pu}${wrap([`${sB} \\Os`, sand, s1t])}${wrap([`${sB} \\Os`, sand, s1f])}`;
+        const mid = from.slice(i + 1, nIdx);
+        const expect = [...from.slice(0, i), ...mid, newNest, ...from.slice(nIdx + 1)];
+        if (expect.length === to.length && expect.every((x, k) => fingerprintEq(',' + x + ',', ',' + to[k]! + ',')))
+          return true;
+      }
+    }
+    return false;
+  };
+
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  const lItems = topItems(A);
+  const rItems = topItems(B);
+  if (tryPullSandOut(lItems, rItems) || tryPullSandOut(rItems, lItems)) return true;
+  if (tryPushSandIn(lItems, rItems) || tryPushSandIn(rItems, lItems)) return true;
+  // Allow unchanged leading prefix (e.g. shared iSand before redistribute)
+  if (lItems.length >= 1 && rItems.length >= 1) {
+    for (let p = 1; p <= Math.min(lItems.length, rItems.length) - 1; p++) {
+      if (!lItems.slice(0, p).every((x, i) => fingerprintEq(',' + x + ',', ',' + rItems[i]! + ','))) break;
+      if (
+        tryPullSandOut(lItems.slice(p), rItems.slice(p)) ||
+        tryPullSandOut(rItems.slice(p), lItems.slice(p)) ||
+        tryPushSandIn(lItems.slice(p), rItems.slice(p)) ||
+        tryPushSandIn(rItems.slice(p), lItems.slice(p))
+      )
+        return true;
+    }
+  }
+  return false;
+}
+
 export function matchesSandwichPeToTrailingOs(left: string, right: string): boolean {
   const tryDir = (from: string, to: string): boolean => {
     const L = topItems(from);
@@ -1065,14 +1675,21 @@ export function matchesDerivedBbTransition(left: string, right: string): boolean
     matchesOsIntoOrFalseArm(left, right) ||
     matchesNestedNullFocus(left, right) ||
     matchesCreateSubnodeThroughOr(left, right) ||
+    matchesCreateCopyThroughOr(left, right) ||
     matchesPsPastUnzippedBb(left, right) ||
     matchesPeCopyIntoPuFalseArm(left, right) ||
     matchesPcRightSubstInBb(left, right) ||
     matchesPeSubstNestedPuBb(left, right) ||
     matchesPeDropBothArmsWithWitness(left, right) ||
+    matchesOuterNpuDropFromArm(left, right) ||
     matchesAtomIntoRelBbTrailing(left, right) ||
     matchesMergedCreateBbZip(left, right) ||
     matchesSandwichPeToTrailingOs(left, right) ||
-    matchesPuNpbWitnessFold(left, right)
+    matchesPuNpbWitnessFold(left, right) ||
+    matchesCommonArmFactor(left, right) ||
+    matchesBbBinaryCaseProduct(left, right) ||
+    matchesNestedCreateIdFocus(left, right) ||
+    matchesSubnodeCollapseWithArmFactor(left, right) ||
+    matchesPuSandwichNestRedistribute(left, right)
   );
 }

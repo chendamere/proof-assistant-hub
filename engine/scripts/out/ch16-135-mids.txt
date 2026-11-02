@@ -1,0 +1,54 @@
+%% s0 (with s1 Ps->Pb)
+%% hop 0: rules-of-relationship-of-subnode-0-lbifibj
+%% s1 (with s1 Ps->Pb)
+%% hop 0: rules-of-relationship-of-subnode-5-ibjinu
+%% s6
+%% hop 0: theorems-of-node-null-comparison-36-inumsm
+\Rq, i \Ob m_1, m_1 \Pc j, i \nPu, m_1 \Os, i \Ob m, \Bb{if(m \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 1: rules-of-node-connectivity-75-icjmnu
+\Rq, i \Ob m_1, i \nPu, m_1 \Pc j, m_1 \Os, i \Ob m, \Bb{if(m \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 2: swap-theorems-of-same-operand-63-inuibn
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, m_1 \Os, i \Ob m, \Bb{if(m \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 3: swap-subnode-release
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, i \Ob m, m_1 \Os, \Bb{if(m \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 4: rules-of-node-connectivity-51-icjmbn
+\Rq, i \nPu, i \Ob m_1, i \Ob m, m_1 \Pc j, m_1 \Os, \Bb{if(m \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 5: rules-of-node-connectivity-20-mslbifi
+\Rq, i \nPu, i \Ob m_1, i \Ob m, m_1 \Pc j, \Bb{if(m \Pc t)}{, m_1 \Os, \Ot n, }{, m_1 \Os, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 6: swap-temp-release
+\Rq, i \nPu, i \Ob m_1, i \Ob m, m_1 \Pc j, \Bb{if(m \Pc t)}{, \Ot n, m_1 \Os, }{, m_1 \Os, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 7: swap-id-release
+\Rq, i \nPu, i \Ob m_1, i \Ob m, m_1 \Pc j, \Bb{if(m \Pc t)}{, \Ot n, m_1 \Os, }{, i \Od n, m_1 \Os, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 8: equiv-code-dist
+%% s12
+%% hop 0: rules-of-node-connectivity-51-icjmbn
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, i \Ob m, \Bb{if(j \Pc t)}{, \Ot n, }{, i \Od n, }, m_1 \Os, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 1: equiv-code-dist
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, i \Ob m, \Bb{if(j \Pc t)}{, \Ot n, m_1 \Os, }{, i \Od n, m_1 \Os, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 2: swap-temp-release
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, i \Ob m, \Bb{if(j \Pc t)}{, m_1 \Os, \Ot n, }{, i \Od n, m_1 \Os, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 3: swap-id-release
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, i \Ob m, \Bb{if(j \Pc t)}{, m_1 \Os, \Ot n, }{, m_1 \Os, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 4: rules-of-node-connectivity-20-mslbifi
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, i \Ob m, m_1 \Os, \Bb{if(j \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 5: swap-subnode-release
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, m_1 \Os, i \Ob m, \Bb{if(j \Pc t)}{, \Ot n, }{, i \Od n, }, m \Os, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 6: equiv-code-dist
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, m_1 \Os, i \Ob m, \Bb{if(j \Pc t)}{, \Ot n, m \Os, }{, i \Od n, m \Os, }, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 7: swap-temp-release
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, m_1 \Os, i \Ob m, \Bb{if(j \Pc t)}{, m \Os, \Ot n, }{, i \Od n, m \Os, }, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 8: swap-id-release
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, m_1 \Os, i \Ob m, \Bb{if(j \Pc t)}{, m \Os, \Ot n, }{, m \Os, i \Od n, }, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 9: rules-of-node-connectivity-20-mslbifi
+%% s13
+%% hop 0: create-subnode
+\Rq, i \nPu, i \Ob m_1, m_1 \Pc j, m_1 \Os, \Bb{if(j \Pc t)}{, \Ot n, }{, i \Od n, }, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 1: rules-of-relationship-of-subnode-5-ibjinu
+%% s14
+%% hop 0: theorems-of-operators-and-relationships-3-titii
+\Rq, i \Pb j, \Bb{if(j \Pc t)}{, \Ot n, n \Pu, }{, i \Od n, }, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, },\\\\
+%% hop 1: id-not-null
+%% s16
+%% hop 0: DERIVED(matchesDerivedBbTransition)
+\Rq, i \Pb j, \Bb{if(j \Pc t)}{, \Ot n, n \Pu, n \Os, \Tc c_1, }{, i \Od n, n \nPu, \Bb{if(n \Pu)}{, n \Os, \Tc c_1, }{, n \Os, \Tc c_2, }, },\\\\
+%% hop 1: DERIVED(matchesDerivedBbTransition)

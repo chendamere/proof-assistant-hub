@@ -1,0 +1,141 @@
+#52 then s67
+ L ,i_1 \nPu,\Bb{j_1 \Pu}{,\In \Ps i_1,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \On,i_2 \On,j_1 \On,j_2 \On,\In \Pn i_1,i_1 \Ps i_2,j_1 \Ps j_2,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \On,i_2 \On,j_1 \On,j_2 \On,i_1 \Ps i_2,j_1 \Ps j_2,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s68
+ L ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \On,i_2 \On,j_1 \On,j_2 \On,i_1 \Ps i_2,j_1 \Ps j_2,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,i_2 \On,j_1 \On,j_2 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s69
+ L ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,i_2 \On,j_1 \On,j_2 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_2 \nPu,j_2 \nPu,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,i_2 \On,j_1 \On,j_2 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s70
+ L ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_2 \nPu,j_2 \nPu,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,i_2 \On,j_1 \On,j_2 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,j_2 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s71
+ L ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,j_2 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),i_2 \nPu,j_2 \nPu,i_2 \On,j_2 \On,Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s73
+ L ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),i_2 \nPu,j_2 \nPu,Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,i_2 \nPu,j_1 \Ps j_2,j_2 \nPu,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s74
+ L ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,i_2 \nPu,j_1 \Ps j_2,j_2 \nPu,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s75
+ L ,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,}{,i_1 \Ps i_2,i_1 \nPu,j_1 \Ps j_2,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s76
+ L ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s81
+ L ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,j_2 \Pu,Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+ R ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,},
+#52 then s83
+ L ,i_1 \nPu,\In \Ps i_1,\Bb{j_1 \Pu}{,i_1 \Ps i_2,j_1 \Ps j_2,}{,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \On,j_1 \On,Rc(i_1;j_1),},Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,
+ R ,\In \Ps i_1,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \nPu,\Bb{j_1 \Pu}{,}{,i_1 \On,j_1 \On,Rc(i_1;j_1),},Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,
+#52 then s85
+ L ,\In \Ps i_1,i_1 \Ps i_2,j_1 \Ps j_2,i_1 \nPu,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,
+ R ,i_1 \nPu,\In \Ps i_1,i_1 \Ps i_2,j_1 \Ps j_2,Rc(i_1;j_1),Rc(i_2;j_2),i_1 \Ps i_2,j_1 \Ps j_2,
+#53 0:then s4
+ L ,\In \Ps i,i \nPu,\Bb{j \Pu}{,j \Pu,i \nPu,i \On,}{,i \On,j \On,Rc(i;j),i \nPu,i \On,},
+ R ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,j \Pu,}{,i \On,j \On,Rc(i;j),i \nPu,i \On,},
+#53 0:then s7
+ L ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,j \Pu,Rc(i;j),j \Pu,}{,i \On,j \On,Rc(i;j),i \nPu,i \On,},
+ R ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \On,Rc(i;j),i \nPu,i \On,},
+#53 0:then s8
+ L ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \On,Rc(i;j),i \nPu,i \On,},
+ R ,i \nPu,\Bb{j \Pu}{,\In \Ps i,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \On,\In \Pn i,Rc(i;j),i \nPu,i \On,},
+#53 0:then s10
+ L ,i \nPu,\Bb{j \Pu}{,\In \Ps i,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \On,\In \Pn i,i \nPu,i \On,Rc(i;j),j \Pu,},
+ R ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \On,i \nPu,i \On,Rc(i;j),j \Pu,},
+#53 0:then s12
+ L ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,j \nPu,i \On,j \On,i \nPu,i \On,Rc(i;j),j \Pu,},
+ R ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,i \nPu,j \nPu,i \On,j \On,Rc(i;j),j \Pu,},
+#53 0:then s14
+ L ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,i \nPu,j \nPu,Rc(i;j),j \Pu,},
+ R ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \nPu,Rc(i;j),j \Pu,},
+#53 0:then s15
+ L ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,j \nPu,Rc(i;j),j \Pu,},
+ R ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,Rc(i;j),j \Pu,},
+#53 0:then s16
+ L ,\In \Pn i,i \nPu,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \On,Rc(i;j),j \Pu,},
+ R ,\In \Pn i,\Bb{j \Pu}{,i \nPu,i \On,Rc(i;j),j \Pu,}{,i \nPu,i \On,Rc(i;j),j \Pu,},
+#53 0:then s20
+ L ,\In \Pn i,i \nPu,i \nPu,i \On,Rc(i;j),j \Pu,
+ R ,i \nPu,\In \Ps i,i \nPu,i \On,Rc(i;j),j \Pu,
+#53 1:base s1
+ L ,j \Pu,i \nPu,i \On,
+ R ,i \nPu,i \On,j \Pu,
+#53 1:then s6
+ L ,\In \Ps j,j \nPu,\Bb{i \Pu}{,\Or,}{,i \On,j \On,Rc(i;j),i \nPu,i \On,},
+ R ,\In \Ps j,j \nPu,\Bb{i \Pu}{,\Or,}{,},i \On,j \On,Rc(i;j),i \nPu,i \On,
+#53 1:then s8
+ L ,\In \Ps j,j \nPu,i \nPu,i \On,j \On,Rc(i;j),i \nPu,i \On,
+ R ,j \nPu,i \nPu,i \On,j \On,\In \Pn j,Rc(i;j),i \nPu,i \On,
+#53 1:then s10
+ L ,j \nPu,i \nPu,i \On,j \On,\In \Pn j,i \nPu,i \On,Rc(i;j),j \Pu,
+ R ,\In \Ps j,j \nPu,i \nPu,i \On,j \On,i \nPu,i \On,Rc(i;j),j \Pu,
+#53 1:then s11
+ L ,\In \Ps j,j \nPu,i \nPu,i \On,j \On,i \nPu,i \On,Rc(i;j),j \Pu,
+ R ,\In \Ps j,j \nPu,i \nPu,i \On,i \nPu,i \On,j \On,Rc(i;j),j \Pu,
+#53 1:then s12
+ L ,\In \Ps j,j \nPu,i \nPu,i \On,i \nPu,i \On,j \On,Rc(i;j),j \Pu,
+ R ,\In \Ps j,i \nPu,i \On,i \nPu,j \nPu,i \On,j \On,Rc(i;j),j \Pu,
+#53 1:then s14
+ L ,\In \Ps j,i \nPu,i \On,i \nPu,j \nPu,Rc(i;j),j \Pu,
+ R ,\In \Ps j,i \nPu,i \On,j \nPu,Rc(i;j),j \Pu,
+#53 1:then s15
+ L ,\In \Ps j,i \nPu,i \On,j \nPu,Rc(i;j),j \Pu,
+ R ,j \nPu,\In \Ps j,i \nPu,i \On,Rc(i;j),j \Pu,
+#54 0:then s10
+ L ,\In \Ps j,i \nPu,j \nPu,i \On,j \On,Rc(i;j),Rc(i;k),j \Pu,k \Pu,
+ R ,i \nPu,j \nPu,i \On,j \On,\In \Pn j,Rc(i;j),Rc(i;k),j \Pu,k \Pu,
+#54 0:then s12
+ L ,i \nPu,j \nPu,i \On,j \On,\In \Pn j,Rc(i;k),Rc(i;j),j \Pu,k \Pu,
+ R ,\In \Ps j,i \nPu,j \nPu,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,
+#54 0:then s14
+ L ,\In \Ps j,i \nPu,j \nPu,i \On,Rc(i;k),j \On,Rc(i;j),j \Pu,k \Pu,
+ R ,\In \Ps j,i \nPu,i \On,Rc(i;k),j \nPu,j \On,Rc(i;j),j \Pu,k \Pu,
+#54 0:then s16
+ L ,\In \Ps j,i \nPu,i \On,Rc(i;k),j \nPu,j \On,Rc(i;j),j \Pu,k \Pu,k \Pu,
+ R ,\In \Ps j,i \nPu,i \On,Rc(i;k),k \Pu,j \nPu,j \On,Rc(i;j),j \Pu,k \Pu,
+#54 0:then s20
+ L ,\In \Ps j,Rc(i;k),i \nPu,j \nPu,Rc(i;j),j \Pu,k \Pu,
+ R ,\In \Ps j,Rc(i;k),j \nPu,Rc(i;j),j \Pu,k \Pu,
+#54 0:then s21
+ L ,\In \Ps j,Rc(i;k),j \nPu,Rc(i;j),j \Pu,k \Pu,
+ R ,j \nPu,\In \Ps j,Rc(i;k),Rc(i;j),j \Pu,k \Pu,
+#54 1:then s7
+ L ,\In \Ps i,i \nPu,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \On,j \On,Rc(i;j),Rc(i;k),j \Pu,k \Pu,},
+ R ,i \nPu,\Bb{j \Pu}{,\In \Ps i,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \On,j \On,\In \Pn i,Rc(i;j),Rc(i;k),j \Pu,k \Pu,},
+#54 1:then s9
+ L ,i \nPu,\Bb{j \Pu}{,\In \Ps i,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \On,j \On,\In \Pn i,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+ R ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+#54 1:then s10
+ L ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+ R ,\In \Ps i,\Bb{j \Pu}{,i \nPu,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,j \nPu,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+#54 1:then s12
+ L ,\In \Ps i,\Bb{j \Pu}{,i \nPu,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,i \nPu,j \nPu,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+ R ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,j \nPu,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+#54 1:then s13
+ L ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,j \nPu,i \On,j \On,Rc(i;k),Rc(i;j),j \Pu,k \Pu,},
+ R ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,i \On,Rc(i;k),j \nPu,j \On,Rc(i;j),j \Pu,k \Pu,},
+#54 1:then s15
+ L ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,i \On,Rc(i;k),j \nPu,j \On,Rc(i;j),j \Pu,k \Pu,k \Pu,},
+ R ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,i \nPu,i \On,Rc(i;k),k \Pu,j \nPu,j \On,Rc(i;j),j \Pu,k \Pu,},
+#54 1:then s19
+ L ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,Rc(i;k),i \nPu,j \nPu,Rc(i;j),j \Pu,k \Pu,},
+ R ,i \nPu,\In \Ps i,\Bb{j \Pu}{,Rc(i;k),Rc(i;j),j \Pu,k \Pu,}{,Rc(i;k),j \nPu,Rc(i;j),j \Pu,k \Pu,},
+#57 then s0
+ L ,i \nPu,\In \Ps i,i \Pc j,Rc(i;j),
+ R ,\In \Ps i,i \Pc j,i \nPu,Rc(i;j),
+#57 then s2
+ L ,\In \Ps i,i \Pc j,i \nPu,\Bb{j \Pu}{,}{,i \On,j \On,Rc(i;j),},
+ R ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \Pc j,}{,i \Pc j,i \On,j \On,Rc(i;j),},
+#57 then s3
+ L ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \Pc j,}{,i \Pc j,i \On,j \On,Rc(i;j),},
+ R ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \Pc j,}{,i \On,j \On,i \Pc j,Rc(i;j),},
+#57 then s4
+ L ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \Pc j,}{,i \On,j \On,i \Pc j,Rc(i;j),},
+ R ,i \nPu,\Bb{j \Pu}{,\In \Ps i,i \Pc j,}{,i \On,j \On,\In \Pn i,i \Pc j,Rc(i;j),},
+#57 then s6
+ L ,i \nPu,\Bb{j \Pu}{,\In \Ps i,i \Pc j,}{,i \On,j \On,\In \Pn i,Rc(i;j),i \Pc j,},
+ R ,\In \Ps i,i \nPu,\Bb{j \Pu}{,i \Pc j,}{,i \On,j \On,Rc(i;j),i \Pc j,},
