@@ -30,7 +30,9 @@ proof:\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{,}{, j_0 \Pu,}, i_0 \Pe j_0, i_0 \Os, j_0 \Os,\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, j_0 \Pu, i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,\\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, j_0 \Pu, i_0 \Pu,}, i_0 \Os, j_0 \Os,\\\\\\
+\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pe j_0, j_0 \Pu,}, i_0 \Os, j_0 \Os,\\\\\\
+\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pe j_0, i_0 \Pu,}, i_0 \Os, j_0 \Os,\\\\\\
+\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pu, i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pu, j_0 \Pu,}, i_0 \Os, j_0 \Os,\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{,i_0 \nPu, i_0 \Pu, j_0 \Pu,}, i_0 \Os, j_0 \Os,\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{,\Or, j_0 \Pu,}, i_0 \Os, j_0 \Os,\\\\\\
@@ -56,8 +58,6 @@ proof:\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \nPe j_0, i_0 \Os, j_0 \Os, \\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{,}{, j_0 \Pu,}, i_0 \nPe j_0, i_0 \Os, j_0 \Os, \\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{, i_0 \nPe j_0,}{, j_0 \Pu, i_0 \nPe j_0,}, i_0 \Os, j_0 \Os, \\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{, i_0 \nPe j_0,}{, j_0 \Pu, i_0 \nPu,}, i_0 \Os, j_0 \Os, \\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{, i_0 \nPe j_0,}{, i_0 \nPu, j_0 \Pu,}, i_0 \Os, j_0 \Os, \\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{, i_0 \nPe j_0,}{, j_0 \Pu,}, i_0 \Os, j_0 \Os, \\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{,i_0 \Pu,  i_0 \nPe j_0,}{, j_0 \Pu,}, i_0 \Os, j_0 \Os, \\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{,i_0 \Pu, j_0 \nPu,}{, j_0 \Pu,}, i_0 \Os, j_0 \Os, \\\\\\
@@ -132,9 +132,10 @@ proof:\\
 , \Blb{if(i \Pne j)}{,}{,}\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
 \Rq, j \Oc j_0, i \Oc i_0, Rc(i_0; j_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
-\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0, i_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
-\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0, i_0), \Blb{if(j_0 \Pe i_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
-\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0, i_0), \Blb{if(j_0 \Pe i_0)}{,j_0 \Os, i_0 \Os, }{, j_0 \Os, i_0 \Os, }\\\\\\
+\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0; i_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
+\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0; i_0), \Blb{if(j_0 \Pe i_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
+\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0; i_0), \Blb{if(j_0 \Pe i_0)}{,j_0 \Os, i_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
+\Rq, j \Oc j_0, i \Oc i_0, Rc(j_0; i_0), \Blb{if(j_0 \Pe i_0)}{,j_0 \Os, i_0 \Os, }{, j_0 \Os, i_0 \Os, }\\\\\\
 \Rq, \Blb{if(j \Pne i)}{,}{,}
 \end{math}
 \bigskip
@@ -160,8 +161,9 @@ proof:\\
 
 proof:\\
 \begin{math} 
-, \Blb{if(i \Pne j)}{,}{,}\\
+, \Ot m, \Blb{if(i \Pne j)}{,}{,}\\
 \Rq,\Ot m, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
+\Rq, i \Oc i_0, \Ot m, j \Oc j_0, Rc(i_0; j_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0,\Ot m, Rc(i_0; j_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Ot m, \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, }{, i_0 \Os, j_0 \Os, }\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Blb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os,\Ot m, }{, i_0 \Os, j_0 \Os,\Ot m, }\\\\\\
@@ -211,16 +213,56 @@ proof:\\
 , \Bb{if(i \Pne j)}{,\Bb{if(m \Pne n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pne n)}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\\\\\\
 \Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os,\Bb{if(m \Pne n)}{,\Tc c_1,}{,\Tc c_2,}, }{,i_0 \Os, j_0 \Os, \Bb{if(m \Pne n)}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\
+\Rq,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,\Bb{if(m \Pne n)}{,\Tc c_3,}{,\Tc c_4,},},\\\\
 \Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\\\\\\
 \Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, m \Oc m_0, n \Oc n_0, Rc(m_0;n_0), \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os, \Tc c_1,}{,m_0 \Os, n_0 \Os, \Tc c_2,}, }{,i_0 \Os, j_0 \Os, m \Oc m_0, n \Oc n_0, Rc(m_0;n_0), \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os,\Tc c_3,}{,m_0 \Os, n_0 \Os,\Tc c_4,},},\\\\\\\\
+\Rq,\Bb{if(i \Pne j)}{,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,\Bb{if(i \Pne j)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),j_0 \Os,i_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,i_0 \Os,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),j_0 \Os,i_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_4,},},\\\\
 \Rq, m \Oc m_0, n \Oc n_0, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\\\\\\
 \Bb{if(i_0 \Pe j_0)}{, Rc(m_0;n_0), \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os, \Tc c_1,}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os, \Tc c_2,}, }{, Rc(m_0;n_0), \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os,\Tc c_3,}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os,\Tc c_4,},},\\\\\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),j_0 \Os,i_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,i_0 \Os,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),j_0 \Os,i_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,Rc(m_0;n_0),i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,Rc(m_0;n_0),j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,\Bb{if(i \Pne j)}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),\Bb{if(i \Pne j)}{,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,j_0 \Os,i_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,i_0 \Os,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,j_0 \Os,i_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_1,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,},}{,j_0 \Os,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_3,}{,m_0 \Os,n_0 \Os,i_0 \Os,\Tc c_4,},},\\\\
 \Rq, m \Oc m_0, n \Oc n_0, Rc(m_0;n_0), i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\\\\\\
 \Bb{if(i_0 \Pe j_0)}{, \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os, \Tc c_1,}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os, \Tc c_2,}, }{, \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os,\Tc c_3,}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os,\Tc c_4,},},\\\\\\\\
 \Rq, m \Oc m_0, n \Oc n_0, Rc(m_0;n_0), i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\\\\\\
 \Bb{if(m_0 \Pe n_0)}{, \Bb{if(i_0 \Pe j_0)}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os, \Tc c_1,}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os, \Tc c_3,}, }{, \Bb{if(i_0 \Pe j_0)}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os,\Tc c_2,}{,m_0 \Os, n_0 \Os,i_0 \Os, j_0 \Os,\Tc c_4,},},\\\\\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,\Bb{if(i_0 \Pe j_0)}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_2,}{,m_0 \Os,n_0 \Os,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),j \Oc j_0,i \Oc i_0,Rc(i_0; j_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),j \Oc j_0,Rc(i_0; j_0),i \Oc i_0,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,m_0 \Os,n_0 \Os,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),j \Oc j_0,Rc(i_0; j_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i \Oc i_0,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,m_0 \Os,n_0 \Os,i \Oc i_0,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),Rc(i_0; j_0),j \Oc j_0,\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i \Oc i_0,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,m_0 \Os,n_0 \Os,i \Oc i_0,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),Rc(i_0; j_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,i \Oc i_0,j \Oc j_0,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_3,},}{,m_0 \Os,n_0 \Os,i \Oc i_0,j \Oc j_0,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
 \Rq, m \Oc m_0, n \Oc n_0, Rc(m_0;n_0),\\\\\\
 \Bb{if(m_0 \Pe n_0)}{,m_0 \Os, n_0 \Os, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, \Tc c_1,}{,i_0 \Os, j_0 \Os, \Tc c_3,}, }{,m_0 \Os, n_0 \Os, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os,\Tc c_2,}{,i_0 \Os, j_0 \Os,\Tc c_4,},},\\\\\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,m_0 \Os,n_0 \Os,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_2,}{,i_0 \Os,j_0 \Os,\Tc c_4,},},\\\\
+\Rq,m \Oc m_0,n \Oc n_0,Rc(m_0;n_0),\Bb{if(m_0 \Pe n_0)}{,m_0 \Os,n_0 \Os,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,m_0 \Os,n_0 \Os,\Bb{if(i \Pne j)}{,\Tc c_2,}{,\Tc c_4,},},\\\\
 \Rq, \Bb{if(m \Pne n)}{,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Pne j)}{,\Tc c_2,}{,\Tc c_4,},},
 \end{math}
 \bigskip
@@ -605,41 +647,128 @@ proof:\\
 \bigskip
 proof:\\
 \begin{math} 
-, \Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),i \Oc i_1 , i_1 \Os, j \Oc j_1, j_1 \Os, \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), i_1 \Os, j_1 \Os, \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1, j_1), i_1 \Os, j_1 \Os, \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , i_0 \Ps i_1, j \Oc j_0, j \Oc j_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), i_0 \Ps i_1, j_0 \Ps j_1, \\\\\\
-\Bb{if(i_0 \Pe j_0)}{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), i_0 \Ps i_1, j_0 \Ps j_1, \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, \Bb{if(i_0 \Pe j_0)}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_3,},}{,i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, i_0 \Ps i_1, j_0 \Ps j_1, \Bb{if(i_0 \Pe j_0)}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Ps i_1, j_0 \Ps j_1, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, i_0 \Ps i_1, j_0 \Ps j_1, \Bb{if(i_0 \Pe j_1)}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Ps i_1, j_0 \Ps j_1, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, j_0 \Ps j_1, i_0 \Ps i_1, \Bb{if(i_0 \Pe j_1)}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Ps i_1, j_0 \Ps j_1, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, j_0 \Ps j_1, i_0 \Ps i_1, \Bb{if(i_1 \Pe j_1)}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Ps i_1, j_0 \Ps j_1, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0,i \Oc i_1 , j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, \Bb{if(i_1 \Pe j_1)}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i \Oc i_1 , j \Oc j_1, Rc(i_1, j_1), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, i_0 \Os, j_0 \Os, \Bb{if(i_1 \Pe j_1)}{, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, i_0 \Os, j_0 \Os, i \Oc i_1 , j \Oc j_1, Rc(i_1, j_1), \Bb{if(i_1 \Pe j_1)}{, i_1 \Os, j_1 \Os, \Tc c_1, }{, i_1 \Os, j_1 \Os, \Tc c_3,},}{, i_0 \Os, j_0 \Os, i \Oc i_1 , j \Oc j_1, Rc(i_1, j_1), i_1 \Os, j_1 \Os, \Tc c_2, },\\\\\\\\
-\Rq, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \\\\\\
-\Bb{if(i_0 \Pe j_0)}{, i_0 \Os, j_0 \Os,  \Bb{if(i \Pne j)}{, \Tc c_1, }{, \Tc c_3,},}{, i_0 \Os, j_0 \Os, \Tc c_2, },\\\\\\\\
-\Rq, \Bb{if(i \Pne j)}{,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Tc c_2,},
+, \Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,i_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,i_1 \Os,j \Oc j_1,j_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,i \Oc i_1,Rc(i_0; j_0),i_1 \Os,j \Oc j_1,j_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,Rc(i_0; j_0),i_1 \Os,j \Oc j_1,j_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,Rc(i_0; j_0),j \Oc j_1,i_1 \Os,j_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),i_1 \Os,j_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_1 \Os,j_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_1 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,i_0 \Ps i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,i_0 \Ps i_1,j \Oc j_0,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,i_0 \Ps i_1,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,Rc(i_0; j_0),j_0 \Ps j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),i_0 \Ps i_1,Rc(i_1; j_1),j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,i_0 \Ps i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,i_0 \Ps i_1,j \Oc j_0,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,i_0 \Ps i_1,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Ps i_1,j_0 \Ps j_1,\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Ps i_1,j_0 \Ps j_1,\Bb{if(i_0 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_0 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,i_0 \Ps i_1,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,i_0 \Ps i_1,j \Oc j_0,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,j_0 \Ps j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j_0 \Ps j_1,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,j_0 \Ps j_1,i_0 \Ps i_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Ps i_1,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Ps i_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),j_0 \Ps j_1,i_0 \Ps i_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1),i_0 \Ps i_1,j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),i_0 \Ps i_1,Rc(i_1; j_1),j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,Rc(i_0; j_0),Rc(i_1; j_1),j_0 \Ps j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,Rc(i_0; j_0),j_0 \Ps j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,i_0 \Ps i_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,i_0 \Ps i_1,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,i_0 \Ps i_1,j \Oc j_0,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,j_0 \Ps j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,i \Oc i_1,j \Oc j_0,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,i \Oc i_1,j \Oc j_1,Rc(i_0; j_0),Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,i \Oc i_1,Rc(i_0; j_0),j \Oc j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,j \Oc j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,j \Oc j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_0 \Os,j_0 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,j \Oc j_1,i_0 \Os,Rc(i_1; j_1),j_0 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,j \Oc j_1,i_0 \Os,j_0 \Os,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,i_0 \Os,j \Oc j_1,j_0 \Os,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i \Oc i_1,i_0 \Os,j_0 \Os,j \Oc j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,i \Oc i_1,j_0 \Os,j \Oc j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,j_0 \Os,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,j_0 \Os,i \Oc i_1,j \Oc j_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,Rc(i_1; j_1),\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,Rc(i_1; j_1),i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,j_0 \Os,i \Oc i_1, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,j \Oc j_1,Rc(i_1; j_1),\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,j \Oc j_1,Rc(i_1; j_1),i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,j_0 \Os, \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),\Bb{if(i_1 \Pe j_1)}{,i_1 \Os,j_1 \Os,\Tc c_1,}{,i_1 \Os,j_1 \Os,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,i_0 \Os,j_0 \Os,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Os,j_1 \Os,\Tc c_2,},\\\\
+\Rq, i \Oc i_0,j \Oc j_0,Rc(i_0; j_0), \\\\\\
+\Bb{if(i_0 \Pe j_0)}{,i_0 \Os,j_0 \Os,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,i_0 \Os,j_0 \Os,\Tc c_2,},\\\\
+\Rq, \Bb{if(i \Pne j)}{,\Bb{if(i \Pne j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Tc c_2,},\\\\
 \end{math}
 \bigskip
 \bigskip
@@ -721,6 +850,10 @@ proof:\\
 \begin{math} 
 , i \Pne j, i \Pu,\\
 \Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i \Pu,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, i \Pu, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i \Pu, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, i \Pu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, i \Pu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, i \Ps i_0, i \Pu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, i \Ps i_0, i_0 \Pu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
@@ -734,6 +867,9 @@ proof:\\
 \Rq,  i \Oc i_0, j \Oc j_0, j \Ps j_0, j_0 \Pu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j \Ps j_0, j \Pu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j \Pu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), j \Pu, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, j \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j \Pu, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, j \Pu,  \\\\
 \Rq, i \Pne j, j \Pu,
 \end{math}
@@ -751,26 +887,47 @@ proof 1:\\
 \begin{math} 
 , i \Pne j, i \nPu,\\
 \Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i \nPu,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, i \nPu, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i \nPu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i \nPu, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, i \nPu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, i \nPu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, i \Ps i_0, i \nPu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, i \Ps i_0, i_0 \nPu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, i_0 \nPu, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0, i_0 \nPu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0, i_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \On, j_0 \On, Rc(i_0; j_0),}, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, i_0 \nPu,\Bb{if(j_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, i_0 \nPu, i_0 \Pe j_0,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, i_0 \Pe j_0, i_0 \nPu,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, i_0 \Pe j_0, j_0 \nPu,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, j_0 \nPu, i_0 \Pe j_0,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{,j_0 \Pu, j_0 \nPu, i_0 \Pe j_0,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{,j_0 \Pu, i_0 \Pe j_0, j_0 \nPu,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, i_0 \Pe j_0, j_0 \Pu, j_0 \nPu,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, i_0 \Pe j_0, \Or,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(j_0 \Pu)}{, \Or,}{, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j_0 \nPu, i_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, i_0 \nPu, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,  i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{, \Or,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0, \Or,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{, i_0 \Pe j_0, i_0 \Pu, i_0 \nPu,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{, i_0 \Pu, i_0 \Pe j_0, i_0 \nPu,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{,i_0 \Pu, i_0 \nPu, i_0 \Pe j_0,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{,i_0 \Pu, i_0 \Pe j_0, i_0 \nPu,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{,i_0 \Pu, i_0 \Pe j_0, j_0 \nPu,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{,i_0 \Pu, j_0 \nPu, i_0 \Pe j_0,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\\\\\
+\Rq,  i \Oc i_0, j \Oc j_0,\Bb{if(i_0 \Pu)}{, j_0 \nPu, i_0 \Pu, i_0 \Pe j_0,}{, j_0 \nPu, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0,j_0 \nPu, \Bb{if(i_0 \Pu)}{, i_0 \Pu, i_0 \Pe j_0,}{, i_0 \On, j_0 \On, Rc(i_0; j_0), i_0 \Pe j_0,}, i_0 \Os, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j_0 \nPu, \Bb{if(i_0 \Pu)}{,i_0 \Pu,}{, i_0 \On, j_0 \On, Rc(i_0; j_0),}, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j_0 \nPu, \Bb{if(i_0 \Pu)}{,}{, i_0 \On, j_0 \On, Rc(i_0; j_0),}, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j_0 \nPu,  Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j \Ps j_0,  j_0 \nPu,  Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
 \Rq,  i \Oc i_0, j \Oc j_0, j \Ps j_0,  j \nPu,  Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\\\
+\Rq,  i \Oc i_0, j \Oc j_0, j \nPu, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), j \nPu, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, j \nPu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,  i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j \nPu, j_0 \Os,  \\\\
 \Rq,  i \Oc i_0, j \Oc j_0,   Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, j \nPu,  \\\\\\\\
 \Rq, i \Pne j, j \nPu,
 \end{math}
@@ -822,23 +979,66 @@ proof 2:\\
 proof:\\
 \begin{math} 
 , i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{,}{, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{, \Tc c_2,},\\\\\\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu,}{, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu,}{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{, \Tc c_2,},  \\\\\\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu, \Bb{if(j_1 \Pu)}{,}{,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{, \Tc c_2,},  \\\\\\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu, \Bb{if(j_1 \Pu)}{,}{, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu, \Bb{if(j_1 \Pu)}{, j_1 \Pu,}{, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\\\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu,}{, i_1 \Pu, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\\\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, j_1 \Pu,}{, i_1 \Pu, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, i_1 \Pe j_1, j_1 \Pu,}{, i_1 \Pu, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, i_1 \Pe j_1,}{, i_1 \Pu, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, i_1 \Pe j_1,}{, i_1 \Pu, j_1 \nPu, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, i_1 \Pe j_1,}{, i_1 \Pu, i_1 \nPe j_1, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, i_1 \Pe j_1,}{, i_1 \Pu, j_1 \nPu, i_1 \nPe j_1,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{ ,\Tc c_2,},  \\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, i_1 \Pe j_1, }{, i_1 \Pu, j_1 \nPu, i_1 \nPe j_1,}, }{, i_1 \nPu, j_1 \Pu, i_1 \Pe j_1,}, \\\\\\
 \Bb{if(i_1 \Pe j_1)}{, \Tc c_1, }{, \Tc c_2,},  \\\\\\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, i_1 \Pe j_1, \Tc c_1, }{, i_1 \Pu, j_1 \nPu, i_1 \nPe j_1, \Tc c_2,}, }{, i_1 \nPu, j_1 \Pu, i_1 \Pe j_1, \Tc c_1,},  \\\\\\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, \Tc c_1, }{, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\\\\\
+\Rq, \Bb{if(i_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, \Tc c_1, }{, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
 \Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\\\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, i_1 \Pu, j_1 \Pne j_2, j_1 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2, j_1 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, i_1 \Pu, j_1 \Pne j_2, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2, j_1 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2, j_2 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, i_2 \nPu, j_1 \Pne j_2, j_1 \Pu, \Tc c_1,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, i_2 \nPu, j_1 \Pne j_2, j_2 \Pu, \Tc c_1,},  \\\\
 \Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu, \Tc c_1,},  \\\\\\\\
 \Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, i_2 \Pe j_2, \Tc c_1, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, i_2 \nPe j_2, \Tc c_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu, i_2 \Pe j_2, \Tc c_1,},  \\\\\\\\
 \Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, i_2 \Pe j_2, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, i_2 \nPe j_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu, i_2 \Pe j_2,},\\\\\\
 \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,}, \\\\\\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, i_2 \Pe j_2, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, i_2 \nPe j_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, i_2 \Pe j_2, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, i_2 \nPe j_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, i_2 \nPe j_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, i_2 \nPe j_2,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, i_2 \nPe j_2, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, i_1 \Pu, j_1 \Pne j_2, j_2 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, i_1 \Pu, j_1 \Pne j_2, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, i_1 \Pu, j_1 \Pne j_2, j_2 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, i_1 \Pu, j_1 \Pne j_2, j_1 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu,}, }{, i_1 \Pne i_2, i_2 \nPu, j_1 \Pne j_2, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu,}, }{, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, j_2 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu,}, }{, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
 \Rq, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \Pu, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pu, j_1 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu,},\\\\\\
 \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,}, \\\\\\\\
+\Rq, \Bb{if(i_1 \Pu)}{, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, }{, i_1 \Pu, j_1 \nPu,}, }{, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, i_1 \Pu, j_1 \Pu, }{, i_1 \Pu, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,},  \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,}, \\\\\\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu, \Bb{if(j_1 \Pu)}{, j_1 \Pu, }{, j_1 \nPu,}, }{, i_1 \nPu, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, i_1 \Pu, \Bb{if(j_1 \Pu)}{, j_1 \Pu, }{, j_1 \nPu,}, }{, j_1 \Pu,},  \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,}, \\\\\\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{, j_1 \Pu, }{, j_1 \nPu,}, }{, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{,}{, j_1 \nPu,}, }{, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{, \Bb{if(j_1 \Pu)}{,}{,}, }{, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},  \\\\
 \Rq, i_1 \Pne i_2, j_1 \Pne j_2, \Bb{if(i_1 \Pu)}{,}{, j_1 \Pu,}, \Bb{if(i_2 \Pe j_2)}{, \Tc c_1, }{, \Tc c_2,},
 \end{math}
 \bigskip
@@ -859,62 +1059,180 @@ proof:\\
 \bigskip
 proof:\\
 \begin{math} 
-,  i \nPu, j \nPu, i \On, j \On, i \Pne j,\\
-\Rq, i \nPu, j \nPu, i \On, j \On,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\
-\Rq, i \nPu, j \nPu, i \Oc i_1, i_1 \Os, j \Oc j_1, j_1 \Os, i \On, j \On,\\\\
-i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\
-\Rq, i \nPu, j \nPu, i \Oc i_1, j \Oc j_1, Rc(i_1, j_1), i_1 \Os, j_1 \Os, i \On, j \On,\\\\
-i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\
-\Rq, i \nPu, j \nPu, i \Oc i_1, j \Oc j_1, i \On, j \On,i \Oc i_0, j \Oc j_0, Rc(i_1, j_1),\\\\
- Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, i \nPu, j \Oc j_1, j \nPu, i \On, j \On,i \Oc i_0, j \Oc j_0, Rc(i_1, j_1),\\\\
- Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, i \Ps i_1, i \nPu, j \Oc j_1, j \Ps j_1, j \nPu, i \On, j \On,i \Oc i_0, j \Oc j_0,\\\\
-  Rc(i_1, j_1),Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, i \Ps i_1, i_1 \nPu, j \Oc j_1, j \Ps j_1, j_1 \nPu, i \On, j \On,i \Oc i_0, j \Oc j_0,\\\\
-  Rc(i_1, j_1),Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, i \Ps i_1, j \Oc j_1, j \Ps j_1, i \On, j \On,i \Oc i_0, j \Oc j_0,\\\\
- i_1 \nPu, j_1 \nPu, Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, i \Ps i_1, j \Oc j_1, j \Ps j_1, i \On, j \On,i \Oc i_0, j \Oc j_0,\\\\
- i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, i \Ps i_1, j \Oc j_1,  j_1 \nPu, j \Ps j_1, i \On, i_1 \On, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \Ps i_1, i \On, i_1 \On, j \Ps j_1, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, i \Ps i_1, j \On, j_1 \On, j \Ps j_1,i \Oc i_0, j \Oc j_0,\\\\
- Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, i \Ps i_1, j \On, j_1 \On, j \Ps j_1,i \Oc i_0, i \Ps i_0, j \Oc j_0,\\\\
- j \Ps j_0, Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- i \Ps i_1, i \Ps i_0, j \Ps j_1, j \Ps j_0, Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- i \Ps i_1, i_1 \Ps i_0, j \Ps j_1, j_1 \Ps j_0, Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- i \Ps i_1, j \Ps j_1, i_1 \Ps i_0, j_1 \Ps j_0, Rc(i_1, j_1), Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- i \Ps i_1, j \Ps j_1, i_1 \Ps i_0, j_1 \Ps j_0, Rc(i_1, j_1), Rc(i_0; j_0),  i_1 \Ps i_0, j_1 \Ps j_0,i_0 \Pe j_0, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Oc i_0, j \Oc j_0,\\\\
- i \Ps i_1, j \Ps j_1, i_1 \Ps i_0, j_1 \Ps j_0, Rc(i_1, j_1), Rc(i_0; j_0),  i_1 \Ps i_0, j_1 \Ps j_0,i_1 \Pe j_1, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Ps i_1, j \Ps j_1,i \Oc i_0, j \Oc j_0,\\\\
-  Rc(i_1, j_1), Rc(i_0; j_0),i_1 \Pe j_1, i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Ps i_1, j \Ps j_1,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Os, j_0 \Os, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i_1 \nPu, j \Oc j_1,  j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,i \Ps i_1, j \Ps j_1,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu, j \Oc j_1,  j \Ps j_1, j_1 \nPu, i \On, i_1 \On, j \On, j_1 \On,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i \Ps i_1, j \Oc j_1,  j \Ps j_1, i \On, j \On, i_1 \nPu, i_1 \On, j_1 \nPu, j_1 \On,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i \Ps i_1, j \Oc j_1,  j \Ps j_1, i \On, j \On, i_1 \nPu,j_1 \nPu,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i \Ps i_1, i_1 \nPu, j \Oc j_1,  j \Ps j_1,j_1 \nPu, i \On, j \On,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1,i \Ps i_1, i \nPu, j \Oc j_1,  j \Ps j_1,j \nPu, i \On, j \On,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, i \nPu, j \Oc j_1,j \nPu, i \On, j \On,\\\\
-  Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os,  \\\\\\
-\Rq, i \Oc i_1, j \Oc j_1, Rc(i_1, j_1),i_1 \Pe j_1, i_1 \Os, j_1 \Os, i \nPu,j \nPu, i \On, j \On,  \\\\\\
-\Rq, i \Pne j, i \nPu, j \nPu, i \On, j \On,
+, i \nPu,j \nPu,i \On,j \On,i \Pne j,\\
+\Rq, i \nPu,j \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,i_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,i_1 \Os,j \Oc j_1,j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,i_1 \Os,j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Os,j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,i_1 \Os,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i_1 \Os,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i \Oc i_0,i_1 \Os,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,i_1 \Os,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_1 \Os,i_0 \Pe j_0,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_1 \Os,i_0 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,i_1 \Os,j_0 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),j_1 \Os,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j_1 \Os,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,j_1 \Os,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j_1 \Os,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \Os,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),j_1 \Os,i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,j_1 \Os,i_0 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_1 \Os,j_0 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,j_1 \Os,i_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,i \On,Rc(i_1; j_1),j \On,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,i \On,j \On,Rc(i_1; j_1),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,i \On,j \On,i \Oc i_0,Rc(i_1; j_1),j \Oc j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \nPu,j \nPu,i \Oc i_1,j \Oc j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \nPu,i \Oc i_1,j \nPu,j \Oc j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \nPu,j \nPu,j \Oc j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \nPu,j \Oc j_1,j \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i \nPu,j \Oc j_1,j \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i \nPu,j \Oc j_1,j \Ps j_1,j \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j \Ps j_1,j \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,i_1 \nPu,j \Ps j_1,j_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,j_1 \nPu,i_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,i_1 \nPu,j \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,i_1 \nPu,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,i \Oc i_0,i_1 \nPu,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,i_1 \nPu,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j_1 \nPu,j \On,i \Oc i_0,j \Oc j_0,i_1 \nPu,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,j_1 \nPu,i \Oc i_0,j \Oc j_0,i_1 \nPu,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j_1 \nPu,j \Oc j_0,i_1 \nPu,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \nPu,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,i_1 \nPu,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i_1 \nPu,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,i_1 \nPu,j \On,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,i_1 \nPu,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i \Oc i_0,j_1 \nPu,j \Oc j_0,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,j_1 \nPu,i \Oc i_0,j \Oc j_0,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j_1 \nPu,j \On,i \Oc i_0,j \Oc j_0,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,i \Oc i_0,j \Oc j_0,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,j \On,i \Oc i_0,j \Oc j_0,i_1 \On,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,j \On,i \Oc i_0,i_1 \On,j \Oc j_0,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,j \On,i_1 \On,i \Oc i_0,j \Oc j_0,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,i_1 \On,j \On,i \Oc i_0,j \Oc j_0,j_1 \On,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,i_1 \On,j \On,i \Oc i_0,j_1 \On,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,i \Ps i_1,j_1 \nPu,j \Ps j_1,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \Ps i_1,j \Ps j_1,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \Ps i_1,i \On,j \Ps j_1,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \Ps i_1,i \On,i_1 \On,j \Ps j_1,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i \Ps i_1,i_1 \On,j \Ps j_1,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,i \Ps i_1,j \Ps j_1,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,i \Ps i_1,j \On,j \Ps j_1,j_1 \On,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,i \Ps i_1,j \On,j_1 \On,j \Ps j_1,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,i \Ps i_1,j \On,j_1 \On,j \Ps j_1,i \Oc i_0,i \Ps i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,i \Ps i_1,j \On,j_1 \On,j \Ps j_1,i \Oc i_0,i \Ps i_0,j \Oc j_0,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,i \Ps i_1,j_1 \On,j \Ps j_1,i \Oc i_0,i \Ps i_0,j \Oc j_0,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,i \Oc i_0,i \Ps i_0,j \Oc j_0,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,i \Oc i_0,j \Ps j_1,i \Ps i_0,j \Oc j_0,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,j \Ps j_1,i \Ps i_0,j \Oc j_0,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,i \Ps i_0,j \Ps j_1,j \Oc j_0,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,i \Ps i_0,j \Oc j_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,j \Oc j_0,i \Ps i_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,i \Ps i_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,i_1 \Ps i_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,i_1 \Ps i_0,j \Ps j_1,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,i_1 \Ps i_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,j_1 \Ps j_0,i_1 \Ps i_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,j_1 \Ps j_0,i_1 \Ps i_0,Rc(i_1; j_1),Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,j_1 \Ps j_0,Rc(i_1; j_1),i_1 \Ps i_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),j_1 \Ps j_0,i_1 \Ps i_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_0; j_0),i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),i_1 \Ps i_0,Rc(i_0; j_0),j_1 \Ps j_0,i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Ps i_0,j_1 \Ps j_0,i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),j_1 \Ps j_0,i_1 \Ps i_0,i_0 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),j_1 \Ps j_0,i_1 \Ps i_0,i_1 \Pe j_0,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),j_1 \Ps j_0,i_1 \Ps i_0,j_0 \Pe i_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Ps i_0,j_1 \Ps j_0,j_0 \Pe i_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Ps i_0,j_1 \Ps j_0,j_1 \Pe i_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Ps i_0,j_1 \Ps j_0,i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,i_1 \Ps i_0,j_1 \Ps j_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,j \Ps j_1,i_1 \Ps i_0,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,i_1 \Ps i_0,j \Ps j_1,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,i \Ps i_0,j \Ps j_1,j_1 \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,j \Oc j_0,i \Ps i_1,i \Ps i_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,j \Oc j_0,i \Ps i_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,i \Ps i_0,j \Oc j_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_0,i \Ps i_1,j \Oc j_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,j \Oc j_0,j \Ps j_1,j \Ps j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,j \Oc j_0,j \Ps j_0,j \Ps j_1,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Oc i_0,i \Ps i_1,j \Oc j_0,j \Ps j_1,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,i \Oc i_0,j \Oc j_0,j \Ps j_1,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,i \Oc i_0,j \Ps j_1,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,i \Oc i_0,j \Oc j_0,Rc(i_1; j_1),Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,i \Oc i_0,Rc(i_1; j_1),j \Oc j_0,Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,Rc(i_1; j_1),i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_1 \Pe j_1,i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,Rc(i_1; j_1),i \Oc i_0,j \Oc j_0,i_1 \Pe j_1,Rc(i_0; j_0),i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,Rc(i_1; j_1),i \Oc i_0,i_1 \Pe j_1,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i \Oc i_0,j \Oc j_0,Rc(i_0; j_0),i_0 \Os,j_0 \Os,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,i \Ps i_1,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,i \Ps i_1,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,i \Ps i_1,j \On,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i \Ps i_1,i_1 \On,j \On,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \Ps i_1,i \On,i_1 \On,j \On,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,j \Oc j_1,i \Ps i_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i_1 \nPu,i \Ps i_1,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,j \Ps j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,i_1 \On,j \Ps j_1,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,i \On,j \Ps j_1,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j_1 \nPu,j \Ps j_1,i \On,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,i_1 \nPu,j \Ps j_1,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,i \On,j_1 \nPu,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,i_1 \nPu,j_1 \nPu,i_1 \On,j \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,i_1 \nPu,j_1 \nPu,j \On,i_1 \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,i_1 \nPu,j \On,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i_1 \nPu,i_1 \On,j_1 \nPu,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i_1 \nPu,i_1 \On,j_1 \nPu,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,j \On,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \On,i_1 \nPu,j \On,j_1 \nPu,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,i \On,j \On,j_1 \nPu,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,i \On,j_1 \nPu,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,j \Oc j_1,i_1 \nPu,j \Ps j_1,j_1 \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i_1 \nPu,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i \nPu,j \Oc j_1,j \Ps j_1,j_1 \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \Ps i_1,i \nPu,j \Oc j_1,j \Ps j_1,j \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \nPu,j \Oc j_1,j \Ps j_1,j \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,i \nPu,j \Oc j_1,j \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,i \nPu,j \nPu,i \On,j \On,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,i \nPu,j \nPu,i \On,Rc(i_1; j_1),j \On,i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,i \nPu,j \nPu,Rc(i_1; j_1),i \On,j \On,i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,i \nPu,Rc(i_1; j_1),j \nPu,i \On,j \On,i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \nPu,j \nPu,i \On,j \On,i_1 \Pe j_1,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \nPu,j \nPu,i \On,i_1 \Pe j_1,j \On,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \nPu,j \nPu,i_1 \Pe j_1,i \On,j \On,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i \nPu,i_1 \Pe j_1,j \nPu,i \On,j \On,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i \nPu,j \nPu,i \On,j \On,i_1 \Os,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i \nPu,j \nPu,i \On,i_1 \Os,j \On,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i \nPu,j \nPu,i_1 \Os,i \On,j \On,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i \nPu,i_1 \Os,j \nPu,i \On,j \On,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,i \nPu,j \nPu,i \On,j \On,j_1 \Os,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,i \nPu,j \nPu,i \On,j_1 \Os,j \On,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,i \nPu,j \nPu,j_1 \Os,i \On,j \On,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,i \nPu,j_1 \Os,j \nPu,i \On,j \On,\\\\
+\Rq, i \Oc i_1,j \Oc j_1,Rc(i_1; j_1),i_1 \Pe j_1,i_1 \Os,j_1 \Os,i \nPu,j \nPu,i \On,j \On,\\\\
+\Rq, i \Pne j,i \nPu,j \nPu,i \On,j \On,\\\\
 \end{math}
 \bigskip
 \bigskip
@@ -947,34 +1265,127 @@ i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\\\
 proof:\\
 \begin{math} 
 , i \Op, j \Op, i \nPu, j \nPu, i \Pne j,\\
-\Rq, i \Op, j \Op, i \nPu, j \nPu, i \Pne j, i \On, i \Op, j \On, j \Op,  \\\\
-\Rq, i \Op, j \Op, i \nPu, j \nPu, i \Pne j, i \On, j \On, i \Op, j \Op,  \\\\
-\Rq, i \Op, j \Op, i \Pne j, i \nPu, j \nPu, i \On, j \On, i \Op, j \Op,  \\\\
-\Rq, i \Op, j \Op, i \nPu, j \nPu, i \On, j \On, i \Pne j, i \Op, j \Op,  \\\\
-\Rq,i \Oc i_1, i_1 \Os, j \Oc j_1 , j_1 \Os, i \Op, j \Op, i \nPu, j \nPu, i \On, j \On, \\
-i \Pne j, i \Op, j \Op,  \\\\
-\Rq,i \Oc i_1, i_1 \Op, i_1 \Os, j \Oc j_1 , j_1 \Op, j_1 \Os, i \Op, j \Op, i \nPu, j \nPu, i \On, j \On, \\
-i \Pne j, i \Op, j \Op,  \\\\
-\Rq,i \Oc i_1, j \Oc j_1 , i_1 \Op, i \Op,  j_1 \Op, j \Op, i \nPu, j \nPu, i \On, j \On, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  i \Ps i_1, j \Oc j_1 , j \Ps j_1, i_1 \Op, i \Op,  j_1 \Op, j \Op, i \nPu, j \nPu, i \On, j \On, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i_1 \Op, i \Op,  j_1 \Op, j \Op, i \Ps i_1, j \Ps j_1, i \nPu, j \nPu, i \On, j \On, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i_1 \Op, i \Op,  j_1 \Op, j \Op, i \Ps i_1, j \Ps j_1, i_1 \nPu, j_1 \nPu, i \On, j \On, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Ps i_1, j \Ps j_1, i_1 \Op,  j_1 \Op, i_1 \nPu, j_1 \nPu, i \Op, j \Op, i \On, j \On, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Ps i_1, j \Ps j_1, i_1 \Op,  j_1 \Op, i_1 \nPu, j_1 \nPu, i \On, i \Op, j \On, j \Op, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Ps i_1, j \Ps j_1, i_1 \Op,  j_1 \Op, i_1 \nPu, j_1 \nPu, \\
-i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Pne j, i \Ps i_1, j \Ps j_1, i_1 \Op,  j_1 \Op, i \Op, j \Op, i_1 \nPu, j_1 \nPu, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Pne j, i_1 \Op,  j_1 \Op, i \Op, j \Op, i \Ps i_1, j \Ps j_1, i_1 \nPu, j_1 \nPu, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Pne j, i_1 \Op,  j_1 \Op, i \Op, j \Op, i \Ps i_1, j \Ps j_1, i \nPu, j \nPu, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1,  j \Oc j_1 , i \Pne j, i_1 \Op,  j_1 \Op, i \Op, j \Op, i \nPu, j \nPu, i_1 \Os,  j_1 \Os,\\\\
-\Rq,i \Oc i_1, i_1 \Op, i_1 \Os,  j \Oc j_1 ,  j_1 \Op,  j_1 \Os, i \Pne j, i \Op, j \Op, i \nPu, j \nPu,\\\\
-\Rq, i \Pne j, i \Op, j \Op, i \nPu, j \nPu,
+\Rq,i \Op,j \Op,i \nPu,j \nPu,i \Pne j,i \On,i \Op,\\
+\Rq,i \Op,j \Op,i \nPu,j \nPu,i \Pne j,i \On,i \Op,j \On,j \Op,\\
+\Rq,i \Op,j \Op,i \nPu,j \nPu,i \Pne j,i \On,j \On,i \Op,j \Op,\\
+\Rq,i \Op,j \Op,i \nPu,i \Pne j,j \nPu,i \On,j \On,i \Op,j \Op,\\
+\Rq,i \Op,j \Op,i \Pne j,i \nPu,j \nPu,i \On,j \On,i \Op,j \Op,\\
+\Rq,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Os,j \Oc j_1,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,i_1 \Os,j \Oc j_1,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,i_1 \Os,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,i_1 \Os,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i_1 \Os,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,i_1 \Os,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i_1 \Os,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,i_1 \Os,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,i \On,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,i_1 \Os,j \On,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i_1 \Os,i \Pne j,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i_1 \Os,i \Op,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,i_1 \Os,j \Op,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j_1 \Os,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,j_1 \Os,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j_1 \Os,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,j_1 \Os,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j_1 \Os,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,j_1 \Os,i \Pne j,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,j_1 \Os,i \Op,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j_1 \Os,j \Op,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,j_1 \Os,i_1 \Os,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i_1 \Op,j \Ps j_1,i \Op,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Ps i_1,j \Ps j_1,i \Op,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Ps i_1,i \Op,j \Ps j_1,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,i \Ps i_1,j \Ps j_1,j_1 \Op,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,i \Ps i_1,j_1 \Op,j \Ps j_1,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,i \Ps i_1,j \Ps j_1,j \Op,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,i \Ps i_1,j \Op,j \Ps j_1,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \Ps i_1,j \Ps j_1,i \nPu,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \Ps i_1,i \nPu,j \Ps j_1,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \Ps i_1,i_1 \nPu,j \Ps j_1,j \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \Ps i_1,i_1 \nPu,j \Ps j_1,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i \Ps i_1,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,j_1 \Op,i \Ps i_1,j \Op,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Op,i \Ps i_1,j_1 \Op,j \Op,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Ps i_1,i \Op,j_1 \Op,j \Op,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i_1 \Op,i \Op,j_1 \Op,j \Op,j \Ps j_1,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i_1 \Op,i \Op,j_1 \Op,j \Ps j_1,j \Op,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i_1 \Op,i \Op,j \Ps j_1,j_1 \Op,j \Op,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i_1 \Op,j \Ps j_1,i \Op,j_1 \Op,j \Op,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,i \Op,j_1 \Op,j \Op,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i \Op,j \Op,i_1 \nPu,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i \Op,i_1 \nPu,j \Op,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,i \Op,j \Op,j_1 \nPu,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,i \Op,j_1 \nPu,j \Op,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Op,j \Op,i \On,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Op,i \On,j \Op,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \On,i \Op,j \Op,j \On,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \On,i \Op,j \On,j \Op,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,j \On,j \Op,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Pne j,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,i \Pne j,j_1 \nPu,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i \Pne j,i_1 \nPu,j_1 \nPu,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i_1 \Op,i \Pne j,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,j \Ps j_1,i \Pne j,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i \Pne j,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,j_1 \nPu,i \Op,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,i \Op,j_1 \nPu,j \Op,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i_1 \nPu,i \Op,j \Op,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i \Op,i_1 \nPu,j \Op,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,j \Ps j_1,i_1 \Op,j_1 \Op,i \Op,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,i_1 \Op,j \Ps j_1,j_1 \Op,i \Op,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i \Ps i_1,j \Ps j_1,j_1 \Op,i \Op,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i \Ps i_1,j_1 \Op,j \Ps j_1,i \Op,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Ps i_1,j \Ps j_1,i \Op,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Ps i_1,i \Op,j \Ps j_1,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,i \Ps i_1,j \Ps j_1,j \Op,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,i \Ps i_1,j \Op,j \Ps j_1,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \Ps i_1,j \Ps j_1,i_1 \nPu,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \Ps i_1,i_1 \nPu,j \Ps j_1,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \Ps i_1,i \nPu,j \Ps j_1,j_1 \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \Ps i_1,i \nPu,j \Ps j_1,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \Ps i_1,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,i \Ps i_1,j \Op,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Ps i_1,i \Op,j \Op,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i \Ps i_1,j_1 \Op,i \Op,j \Op,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i \Ps i_1,i_1 \Op,j_1 \Op,i \Op,j \Op,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Ps i_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,j \Ps j_1,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Ps j_1,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,j \Ps j_1,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,i \Pne j,i_1 \Op,j \Ps j_1,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,i \Pne j,j \Ps j_1,i_1 \Op,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_1,j \Ps j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,j \Ps j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,i_1 \Os,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i \nPu,i_1 \Os,j \nPu,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,j \Op,i_1 \Os,i \nPu,j \nPu,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i \Op,i_1 \Os,j \Op,i \nPu,j \nPu,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,j_1 \Op,i_1 \Os,i \Op,j \Op,i \nPu,j \nPu,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i_1 \Os,j_1 \Op,i \Op,j \Op,i \nPu,j \nPu,j_1 \Os,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i_1 \Os,j_1 \Op,i \Op,j \Op,i \nPu,j_1 \Os,j \nPu,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i_1 \Os,j_1 \Op,i \Op,j \Op,j_1 \Os,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i_1 \Os,j_1 \Op,i \Op,j_1 \Os,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,j \Oc j_1,i \Pne j,i_1 \Op,i_1 \Os,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,j \Oc j_1,i_1 \Op,i \Pne j,i_1 \Os,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,i \Pne j,i_1 \Os,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Op,j \Oc j_1,i_1 \Os,i \Pne j,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Op,i_1 \Os,j \Oc j_1,i \Pne j,j_1 \Op,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Op,i_1 \Os,j \Oc j_1,j_1 \Op,i \Pne j,j_1 \Os,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Op,i_1 \Os,j \Oc j_1,j_1 \Op,j_1 \Os,i \Pne j,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Os,j \Oc j_1,j_1 \Op,j_1 \Os,i \Pne j,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Oc i_1,i_1 \Os,j \Oc j_1,j_1 \Os,i \Pne j,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,j \Oc j_1,j_1 \Os,i \Pne j,i \Op,j \Op,i \nPu,j \nPu,\\
+\Rq,i \Pne j,i \Op,j \Op,i \nPu,j \nPu,\\
 \end{math}
 \bigskip
 \bigskip
@@ -1001,89 +1412,238 @@ i \Pne j, i \Op, j \Op, i_1 \Os,  j_1 \Os,\\\\
 \bigskip
 \bigskip
 \bigskip
-\[, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2), \Rq \sim, i_1 \Pne i_2, j_1 \Pne j_2,\]
+\[, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), \Rq \sim, i_1 \Pne i_2, j_1 \Pne j_2,\]
 
 
 induction \; proof:\\
 \begin{math} 
 premise \; 1:\\
-, i_1 \Pu,i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2),\\\\
-\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_1, j_1), Rc(i_2, j_2),\\\\
-\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_2, j_2),\\\\
-\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu, Rc(i_2, j_2),\\\\
+, i_1 \Pu,i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_2; j_2),\\\\
+\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu, Rc(i_2; j_2),\\\\
 \Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu,\\\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu,\\
+\Rq, i_1 \Pne i_2, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu,\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu,\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu,\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu,\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu, j_1 \Pne j_2,\\
+\Rq, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \Pu, i_1 \Pne i_2, j_1 \Pne j_2,\\
 \Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu, Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq, i_1 \Pu, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\\\
+\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_2 \Pu, Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+\Rq, j_1 \Pne j_2, i_1 \Pne i_2, i_1 \Pu, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+\Rq, i_1 \Pu, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\\\
 premise \; 2:\\
-,\In \Pn i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2),  \Rq \\\\
-,\In \Pn i_1,  i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2), \Ri \\\\\\
-,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2), \\\\
-\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, Rc(i_1, j_1), Rc(i_2, j_2), \\\\
+,\In \Pn i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), \Rq ,\In \Pn i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2, \Ri \\\\
+,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), \\\\
+\Rq, \In \Ps i_1, i_1 \nPu, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), \\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), \\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, Rc(i_1; j_1), Rc(i_2; j_2), \\\\
 \Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu,\\\\
-\Bb{if(j_1 \Pu)}{,}{, i_1 \On, j_1 \On, Rc(i_1, j_1), }, Rc(i_2, j_2), \\\\\\
-\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, \Bb{if(j_1 \Pu)}{, j_1 \Pu,}{, i_1 \On, j_1 \On, Rc(i_1, j_1), }, Rc(i_2, j_2), \\\\\\
-\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, \Bb{if(j_1 \Pu)}{, j_1 \Pu, Rc(i_2, j_2),}{, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, j_1 \Pu, Rc(i_2, j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pu, Rc(i_2, j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu, Rc(i_2, j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu, i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu,  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pu,  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
+\Bb{if(j_1 \Pu)}{,}{, i_1 \On, j_1 \On, Rc(i_1; j_1), }, Rc(i_2; j_2), \\\\\\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, \Bb{if(j_1 \Pu)}{, j_1 \Pu,}{, i_1 \On, j_1 \On, Rc(i_1; j_1), }, Rc(i_2; j_2), \\\\\\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, \Bb{if(j_1 \Pu)}{, j_1 \Pu, Rc(i_2; j_2),}{, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, j_1 \Pu, Rc(i_2; j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, j_1 \Pu, Rc(i_2; j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \nPu, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pu, Rc(i_2; j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pu, Rc(i_2; j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu, Rc(i_2; j_2),}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pne i_2, j_2 \Pu,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pne j_2, i_1 \Pne i_2, j_2 \Pu,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \Pne i_2, j_2 \Pu, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu, i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \Pu,  Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pu,  Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \nPu, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \Pu, Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, j_1 \Pu, Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
+\Rq, \Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, j_1 \Pu, Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\
 \Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, \\\\
-\Bb{if(j_1 \Pu)}{,i_1 \nPu, j_1 \Pu,  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
+\Bb{if(j_1 \Pu)}{,i_1 \nPu, j_1 \Pu,  Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
 \Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Bb{if(j_1 \Pu)}{,i_1 \nPu,  j_1 \Pu,  Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
+\Bb{if(j_1 \Pu)}{,i_1 \nPu,  j_1 \Pu,  Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
 \Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Bb{if(j_1 \Pu)}{, j_1 \Pu,i_1 \nPu,Rc(i_1, j_1),  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
+\Bb{if(j_1 \Pu)}{, j_1 \Pu,i_1 \nPu,Rc(i_1; j_1),  Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
 \Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Bb{if(j_1 \Pu)}{, i_1 \nPu,  Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
+\Bb{if(j_1 \Pu)}{, i_1 \nPu,  Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+\Bb{if(j_1 \Pu)}{, i_1 \nPu, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, j_1 \nPu, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
 \Rq,\\\\\\
-\Bb{if(j_1 \Pu)}{, i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1),  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, j_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),}, \\\\\\
-\Rq <1> \\\\\\\\\\
-%branch
- , j_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
-\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
+\Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \nPu, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
+\Rq,\\\\\\
+\Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \nPu, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
+\Rq,\\\\\\
+\Bb{if(j_1 \Pu)}{, \In \Ps i_1, i_1 \nPu, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \nPu, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
+\Rq,\\\\\\
+\Bb{if(j_1 \Pu)}{, i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \nPu, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
+\Rq,\\\\\\
+\Bb{if(j_1 \Pu)}{, i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, i_1 \Pne i_2, j_1 \nPu, j_1 \Pne j_2, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
+\Rq,\\\\\\
+\Bb{if(j_1 \Pu)}{, i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, \In \Ps i_1, j_1 \nPu, i_1 \Pne i_2, j_1 \Pne j_2, i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),}, \\\\\\
+\Rq,\\\\\\
+\Bb{if(j_1 \Pu)}{, i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1),  Rc(i_2; j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{, j_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),}, \\\\\\
+\Rq, j_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),\\
+\Rq, \In \Ps i_1, j_1 \nPu, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \nPu, j_1 \Pne j_2,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \nPu,i_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, i_1 \nPu, j_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
 \Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-i_1 \nPu, j_1 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
+i_1 \nPu, j_1 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, i_1 \nPu, j_1 \Pne j_2, j_1 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, i_2 \nPu, j_1 \Pne j_2, j_1 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, i_2 \nPu, j_1 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_1 \nPu, i_2 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, j_2 \nPu, i_2 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\
 \Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-i_2 \nPu, j_2 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
+i_2 \nPu, j_2 \nPu,i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),  Rc(i_2; j_2),\\\\
 \Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),i_2 \nPu, j_2 \nPu,  Rc(i_2, j_2),\\\\
+i_2 \nPu, i_1 \nPu, j_2 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
 \Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),i_2 \nPu, j_2 \nPu, i_2 \On, j_2\On,  Rc(i_2, j_2),\\\\
+i_1 \nPu, i_2 \nPu, j_2 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
 \Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-i_1 \nPu,i_2 \nPu, i_1 \On, i_2 \On, j_1 \nPu, j_2 \nPu, j_1 \On, j_2\On, Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
-\Rq , \In \Ps i_1,i_1 \nPu,i_2 \nPu, i_1 \On, i_2 \On, j_1 \nPu, j_2 \nPu, j_1 \On, j_2\On,\\\\
-  i_1 \Pne i_2, j_1 \Pne j_2,Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
-\Rq ,i_1 \nPu,i_2 \nPu, i_1 \On, i_2 \On, j_1 \nPu, j_2 \nPu, j_1 \On, j_2\On,\\\\
-  \In \Pn i_1, i_1 \Pne i_2, j_1 \Pne j_2,Rc(i_1, j_1),  Rc(i_2, j_2),\\\\
-\Rq ,i_1 \nPu,i_2 \nPu, i_1 \On, i_2 \On, j_1 \nPu, j_2 \nPu, j_1 \On, j_2\On,\\\\
-  \In \Pn i_1, i_1 \Pne i_2, j_1 \Pne j_2,Rc(i_1, j_1),  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
- i_1 \nPu,i_2 \nPu, i_1 \On, i_2 \On, j_1 \nPu, j_2 \nPu, j_1 \On, j_2\On, Rc(i_1, j_1),  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
- i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On,i_2 \nPu, j_2 \nPu, i_2 \On, j_2\On, Rc(i_1, j_1),  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
- i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1, j_1),i_2 \nPu, j_2 \nPu, i_2 \On, j_2\On,  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
- i_1 \nPu, j_1 \nPu, Rc(i_1, j_1),i_2 \nPu, j_2 \nPu,  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
- i_2 \nPu, j_2 \nPu,i_1 \nPu, j_1 \nPu,  Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
- i_1 \nPu, j_1 \nPu,i_1 \nPu, j_1 \nPu,  Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\
-\Rq ,\In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,i_1 \nPu, j_1 \nPu, Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\\\\\
-<1>
-\Rq, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\\\
-\Bb{if(j_1 \Pu)}{, i_1 \nPu, Rc(i_1, j_1),  Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}{,i_1 \nPu, j_1 \nPu, Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,}, \\\\\\
-\Rq, i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\\\
-\Bb{if(j_1 \Pu)}{,}{, j_1 \nPu,}, Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2, \\\\\\
-\Rq,i_1 \nPu, \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2), i_1 \Pne i_2, j_1 \Pne j_2,\\\\\\
+i_1 \nPu, i_2 \nPu, j_1 \nPu, j_2 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_2 \nPu, j_2 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_2 \nPu, i_1 \On, j_2 \nPu, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_1 \On, i_2 \nPu, j_2 \nPu, j_1 \On, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_1 \On, i_2 \nPu, j_1 \On, j_2 \nPu, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, i_2 \nPu, j_2 \nPu, Rc(i_1; j_1), Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, i_2 \nPu, Rc(i_1; j_1), j_2 \nPu, Rc(i_2; j_2),\\\\
+\Rq , \In \Ps i_1, i_1 \Pne i_2, j_1 \Pne j_2,\\\\
+i_1 \nPu, j_1 \nPu, i_1 \On, j_1 \On, Rc(i_1; j_1),i_2 \nPu, j_2 \nPu,  Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),i_2 \nPu,j_2 \nPu,i_2 \On,j_2\On,Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,Rc(i_1; j_1),j_2 \nPu,i_2 \On,j_2\On,Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,Rc(i_1; j_1),i_2 \On,j_2\On,Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,Rc(i_1; j_1),j_2\On,Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,i_2 \nPu,j_1 \On,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_2 \nPu,i_1 \On,j_1 \On,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,j_1 \nPu,i_1 \On,j_1 \On,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \nPu,j_1 \On,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \nPu,j_2 \nPu,j_1 \On,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \nPu,j_2 \nPu,i_2 \On,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \nPu,i_2 \On,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_1 \Pne i_2,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \Pne i_2,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_1 \Pne i_2,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,i_1 \Pne i_2,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,i_1 \Pne i_2,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,i_1 \Pne i_2,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,i_1 \Pne i_2,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,j_1 \Pne j_2,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,j_1 \Pne j_2,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \Pne j_2,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \Pne j_2,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_1 \Pne j_2,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \Pne j_2,j_1 \On,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_1 \Pne j_2,j_2\On,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,i_1 \Pne i_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_1 \On,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,\In \Ps i_1,i_1 \On,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \On,\In \Pn i_1,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \On,i_1 \nPu,\In \Pn i_1,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_1 \On,\In \Pn i_1,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_1 \On,i_2 \nPu,\In \Pn i_1,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,\In \Pn i_1,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,\In \Pn i_1,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,\In \Pn i_1,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,\In \Pn i_1,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,\In \Pn i_1,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,i_1 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,i_1 \On,j_2 \nPu,j_1 \On,j_2\On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,i_1 \On,j_1 \On,j_2\On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,i_1 \On,j_2\On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \On,\In \Pn i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,\In \Ps i_1,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,\In \Ps i_1,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,\In \Ps i_1,j_1 \On,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,\In \Ps i_1,j_2 \nPu,j_1 \On,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,i_2 \On,\In \Ps i_1,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,i_2 \nPu,\In \Ps i_1,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,\In \Ps i_1,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,i_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,j_2 \nPu,i_1 \On,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_2 \On,j_1 \nPu,i_1 \On,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_2 \On,i_1 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,i_1 \Pne i_2,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,i_1 \Pne i_2,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,i_1 \Pne i_2,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,i_1 \Pne i_2,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \On,i_1 \Pne i_2,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_2 \nPu,i_1 \Pne i_2,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_1 \Pne i_2,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_1 \Pne j_2,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \Pne j_2,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_1 \Pne j_2,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \Pne j_2,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \Pne j_2,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,i_2 \nPu,j_1 \Pne j_2,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,j_1 \Pne j_2,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_1 \nPu,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,i_1 \On,j_1 \nPu,i_2 \On,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,j_1 \nPu,i_1 \On,i_2 \On,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_2 \nPu,i_1 \On,i_2 \On,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,i_2 \nPu,i_2 \On,j_2 \nPu,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,j_1 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,i_2 \nPu,j_2 \nPu,j_1 \On,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,i_2 \nPu,j_1 \On,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,j_2\On,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,i_2 \On,Rc(i_1; j_1),j_2\On,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,j_2 \nPu,Rc(i_1; j_1),i_2 \On,j_2\On,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,i_2 \nPu,Rc(i_1; j_1),j_2 \nPu,i_2 \On,j_2\On,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \On,j_1 \On,Rc(i_1; j_1),i_2 \nPu,j_2 \nPu,i_2 \On,j_2\On,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),i_2 \nPu,j_2 \nPu,i_2 \On,j_2\On,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),i_2 \nPu,j_2 \nPu,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_2 \nPu,Rc(i_1; j_1),j_2 \nPu,Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_2 \nPu,j_2 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_2 \nPu,j_1 \nPu,j_2 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_2 \nPu,i_1 \nPu,j_1 \nPu,j_2 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_2 \nPu,i_1 \nPu,j_2 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_2 \nPu,j_2 \nPu,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_2 \nPu,j_1 \Pne j_2,j_2 \nPu,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,j_1 \Pne j_2,j_2 \nPu,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,j_1 \Pne j_2,j_1 \nPu,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,i_1 \nPu,j_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,\Bb{j_1 \Pu}{,}{,j_1 \nPu,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,i_1 \nPu,}{,i_1 \nPu,j_1 \nPu,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,i_1 \nPu,Rc(i_1; j_1),}{,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),},Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,i_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),}{,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),},i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,i_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,}{,i_1 \nPu,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,},\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,\Bb{j_1 \Pu}{,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,}{,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,},\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,\Bb{j_1 \Pu}{,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,}{,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,},j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,\Bb{j_1 \Pu}{,Rc(i_1; j_1),Rc(i_2; j_2),}{,j_1 \nPu,Rc(i_1; j_1),Rc(i_2; j_2),},i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,\Bb{j_1 \Pu}{,Rc(i_1; j_1),}{,j_1 \nPu,Rc(i_1; j_1),},Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,i_1 \nPu,\Bb{j_1 \Pu}{,}{,j_1 \nPu,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \Pne i_2,i_1 \nPu,j_1 \Pne j_2,\Bb{j_1 \Pu}{,}{,j_1 \nPu,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,\In \Ps i_1,i_1 \nPu,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,}{,j_1 \nPu,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,}{,j_1 \nPu,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,\Bb{j_1 \Pu}{,}{,},Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
+\Rq ,i_1 \nPu,\In \Ps i_1,i_1 \Pne i_2,j_1 \Pne j_2,Rc(i_1; j_1),Rc(i_2; j_2),i_1 \Pne i_2,j_1 \Pne j_2,\\\\
 conclusion:\\\\
-, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2), \Rq \sim, i_1 \Pne i_2, j_1 \Pne j_2,
+, i_1 \Pne i_2, j_1 \Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2), \Rq \sim, i_1 \Pne i_2, j_1 \Pne j_2,
 \end{math}
 \bigskip
 \bigskip
@@ -1108,8 +1668,11 @@ proof:\\
 ,  i \Ps j,\\
 \Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, Rc(i_0;j_0), i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, i_0 \Ps j_0, Rc(i_0;j_0), i_0 \Os, j_0 \Os,  \\\\
+\Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, i_0 \Ps j_0, i_0 \Ps j_0, Rc(i_0;j_0), i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, i_0 \Ps j_0, Rc(i_0;j_0), i_0 \Ps j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, i_0 \Ps j_0, Rc(i_0;j_0), i_0 \Ps j_0, i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, i_0 \Ps j_0, i_0 \Ps j_0, Rc(i_0;j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, i_0 \Ps j_0, Rc(i_0;j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,   i \Oc i_0, j \Oc j_0, Rc(i_0;j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j, i \Pne j,
 \end{math}
@@ -1141,8 +1704,8 @@ proof:\\
 proof 1:\\
 \begin{math} 
 ,i \Ps j, \Bb{if(j \Pne m)}{,\Tc c_1,}{,\Tc c_2,},\\
-\Rq,i \Ps j, j \Oc j_0,  m \Oc m_0, Rc(j_0, m_0), \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
-\Rq,i \Ps j, i \Oc j_0,  m \Oc m_0, Rc(j_0, m_0), \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
+\Rq,i \Ps j, j \Oc j_0,  m \Oc m_0, Rc(j_0; m_0), \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
+\Rq,i \Ps j, i \Oc j_0,  m \Oc m_0, Rc(j_0; m_0), \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
 \Rq,i \Ps j, \Bb{if(i \Pne m)}{,\Tc c_1,}{,\Tc c_2,},
 \end{math}
 \bigskip
@@ -1156,26 +1719,26 @@ proof 1:\\
 proof 2:\\
 \begin{math} 
 ,i \Ps j, \Bb{if(j \Pne m)}{,\Tc c_1,}{,\Tc c_2,}\\
-\Rq,i \Ps j, j \Oc j_0,  m \Oc m_0, Rc(j_0, m_0), \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
-\Rq,i \Ps j, i \Oc i_1, m \Oc m_1 , i_1 \Os, m_1 \Os, j \Oc j_0,  m \Oc m_0, Rc(j_0, m_0),\\\\
+\Rq,i \Ps j, j \Oc j_0,  m \Oc m_0, Rc(j_0; m_0), \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
+\Rq,i \Ps j, i \Oc i_1, m \Oc m_1 , i_1 \Os, m_1 \Os, j \Oc j_0,  m \Oc m_0, Rc(j_0; m_0),\\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, \Tc c_1,}{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
-\Rq,i \Ps j, i \Oc i_1, m \Oc m_1 , Rc(i_1; m_1), i_1 \Os, m_1 \Os, j \Oc j_0, m \Oc m_0, Rc(j_0, m_0), \\\\
+\Rq,i \Ps j, i \Oc i_1, m \Oc m_1 , Rc(i_1; m_1), i_1 \Os, m_1 \Os, j \Oc j_0, m \Oc m_0, Rc(j_0; m_0), \\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os,\Tc c_1, }{, j_0 \Os, m_0 \Os,\Tc c_2, }\\\\\\
-\Rq,i \Ps j, i \Oc i_1, m \Oc m_1 , Rc(i_1; m_1), j \Oc j_0,  m \Oc m_0, Rc(j_0, m_0),\\\\
+\Rq,i \Ps j, i \Oc i_1, m \Oc m_1 , Rc(i_1; m_1), j \Oc j_0,  m \Oc m_0, Rc(j_0; m_0),\\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq,i \Ps j, i \Oc i_1, j \Oc j_0, m \Oc m_1 ,  m \Oc m_0, Rc(i_1; m_1), Rc(j_0, m_0), \\\\
+\Rq,i \Ps j, i \Oc i_1, j \Oc j_0, m \Oc m_1 ,  m \Oc m_0, Rc(i_1; m_1), Rc(j_0; m_0), \\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq,i \Ps j, i \Oc i_1, i \Ps i_1,  j \Oc j_0, j \Ps j_0,  m \Oc m_1 ,  m \Oc m_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0, m_0), \\\\
+\Rq,i \Ps j, i \Oc i_1, i \Ps i_1,  j \Oc j_0, j \Ps j_0,  m \Oc m_1 ,  m \Oc m_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0; m_0), \\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,i \Ps i_1, j \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0, m_0), \\\\
+\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,i \Ps i_1, j \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0; m_0), \\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,j \Ps i_1, i_1 \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0, m_0), \\\\
+\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,j \Ps i_1, i_1 \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0; m_0), \\\\
 \Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,j \Ps i_1, i_1 \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0, m_0),\\\\
+\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,j \Ps i_1, i_1 \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0; m_0),\\\\
    i_1 \Ps j_0, m_1 \Ps m_0,\Bb{if(j_0 \Pe m_0)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,j \Ps i_1, i_1 \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0, m_0), \\\\
+\Rq, i \Oc i_1,  j \Oc j_0,  m \Oc m_1 ,  m \Oc m_0, i \Ps j,j \Ps i_1, i_1 \Ps j_0,  m_1 \Ps m_0, Rc(i_1; m_1), Rc(j_0; m_0), \\\\
  i_1 \Ps j_0,  m_1 \Ps m_0,\Bb{if(i_1 \Pe m_1)}{,j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1, }{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
-\Rq, i \Ps j, i \Oc i_1,   m \Oc m_1 , Rc(i_1; m_1),  j \Oc j_0,  m \Oc m_0,Rc(j_0, m_0), j_0 \Os, m_0 \Os,\\\\
+\Rq, i \Ps j, i \Oc i_1,   m \Oc m_1 , Rc(i_1; m_1),  j \Oc j_0,  m \Oc m_0,Rc(j_0; m_0), j_0 \Os, m_0 \Os,\\\\
 \Bb{if(i_1 \Pe m_1)}{, i_1 \Os, m_1 \Os, \Tc c_1, }{, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
 \Rq, i \Ps j, i \Oc i_1,   m \Oc m_1 , Rc(i_1; m_1), \\\\
 \Bb{if(i_1 \Pe m_1)}{, i_1 \Os, m_1 \Os, \Tc c_1, }{, i_1 \Os, m_1 \Os, \Tc c_2, }\\\\\\
@@ -1216,38 +1779,111 @@ proof:\\
 \Rq,i \Pne j, j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, \Tc c_2,},  \\\\\\
 \Rq,i \Pne j, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1), i_1 \Os, m_1 \Os, j \Oc j_0, m \Oc m_0, Rc(j_0;m_0),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),m_1 \Os,i_1 \Os,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),m_1 \Os,j \Oc j_0,i_1 \Os,m \Oc m_0,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),m_1 \Os,j \Oc j_0,m \Oc m_0,i_1 \Os,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),m_1 \Os,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),i_1 \Os,\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),m_1 \Os,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),j \Oc j_0,m_1 \Os,m \Oc m_0,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),j \Oc j_0,m \Oc m_0,m_1 \Os,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,Rc(i_1;m_1),j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),m_1 \Os,\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,\Tc c_2,},\\\\\\
 \Rq,i \Pne j, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1), j \Oc j_0, m \Oc m_0, Rc(j_0;m_0),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,j \Oc j_0,Rc(i_1;m_1),m \Oc m_0,Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Pne j,i \Oc i_1,m \Oc m_1,j \Oc j_0,m \Oc m_0,Rc(i_1;m_1),Rc(j_0;m_0),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
 \Rq,i \Pne j, i \Oc i_1, m \Oc m_1 , j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Pne j,i \Oc i_1,j \Oc j_0,m \Oc m_1,m \Oc m_0,Rc(j_0;m_0),Rc(i_1;m_1),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
 \Rq,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1 , Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
 \Rq,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1 ,m_0 \Ps m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
 \Rq,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1 ,m_0 \Ps m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Pne j,i \Oc i_1,i \Ps i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,m_0 \Ps m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
 \Rq,i \Pne j, i \Oc i_1, i \Ps i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Oc i_1,i \Pne j,i \Ps i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
 \Rq, i \Oc i_1, i \Ps i_1,i \Pne j, j \Oc j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
 \Rq, i \Oc i_1, i \Ps i_1,i_1 \Pne j, j \Oc j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Oc i_1,i \Ps i_1,i_1 \Pne j,j \Oc j_0,j \Ps j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Oc i_1,i_1 \Pne j,j \Oc j_0,j \Ps j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
+\Rq,i \Oc i_1,j \Oc j_0,i_1 \Pne j,j \Ps j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\\\\
+\Bb{if(j_0 \Pe m_0)}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\\\\
 \Rq, i \Oc i_1, j \Oc j_0,j \Ps j_0, i_1 \Pne j, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Oc i_1,j \Oc j_0,j \Ps j_0,j \Pne i_1,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,j \Ps j_0,j_0 \Pne i_1,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
 \Rq, i \Oc i_1, j \Oc j_0,j \Ps j_0, i_1 \Pne j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Oc i_1,j \Oc j_0,i_1 \Pne j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,i_1 \Pne j_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
 \Rq, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
 \Rq, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
  \Bb{if(i_1 \Pu)}{,}{, m_1 \Pu,},\Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
-\Rq, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
- i_1 \Pne j_0, m_0 \Pne m_1, \Bb{if(i_1 \Pu)}{,}{, m_1 \Pu,},\Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
-\Rq, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
- i_1 \Pne j_0, m_0 \Pne m_1, \Bb{if(i_1 \Pu)}{,}{, m_1 \Pu,},\Bb{if(i_1 \Pe m_1)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,m_1 \Pne m_0,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,Rc(j_0;m_0),m_1 \Pne m_0,Rc(i_1;m_1),\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),i_1 \Pne j_0,m_1 \Pne m_0,Rc(i_1;m_1),\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),i_1 \Pne j_0,Rc(i_1;m_1),m_1 \Pne m_0,\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),i_1 \Pne j_0,m_1 \Pne m_0,\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{j_0 \Pe m_0}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),i_1 \Pne j_0,m_1 \Pne m_0,\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),i_1 \Pne j_0,m_0 \Pne m_1,\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),i_1 \Pne j_0,Rc(i_1;m_1),m_0 \Pne m_1,\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,Rc(j_0;m_0),Rc(i_1;m_1),m_0 \Pne m_1,\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,Rc(j_0;m_0),m_0 \Pne m_1,Rc(i_1;m_1),\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pu}{,}{,m_1 \Pu,},\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
 \Rq, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1),\\\\
 \Bb{if(i_1 \Pe m_1)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
-\Rq, i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, , Rc(j_0;m_0), Rc(i_1;m_1),\\\\
-\Bb{if(i_1 \Pe m_1)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
+\Rq,i \Oc i_1,j \Oc j_0,j \Ps j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,j \Ps j_0,m \Oc m_0,m \Oc m_1,i_1 \Pne j_0,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,j \Ps j_0,m \Oc m_0,i_1 \Pne j_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,j \Ps j_0,i_1 \Pne j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,j \Ps j_0,j_0 \Pne i_1,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,j \Ps j_0,j \Pne i_1,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,j \Ps j_0,i_1 \Pne j,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,j \Oc j_0,i_1 \Pne j,j \Ps j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,i_1 \Pne j,j \Oc j_0,j \Ps j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,i \Pne j,j \Oc j_0,j \Ps j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Ps i_1,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,m_0 \Ps m_1,m_0 \Pne m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,m_0 \Ps m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),\Bb{i_1 \Pe m_1}{,j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_1,}{ j_0 \Os,m_0 \Os,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Oc i_1,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,i \Oc i_1,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,i \Oc i_1,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,i \Oc i_1,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,i \Oc i_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),i \Oc i_1,Rc(i_1;m_1),j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),i \Oc i_1,j_0 \Os,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,i \Oc i_1,m_0 \Os,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,m \Oc m_1,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,i \Oc i_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),m \Oc m_1,Rc(i_1;m_1),j_0 \Os,m_0 \Os,i \Oc i_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),Rc(i_1;m_1),m \Oc m_1,j_0 \Os,m_0 \Os,i \Oc i_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m \Oc m_1,m_0 \Os,i \Oc i_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,m \Oc m_1,i \Oc i_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),Rc(i_1;m_1),j_0 \Os,m_0 \Os,i \Oc i_1,m \Oc m_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),j_0 \Os,Rc(i_1;m_1),m_0 \Os,i \Oc i_1,m \Oc m_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),j_0 \Os,m_0 \Os,Rc(i_1;m_1),i \Oc i_1,m \Oc m_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
+\Rq,i \Pne j,j \Oc j_0,m \Oc m_0,Rc(j_0;m_0),j_0 \Os,m_0 \Os,i \Oc i_1,Rc(i_1;m_1),m \Oc m_1,\Bb{i_1 \Pe m_1}{,i_1 \Os,m_1 \Os,\Tc c_1,}{,i_1 \Os,m_1 \Os,\Tc c_2,},\\\
 \Rq, i \Pne j, j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), j_0 \Os, m_0 \Os, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1),\\\\
 \Bb{if(i_1 \Pe m_1)}{, i_1 \Os, m_1 \Os, \Tc c_1,}{ , i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
 \Rq, i \Pne j, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1),\Bb{if(i_1 \Pe m_1)}{, i_1 \Os, m_1 \Os, \Tc c_1,}{ , i_1 \Os, m_1 \Os, \Tc c_2,},  \\\\\\
@@ -1307,18 +1943,29 @@ proof:\\
 , i \Pne j, i \Pc j,\\
 \Rq, i \Pc j,  i \Pne j,  \\\\
 \Rq, i \Pc j,   i \Oc i_0, j \Oc j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq, i \Pc j,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Pc j,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Pc j, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0, i \Pc j,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0, i_0 \Pc j,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, i_0 \Pc j, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, i_0 \Pc j, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, j \Pc i_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, j_0 \Pc i_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, i_0 \Pc j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pc j_0, i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, i_0 \Pc j_0, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Pc j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, j_0 \Pu, i_0 \Ps j_0, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Pu, i_0 \Ps j_0, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, Rc(i_0;j_0), i_0 \Ps j_0, i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, i_0 \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
-\Rq,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0, i_0 \Ps j,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
-\Rq,   i \Oc i_0, i \Ps i_0, i_0 \Ps j,  j \Oc j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0, j \Oc j_0, i_0 \Ps j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps i_0, i_0 \Ps j, j \Oc j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq,   i \Oc i_0, i \Ps i_0, i \Ps j,  j \Oc j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq,   i \Oc i_0, i \Ps j, i \Ps i_0,  j \Oc j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,   i \Oc i_0, i \Ps i_0,  j \Oc j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
+\Rq, i \Ps j,   i \Oc i_0,  j \Oc j_0, j \Ps j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,   i \Oc i_0,  j \Oc j_0,  Rc(i_0;j_0),i_0 \Pu, j_0 \Pu, i_0 \Os, j_0 \Os,  \\\\
 \Rq, i \Ps j,  i \Pne j,    \\\\
 \Rq, i \Ps j,
@@ -1363,22 +2010,34 @@ premise \; 1:\\
 premise \; 2:\\
 ,\In \Pn i,  i \Pne j, R(i), R(j),  \Rq ,\In \Pn i,  i \Pne j, Rc(i;j), \Ri \\\\
 ,i \nPu, \In \Ps i, i \Pne j, R(i), R(j), \\\\
+\Rq, \In \Ps i, i \nPu, i \Pne j, R(i), R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu, R(i), R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,i \On,  R(i), R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,i \nPu, i \On,  R(i), R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu,i \nPu, i \On,  R(i), R(j), \\\\
+\Rq, \In \Ps i, i \Pne j, i \nPu, j \nPu, i \On, R(i), R(j), \\\\
+\Rq, \In \Ps i, i \Pne j, i \nPu, i \On, j \nPu, R(i), R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu, i \On,  R(i), j \nPu, R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu, i \On,  R(i), j \nPu, j \On, R(j), \\\\
+\Rq, \In \Ps i, i \Pne j, i \nPu, i \On, j \nPu, R(i), j \On, R(j), \\\\
+\Rq, \In \Ps i, i \Pne j, i \nPu, j \nPu, i \On, R(i), j \On, R(j), \\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu, j \nPu, i \On, j \On,  R(i), R(j), \\\\
 \Rq, \In \Ps i,i \nPu, j \nPu, i \On, j \On, i \Pne j,  R(i), R(j), \\\\
+\Rq, i \nPu, \In \Ps i, j \nPu, i \On, j \On, i \Pne j, R(i), R(j), \\\\
+\Rq, i \nPu, j \nPu, \In \Ps i, i \On, j \On, i \Pne j, R(i), R(j), \\\\
+\Rq, i \nPu, j \nPu, i \On, \In \Pn i, j \On, i \Pne j, R(i), R(j), \\\\
 \Rq,i \nPu, j \nPu, i \On, j \On, \In \Pn i, i \Pne j,  R(i), R(j), \\\\
 \Rq,i \nPu, j \nPu, i \On, j \On, \In \Pn i, i \Pne j,  Rc(i;j), \\\\
+\Rq, i \nPu, j \nPu, i \On, \In \Pn i, j \On, i \Pne j, Rc(i;j), \\\\
+\Rq, i \nPu, j \nPu, \In \Ps i, i \On, j \On, i \Pne j, Rc(i;j), \\\\
+\Rq, i \nPu, \In \Ps i, j \nPu, i \On, j \On, i \Pne j, Rc(i;j), \\\\
 \Rq, \In \Ps i, i \nPu, j \nPu, i \On, j \On, i \Pne j,  Rc(i;j), \\\\
 \Rq, \In \Ps i, i \Pne j, i \nPu, j \nPu, i \On, j \On,  Rc(i;j), \\\\
 \Rq, \In \Ps i, i \Pne j, i \nPu, j \nPu,  Rc(i;j), \\\\
 \Rq, \In \Ps i, i \Pne j, j \nPu, i \nPu,  Rc(i;j), \\\\
 \Rq, \In \Ps i, i \Pne j, i \nPu, i \nPu,  Rc(i;j), \\\\
 \Rq, \In \Ps i, i \Pne j, i \nPu,  Rc(i;j), \\\\
+\Rq, \In \Ps i, i \nPu, i \Pne j, Rc(i;j), \\\\
 \Rq,i \nPu, \In \Ps i,  i \Pne j, Rc(i;j),\\\\\\
 conclusion:\\\\
 ,  i \Pne j, R(i), R(j), \Rq , i \Pne j, Rc(i;j),
@@ -1413,25 +2072,51 @@ premise \; 1:\\
 premise \; 2:\\
 ,\In \Pn i, i \Pne j, Rc(j;m), i \Os, j \Os,  \Rq ,\In \Pn i,  i \Pne j, Rc(i;m), i \Os, j \Os, \Ri \\\\
 ,i \nPu, \In \Ps i, i \Pne j, Rc(j;m), i \Os, j \Os, \\\\\\
+\Rq, \In \Ps i, i \nPu, i \Pne j, Rc(j;m), i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu, Rc(j;m), i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu, Rc(j;m), i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu, \Bb{if(m \Pu)}{,}{, j \On, m \On, Rc(j;m),}, i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu, \Bb{if(m \Pu)}{,}{, j \On, m \On, Rc(j;m),},  i \On, i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu, \Bb{if(m \Pu)}{,  i \On, i \Os, j \Os,}{, j \On, m \On, Rc(j;m),  i \On, i \Os, j \Os,}, \\\\\\
+\Rq, \In \Ps i, i \Pne j,j \nPu, \Bb{if(m \Pu)}{,  i \On, i \Os, j \Os,}{, j \On, m \On, i \On, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \In \Ps i, i \Pne j,j \nPu, \Bb{if(m \Pu)}{,  i \On, i \Os, j \Os,}{, j \On,  i \On,  m \On, Rc(j;m),i \Os, j \Os,}, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{, j \On,  i \On,  m \On, Rc(j;m),i \Os, j \Os,}, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{, j \On,  i \On,  m \On, Rc(j;m),i \Os, j \Os,}, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{, j \On,  i \On,  m \On, Rc(j;m),i \Os, j \Os,}, \\\\\\
 \Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \Pne j,i \nPu,j \nPu, j \On,  i \On,  m \On, Rc(j;m),i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, i \Pne j, j \nPu, j \On, i \On, m \On, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, i \Pne j, j \On, i \On, m \On, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, j \On, i \Pne j, i \On, m \On, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, j \On, i \On, i \Pne j, m \On, Rc(j;m), i \Os, j \Os,}, \\\\\\
 \Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i,i \nPu,j \nPu, j \On,  i \On,  m \On, i \Pne j, Rc(j;m),i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, \In \Ps i, j \nPu, j \On, i \On, m \On, i \Pne j, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, j \nPu, \In \Ps i, j \On, i \On, m \On, i \Pne j, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, j \nPu, j \On, \In \Ps i, i \On, m \On, i \Pne j, Rc(j;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, j \nPu, j \On, i \On, \In \Pn i, m \On, i \Pne j, Rc(j;m), i \Os, j \Os,}, \\\\\\
 \Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{,i \nPu,j \nPu, j \On,  i \On,  m \On, \In \Pn i, i \Pne j, Rc(j;m),i \Os, j \Os,}, \\\\\\
 \Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{,i \nPu,j \nPu, j \On,  i \On,  m \On, \In \Pn i, i \Pne j, Rc(i;m),i \Os, j \Os,}, \\\\\\
-\Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{ j \On,  i \On,  m \On, Rc(i;m),i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, j \nPu, j \On, i \On, \In \Pn i, m \On, i \Pne j, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, j \nPu, j \On, \In \Ps i, i \On, m \On, i \Pne j, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, j \nPu, \In \Ps i, j \On, i \On, m \On, i \Pne j, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, i \nPu, \In \Ps i, j \nPu, j \On, i \On, m \On, i \Pne j, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, j \On, i \On, m \On, i \Pne j, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, j \On, i \On, i \Pne j, m \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, j \On, i \Pne j, i \On, m \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, j \nPu, i \Pne j, j \On, i \On, m \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \nPu, i \Pne j, j \nPu, j \On, i \On, m \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \Bb{if(m \Pu)}{, \In \Ps i, i \Pne j,i \nPu,j \nPu,  i \Os, j \Os,}{, \In \Ps i, i \Pne j, i \nPu, j \nPu, j \On, i \On, m \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{, j \On,  i \On,  m \On, Rc(i;m),i \Os, j \Os,}, \\\\\\
+\Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{ i \On, j \On, m \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{ i \On, m \On, j \On, Rc(i;m), i \Os, j \Os,}, \\\\\\
+\Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{ i \On, m \On, Rc(i;m), j \On, i \Os, j \Os,}, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{ i \On,  m \On, Rc(i;m),i \Os, j \On,  j \Os,}, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{,  i \Os, j \Os,}{ i \On,  m \On, Rc(i;m),i \Os, j \Os,}, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,j \nPu, \Bb{if(m \Pu)}{, }{ i \On,  m \On, Rc(i;m),},i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,j \nPu,i \nPu, \Bb{if(m \Pu)}{, }{ i \On,  m \On, Rc(i;m),},i \Os, j \Os, \\\\\\
+\Rq, \In \Ps i, i \Pne j, i \nPu, i \nPu, \Bb{if(m \Pu)}{,}{, i \On, m \On, Rc(i;m),}, i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,i \nPu,Rc(i;m),i \Os, j \Os, \\\\\\
 \Rq, \In \Ps i, i \Pne j,i \nPu,Rc(i;m),i \Os, j \Os, \\\\\\
+\Rq, \In \Ps i, i \nPu, i \Pne j, Rc(i;m), i \Os, j \Os, \\\\\\
 \Rq,i \nPu, \In \Ps i,  i \Pne j, Rc(i;m), i \Os, j \Os,\\\\\\\\
 conclusion:\\\\
 ,  i \Pne j, Rc(j;m), i \Os, j \Os, \Rq , i \Pne j, Rc(i;m), i \Os, j \Os,

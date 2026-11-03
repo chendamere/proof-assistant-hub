@@ -195,29 +195,58 @@ for (const key of keys) {
       }
       let matched = false;
       let tried = 0;
-      for (const rule of seq.extra) {
-        tried++;
-        const result = checkInferenceRules(left, right, rule.leftSide, rule.rightSide, { dagCache: index.dagCache });
-        if (result.match && (result.matchPosition?.instantiatedPatternLeft ?? rule.leftSide).trim()) {
-          matched = true;
-          break;
-        }
+      // Informal book placeholders like <1> are not checkable DAGs — count as fail, don't crash.
+      if (/<\d+>/.test(left + right)) {
+        failed++;
+        chapterFailed++;
+        const rec = {
+          key,
+          step: i,
+          part: seq.name,
+          rulesTried: 0,
+          left: normalizeSpacing(left),
+          right: normalizeSpacing(right),
+        };
+        fs.appendFileSync(failPath, JSON.stringify(rec) + '\n');
+        console.log(
+          `FAIL ${key} ${seq.name} step ${i} rules=0 (informal placeholder)\n  L ${rec.left}\n  R ${rec.right}`
+        );
+        continue;
       }
-      if (!matched) {
-        const toTry = getRulesForTransition(index, left, right);
-        tried += toTry.length;
-        for (const rule of toTry) {
-          const result = checkInferenceRules(left, right, rule.leftSide, rule.rightSide, { dagCache: index.dagCache });
+      try {
+        for (const rule of seq.extra) {
+          tried++;
+          const result = checkInferenceRules(left, right, rule.leftSide, rule.rightSide, {
+            dagCache: index.dagCache,
+          });
           if (result.match && (result.matchPosition?.instantiatedPatternLeft ?? rule.leftSide).trim()) {
             matched = true;
             break;
           }
         }
-      }
-      // Derived: Bb case focus/merge, Ps/Os redistribute, Ob/Bb/Os unzip, Os→Or-false-arm
-      if (!matched && matchesDerivedBbTransition(left, right)) {
-        matched = true;
-        tried++;
+        if (!matched) {
+          const toTry = getRulesForTransition(index, left, right);
+          tried += toTry.length;
+          for (const rule of toTry) {
+            const result = checkInferenceRules(left, right, rule.leftSide, rule.rightSide, {
+              dagCache: index.dagCache,
+            });
+            if (result.match && (result.matchPosition?.instantiatedPatternLeft ?? rule.leftSide).trim()) {
+              matched = true;
+              break;
+            }
+          }
+        }
+        // Derived: Bb case focus/merge, Ps/Os redistribute, Ob/Bb/Os unzip, Os→Or-false-arm
+        if (!matched && matchesDerivedBbTransition(left, right)) {
+          matched = true;
+          tried++;
+        }
+      } catch (err) {
+        matched = false;
+        console.log(
+          `ERROR ${key} ${seq.name} step ${i}: ${err instanceof Error ? err.message : String(err)}`
+        );
       }
       if (matched) {
         passed++;

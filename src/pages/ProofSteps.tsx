@@ -33,6 +33,7 @@ import {
   type InductionDisplayData,
   type InductionProof,
 } from '@/components/proof/InductionDisplay';
+import { MatchInfoDisplay } from '@/components/proof/MatchInfoDisplay';
 
 type ProofStepsTable = Record<string, string[]>;
 
@@ -112,7 +113,6 @@ type DisplaySort = 'book' | 'proven' | 'failed' | 'none';
 
 /** Expression glyph size on this page (~50% larger than the prior 12/11 defaults). */
 const EXPR_SIZE = 18;
-const EXPR_SIZE_SM = 17;
 
 const STATUS_LABEL: Record<ProofStatus, string> = {
   proven: 'Proven',
@@ -1635,7 +1635,7 @@ const TheoremCard = React.memo(function TheoremCard({
 
       <Dialog open={canOpenProof && open} onOpenChange={(next) => canOpenProof && setOpen(next)}>
         <DialogContent
-          overlayClassName="bg-background/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+          overlayClassName="bg-background/60 backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
           className="max-w-6xl w-[min(96vw,72rem)] max-h-[85vh] overflow-hidden flex flex-col gap-3 p-5 left-1/2 top-[7.5vh] translate-x-0 translate-y-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100 data-[state=closed]:slide-out-to-left-1/2 data-[state=open]:slide-in-from-left-1/2 data-[state=closed]:slide-out-to-top-0 data-[state=open]:slide-in-from-top-0 duration-200 [backface-visibility:hidden] [-webkit-font-smoothing:antialiased] [transform:translate3d(-50%,0,0)]"
         >
           <DialogHeader className="shrink-0 pr-8">
@@ -1650,7 +1650,11 @@ const TheoremCard = React.memo(function TheoremCard({
           </DialogHeader>
           <div className="min-h-0 flex-1 overflow-y-auto border-t border-border pt-3 space-y-1 pr-1">
               {inductionProofs && inductionProofs.length > 0 ? (
-                <InductionProofView proofs={inductionProofs} results={transitionResults} />
+                <InductionProofView
+                  proofs={inductionProofs}
+                  results={transitionResults}
+                  matchInfos={transitionMatchInfo}
+                />
               ) : theorem.steps.map((step, i) => (
                 <React.Fragment key={i}>
                   {i > 0 && onVerifyTransition && (
@@ -1738,140 +1742,6 @@ const TheoremCard = React.memo(function TheoremCard({
     </>
   );
 });
-
-function MatchInfoDisplay({
-  matchInfo,
-  expanded,
-  onToggle,
-}: {
-  matchInfo: MatchInfo;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
-  const startNodeDesc =
-    matchInfo.description ??
-    (matchInfo.startPosition != null
-      ? `character position ${matchInfo.startPosition}`
-      : matchInfo.side
-        ? `${matchInfo.side} side`
-        : null);
-  const nodeMapEntries = matchInfo.nodeMap ? Object.entries(matchInfo.nodeMap) : [];
-  const originalPattern = `${matchInfo.ruleLeft ?? ','} ⇔ ${matchInfo.ruleRight ?? ','}`;
-  const instantiatedLeft = matchInfo.instantiatedPatternLeft;
-  const instantiatedRight = matchInfo.instantiatedPatternRight;
-  const hasTcInstantiation =
-    (instantiatedLeft != null || instantiatedRight != null) &&
-    (instantiatedLeft !== matchInfo.ruleLeft || instantiatedRight !== matchInfo.ruleRight);
-  return (
-    <div className="border border-green-200 dark:border-green-800 rounded-md bg-green-500/5 dark:bg-green-950/30 p-2 text-xs">
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggle();
-        }}
-        className="flex items-center gap-2 w-full text-left hover:bg-green-500/10 rounded px-1 py-0.5 -mx-1 -my-0.5"
-      >
-        <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400 shrink-0" />
-        <span className="font-medium text-green-700 dark:text-green-300">Check passed</span>
-        {(matchInfo.ruleLeft != null || matchInfo.ruleRight != null) && (
-          <span className="text-muted-foreground font-mono text-[11px] truncate flex-1 min-w-0 inline-flex items-center gap-0.5">
-            <ExpressionRenderer expression={matchInfo.ruleLeft ?? ','} size={EXPR_SIZE_SM} />
-            <EquivalenceSymbol size={EXPR_SIZE_SM} className="shrink-0" />
-            <ExpressionRenderer expression={matchInfo.ruleRight ?? ','} size={EXPR_SIZE_SM} />
-          </span>
-        )}
-        <span className="text-muted-foreground shrink-0">
-          {expanded ? <ChevronDown className="w-3 h-3 inline" /> : <ChevronRight className="w-3 h-3 inline" />}
-        </span>
-      </button>
-      {expanded && (
-        <div className="mt-2 space-y-3 pl-5">
-          <div>
-            <span className="font-medium text-foreground/80">Rule id: </span>
-            <span className="font-mono text-muted-foreground">{matchInfo.matchedRuleId}</span>
-          </div>
-          {matchInfo.inferenceRuleName && (
-            <div>
-              <span className="font-medium text-foreground/80">Inference rule: </span>
-              <span className="text-muted-foreground">{matchInfo.inferenceRuleName}</span>
-            </div>
-          )}
-          {(matchInfo.ruleLeft != null || matchInfo.ruleRight != null) && (
-            <div>
-              <div className="font-medium text-foreground/80 mb-1">Pattern rule (before \Tc substitution):</div>
-              <div className="text-muted-foreground text-[11px] break-all inline-flex items-center gap-0.5 flex-wrap">
-                <ExpressionRenderer expression={matchInfo.ruleLeft ?? ','} size={EXPR_SIZE_SM} />
-                <EquivalenceSymbol size={EXPR_SIZE_SM} className="shrink-0" />
-                <ExpressionRenderer expression={matchInfo.ruleRight ?? ','} size={EXPR_SIZE_SM} />
-              </div>
-              <div className="font-mono text-muted-foreground text-[11px] break-all mt-1">{originalPattern}</div>
-            </div>
-          )}
-          {hasTcInstantiation && (
-            <div>
-              <div className="font-medium text-foreground/80 mb-1">Pattern after \Tc substitution:</div>
-              <div className="text-muted-foreground text-[11px] break-all inline-flex items-center gap-0.5 flex-wrap">
-                <ExpressionRenderer expression={instantiatedLeft ?? matchInfo.ruleLeft ?? ','} size={EXPR_SIZE_SM} />
-                <EquivalenceSymbol size={EXPR_SIZE_SM} className="shrink-0" />
-                <ExpressionRenderer expression={instantiatedRight ?? matchInfo.ruleRight ?? ','} size={EXPR_SIZE_SM} />
-              </div>
-            </div>
-          )}
-          {startNodeDesc && (
-            <div>
-              <span className="font-medium text-foreground/80">Starting node of match: </span>
-              <span className="text-muted-foreground">{startNodeDesc}</span>
-            </div>
-          )}
-          {nodeMapEntries.length > 0 && (
-            <div>
-              <div className="font-medium text-foreground/80 mb-1">Node map (pattern → target):</div>
-              <div className="font-mono text-muted-foreground space-y-0.5 max-h-32 overflow-y-auto">
-                {nodeMapEntries.map(([patternId, targetId]) => (
-                  <div key={patternId} className="flex gap-2">
-                    <span className="shrink-0">{patternId}</span>
-                    <span className="text-muted-foreground/80">→</span>
-                    <span>{targetId}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          {matchInfo.tcMapping && Object.keys(matchInfo.tcMapping).length > 0 && (
-            <div>
-              <div className="font-medium text-foreground/80 mb-1">\Tc mapping (operand → target expression):</div>
-              <div className="font-mono text-muted-foreground space-y-1 max-h-40 overflow-y-auto">
-                {Object.entries(matchInfo.tcMapping).map(([op, exprs]) => (
-                  <div key={op} className="flex flex-col gap-0.5">
-                    <span className="text-foreground/90">
-                      <span className="text-primary">\Tc {op}</span>
-                      <span className="text-muted-foreground/80 mx-1">→</span>
-                    </span>
-                    <div className="pl-2 space-y-0.5">
-                      {exprs.map((e, i) => (
-                        <div key={i} className="text-[11px] break-all">
-                          <ExpressionRenderer expression={e || ','} size={EXPR_SIZE_SM} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          {matchInfo.unmatchedTargetNodeSignatures && matchInfo.unmatchedTargetNodeSignatures.length > 0 && (
-            <div>
-              <div className="font-medium text-foreground/80 mb-1">Unmatched target nodes (context):</div>
-              <div className="font-mono text-muted-foreground text-[11px] max-h-24 overflow-y-auto break-all">
-                {matchInfo.unmatchedTargetNodeSignatures.join('; ')}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
 
 function DiagnosisDisplay({
   diagnosis,

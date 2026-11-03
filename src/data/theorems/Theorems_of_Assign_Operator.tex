@@ -43,34 +43,45 @@
 \bigskip
 \section{Swap with self }
 \subsection{Ins and Ins }
-\[, Ins(t;j_1), In(t;j_2), \Rq , Ins(t;j_2), In(t;j_1),\]
+\[, Ins(t;j_1), Ins(t;j_2), \Rq , Ins(t;j_2), Ins(t;j_1),\]
 proof:\\
 \begin{math} 
-, Ins(t;j_1), In(t;j_2), \\\\
+, Ins(t;j_1), Ins(t;j_2),\\\\
 \Rq, Ins(t;j_1), t \nPu, t \Oa j_2,\\\\
 \Rq, Ins(t;j_1), t \Oa j_2,\\\\
 \Rq, t \Oc t_0, t_0 \Os, Ins(t;j_1), t \Oa j_2,\\\\
 \Rq, t \Oc t_0, Ins(t;j_1), t \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0,  Ins(t;j_1), t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, Ins(t;j_1), t \Oa j_2, t_0 \Os,\\\\
 \Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_1), t \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_1), t \Pe t_0, t \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_1), t \Pe t_0, t_0 \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_1), t_0 \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, t \nPu , t \Oa j_1, t_0 \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t \Pe t_0, t \Oa j_1, t_0 \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t \nPu , t \Pe t_0, t \Oa j_1, t_0 \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t_0 \nPu , t \Pe t_0, t \Oa j_1, t_0 \Oa j_2, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t_0 \nPu , t \Pe t_0, t_0 \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t_0 \nPu , t \Pe t_0, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t \nPu , t \Pe t_0, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \nPu , t \Pe t_0, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, t \nPu , t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t \nPu , t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
-\Rq, t \Oc t_0, t_0 \Os, t \nPu , t \Oa j_2, t \Oa j_1,\\\\
-\Rq, t \nPu , t \Oa j_2, t \Oa j_1,\\\\
-\Rq, In(t;j_2), t \Oa j_1,\\\\
-\Rq, In(t;j_2), t \nPu, t \Oa j_1,\\\\
-\Rq, Ins(t;j_2), In(t;j_1),
+\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, t \nPu, t \Oa j_1, t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, t \nPu, t \nPu, t \Oa j_1, t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t \nPu, t \Oa j_1, t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t_0 \nPu, t \Oa j_1, t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t_0 \nPu, t \Pe t_0, t \Oa j_1, t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t_0 \nPu, t \Pe t_0, t_0 \Oa j_1, t \Oa j_2, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t_0 \nPu, t \Pe t_0, t \Oa j_2, t_0 \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t_0 \nPu, t \Pe t_0, t_0 \Oa j_2, t_0 \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t_0 \nPu, t_0 \Oa j_2, t_0 \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, Ins(t_0;j_2), t_0 \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, Ins(t_0;j_2), t \Pe t_0, t_0 \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, Ins(t_0;j_2), t \Pe t_0, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, Ins(t_0;j_2), t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t_0 \nPu, t_0 \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t_0 \nPu, t \Pe t_0, t_0 \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t_0 \nPu, t \Pe t_0, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t_0 \nPu, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t \nPu, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \nPu, t \Pe t_0, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \nPu, t \Pe t_0, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, t \nPu, t \Oa j_2, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_2), t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_2), t \nPu, t \Oa j_1, t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, t \Pe t_0, Ins(t;j_2), Ins(t;j_1), t_0 \Os,\\\\
+\Rq, t \Oc t_0, t \Ps t_0, Ins(t;j_2), Ins(t;j_1), t_0 \Os,\\\\
+\Rq, t \Oc t_0, Ins(t;j_2), Ins(t;j_1), t_0 \Os,\\\\
+\Rq, Ins(t;j_2), t \Oc t_0, Ins(t;j_1), t_0 \Os,\\\\
+\Rq, Ins(t;j_2), Ins(t;j_1), t \Oc t_0, t_0 \Os,\\\\
+\Rq, Ins(t;j_2), Ins(t;j_1),
 \end{math}
 \bigskip
 \bigskip
@@ -93,6 +104,7 @@ proof:\\
 \Rq, i_1 \nPe i_2, i_1 \nPs j_2, j_1 \nPs j_2, i_2 \nPs j_1, i_1 \nPu, Ins(i_2;j_2), i_1 \Oa j_1,\\\\
 \Rq, i_1 \nPe i_2, j_1 \nPs j_2, i_2 \nPs j_1, i_1 \nPs j_2, i_1 \nPu, Ins(i_2;j_2), i_1 \Oa j_1,\\\\
 \Rq, i_1 \nPe i_2, j_1 \nPs j_2, i_2 \nPs j_1, i_1 \nPs j_2, Ins(i_2;j_2), i_1 \nPu, i_1 \Oa j_1,\\\\
+\Rq, i_1 \nPe i_2, j_1 \nPs j_2, i_2 \nPs j_1, i_1 \nPs j_2, Ins(i_2;j_2), Ins(i_1;j_1),\\\\
 \Rq, i_1 \nPe i_2, i_1 \nPs j_2, i_2 \nPs j_1, j_1 \nPs j_2, Ins(i_2;j_2), Ins(i_1;j_1),
 \end{math}
 \bigskip
@@ -108,8 +120,10 @@ proof:\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{,}{,}, Del(j_1), Del(j_2),\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_1), Del(j_2),}{, Del(j_1), Del(j_2),},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2,  Del(j_1), Del(j_2),}{, Del(j_1), Del(j_2),},\\\\\\
+\Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2, j_1 \Ps j_2, Del(j_1), Del(j_2),}{, Del(j_1), Del(j_2),},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2,  Del(j_1), j_1 \Ps j_2, Del(j_2),}{, Del(j_1), Del(j_2),},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2,  Del(j_1), j_1 \Ps j_2, Del(j_1),}{, Del(j_1), Del(j_2),},\\\\\\
+\Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2, j_1 \Ps j_2, Del(j_1), Del(j_1),}{, Del(j_1), Del(j_2),},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2,  Del(j_1), Del(j_1),}{, Del(j_1), Del(j_2),},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, j_1 \Ps j_2,  Del(j_2), Del(j_1),}{, Del(j_1), Del(j_2),},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, Del(j_1), Del(j_2),},\\\\\\
@@ -119,10 +133,12 @@ proof:\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_2, j_1 \nPs j_2, j_2 \nPu, Del(j_1),  t_2 \Oa j_2, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_2, j_1 \nPs j_2, j_2 \nPu, j_1 \nPu, \Ot t_1 , t_1 \Oa j_1, t_1 \Os,  t_2 \Oa j_2, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , \Ot t_2, j_1 \nPs j_2, j_2 \nPu, j_1 \nPu, t_1 \Oa j_1,  t_2 \Oa j_2, t_1 \Os, t_2 \Os,},\\\\\\
+\Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , t_1 \Pu, \Ot t_2, j_1 \nPs j_2, j_2 \nPu, j_1 \nPu, t_1 \Oa j_1,  t_2 \Oa j_2, t_1 \Os, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , t_1 \Pu, \Ot t_2, t_2 \Pu,  j_1 \nPs j_2, j_2 \nPu, j_1 \nPu, t_1 \Oa j_1,  t_2 \Oa j_2, t_1 \Os, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , \Ot t_2, t_1 \Pu, t_2 \Pu,  j_1 \nPs j_2, j_2 \nPu, j_1 \nPu, t_1 \Oa j_1,  t_2 \Oa j_2, t_1 \Os, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , \Ot t_2, t_1 \Pu, t_2 \Pu,  j_1 \nPs j_2, j_2 \nPu, j_1 \nPu,   t_2 \Oa j_2,t_1 \Oa j_1, t_1 \Os, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , t_1 \Pu, \Ot t_2, t_2 \Pu,  j_1 \nPs j_2, j_2 \nPu, j_1 \nPu,   t_2 \Oa j_2,t_1 \Oa j_1, t_1 \Os, t_2 \Os,},\\\\\\
+\Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , t_1 \Pu, \Ot t_2,  j_1 \nPs j_2, j_2 \nPu, j_1 \nPu,   t_2 \Oa j_2,t_1 \Oa j_1, t_1 \Os, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 , \Ot t_2,  j_1 \nPs j_2, j_2 \nPu, j_1 \nPu,   t_2 \Oa j_2,t_1 \Oa j_1, t_1 \Os, t_2 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 ,  j_1 \nPs j_2, j_1 \nPu, j_2 \nPu, \Ot t_2,   t_2 \Oa j_2, t_2 \Os, t_1 \Oa j_1, t_1 \Os,},\\\\\\
 \Rq, \Bb{if(j_1 \Ps j_2)}{, Del(j_2), Del(j_1),}{, \Ot t_1 ,  j_1 \nPs j_2, j_1 \nPu, Del(j_2), t_1 \Oa j_1, t_1 \Os,},\\\\\\
@@ -142,13 +158,24 @@ proof:\\
 \begin{math} 
 , i \nPu, \\\\
 \Rq,  i \nPu, j \Oc j_2, j_2 \Os, \Ot i_2, i_2 \Os,  \\\\
+\Rq,  i \nPu, j \Oc j_2, \Ot i_2, j_2 \Os, i_2 \Os,  \\\\
 \Rq,  i \nPu, j \Oc j_2, \Ot i_2, i_2 \Pu, j_2 \Os, i_2 \Os,  \\\\
 \Rq,  i \nPu, j \Oc j_2, \Ot i_2, i_2 \nPs j, i_2 \Pu, j_2 \Os, i_2 \Os,  \\\\
 \Rq,  i \nPu, j \Oc j_2, j \Ps j_2, \Ot i_2, i_2 \nPs j, i_2 \Pu, j_2 \Os, i_2 \Os,  \\\\
 \Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, \Ot j, j \Os, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, \Ot j, i \Oa j, j \Os, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, i \Oa j, \Ot j, j \Os, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, i \Oa j, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, i \Oa j, \Ot j_2, j_2 \Os, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, i \Oa j, \Ot j_2, i_2 \Oa j_2, j_2 \Os, j_2 \Os, i_2 \Os,  \\\\
+\Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, i \Oa j, i_2 \Oa j_2, \Ot j_2, j_2 \Os, j_2 \Os, i_2 \Os,  \\\\
 \Rq, j \Oc j_2, \Ot i_2,  i \nPu, i_2 \Pu, j \Ps j_2, i_2 \nPs j, i \Oa j, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
 \Rq, i \nPu,  j \Oc j_2, j \Ps j_2, \Ot i_2, i_2 \Pu, i_2 \nPs j, i \Oa j, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
+\Rq, i \nPu,  j \Oc j_2, \Ot i_2, i_2 \Pu, i_2 \nPs j, i \Oa j, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
+\Rq, i \nPu,  j \Oc j_2, \Ot i_2, i_2 \nPs j, i \Oa j, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
 \Rq, i \nPu,  j \Oc j_2, \Ot i_2, i \Oa j, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
+\Rq, i \nPu,  \Ot i_2, j \Oc j_2, i \Oa j, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
 \Rq, i \nPu,  \Ot i_2, i \Oa j, j \Oc j_2, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
 \Rq, i \nPu,  \Ot i_2, i \Oa j, j \Oc j_2, j \Ps j_2, i_2 \Oa j_2, j_2 \Os, i_2 \Os,  \\\\
 \Rq, i \nPu,  \Ot i_2, i \Oa j, j \Oc j_2, j \Ps j_2, i_2 \Oa j, j_2 \Os, i_2 \Os,  \\\\

@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ExpressionRenderer } from '@/components/operators/ExpressionRenderer';
 import { EquivalenceSymbol } from '@/components/operators/OperatorSymbols';
+import { MatchInfoDisplay } from '@/components/proof/MatchInfoDisplay';
+import type { MatchInfo } from '@/workers/transitionVerificationWorker';
 
 export interface InductionEq {
   left: string;
@@ -51,24 +53,40 @@ function EqRow({ left, right, mapHoles }: { left: string; right: string; mapHole
 function StepList({
   steps,
   results,
+  matchInfos,
   resultStart,
 }: {
   steps: string[];
   results?: Record<number, boolean>;
+  matchInfos?: Record<number, MatchInfo>;
   resultStart: number;
 }) {
+  const [expandedMatchInfo, setExpandedMatchInfo] = useState<number | null>(null);
   if (steps.length === 0) return null;
   return (
     <ol className="space-y-1">
       {steps.map((step, i) => {
-        const verdict = i > 0 ? results?.[resultStart + i - 1] : undefined;
+        const transitionIndex = resultStart + i - 1;
+        const verdict = i > 0 ? results?.[transitionIndex] : undefined;
+        const matchInfo = i > 0 ? matchInfos?.[transitionIndex] : undefined;
         return (
           <React.Fragment key={i}>
             {i > 0 && (
-              <li className="flex items-center gap-2 pl-8 text-xs list-none">
-                <EquivalenceSymbol size={18} className="text-muted-foreground" />
-                {verdict === true && <span className="text-green-600">passed</span>}
-                {verdict === false && <span className="text-destructive">failed</span>}
+              <li className="space-y-2 list-none py-1">
+                <div className="flex items-center gap-2 pl-8 text-xs">
+                  <EquivalenceSymbol size={18} className="text-muted-foreground" />
+                  {verdict === true && !matchInfo && <span className="text-green-600">passed</span>}
+                  {verdict === false && <span className="text-destructive">failed</span>}
+                </div>
+                {verdict === true && matchInfo && (
+                  <MatchInfoDisplay
+                    matchInfo={matchInfo}
+                    expanded={expandedMatchInfo === transitionIndex}
+                    onToggle={() =>
+                      setExpandedMatchInfo(expandedMatchInfo === transitionIndex ? null : transitionIndex)
+                    }
+                  />
+                )}
               </li>
             )}
             <li
@@ -133,9 +151,11 @@ export function InductionSchemaCard({ schema }: { schema: InductionSchema }) {
 export function InductionProofView({
   proofs,
   results,
+  matchInfos,
 }: {
   proofs: InductionProof[];
   results?: Record<number, boolean>;
+  matchInfos?: Record<number, MatchInfo>;
 }) {
   let cursor = 0;
   return (
@@ -152,7 +172,12 @@ export function InductionProofView({
           </div>
           <div>
             <div className="text-xs font-medium mb-1">Base case</div>
-            <StepList steps={proof.base} results={results} resultStart={baseStart} />
+            <StepList
+              steps={proof.base}
+              results={results}
+              matchInfos={matchInfos}
+              resultStart={baseStart}
+            />
           </div>
           <div className="space-y-2">
             <div className="text-xs font-medium">Induction step</div>
@@ -164,7 +189,12 @@ export function InductionProofView({
             )}
             <div className="pl-2 border-l-2 border-primary/40 space-y-1">
               <div className="text-xs text-muted-foreground">then</div>
-              <StepList steps={proof.then} results={results} resultStart={thenStart} />
+              <StepList
+                steps={proof.then}
+                results={results}
+                matchInfos={matchInfos}
+                resultStart={thenStart}
+              />
             </div>
           </div>
           {proof.conclusion && (

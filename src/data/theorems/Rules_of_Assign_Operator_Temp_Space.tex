@@ -116,13 +116,14 @@ proof:\\
 \begin{math} 
 , i \Ps j, &Fam(i),\\\\
 \Rq, i \Od m,j \Od n, m \Pe n, m \Os, n \Os, &Fam(i),\\\\
-\Rq, i \Od m,j \Od n, \Bb{m \Oe n}{,}{, \Or,}, m \Os, n \Os, &Fam(i),\\\\
-\Rq, i \Od m,j \Od n, \Bb{m \Oe n}{,}{, \Or,}, &Fam(i), m \Os, n \Os,\\\\
-\Rq, i \Od m,j \Od n, \Bb{m \Oe n}{, &Fam(i),}{, \Or, &Fam(i),}, m \Os, n \Os,\\\\
-\Rq, i \Od m,j \Od n, \Bb{m \Oe n}{, &Fam(i),}{, &Fam(i), \Or,}, m \Os, n \Os,\\\\
-\Rq, i \Od m,j \Od n, &Fam(i), \Bb{m \Oe n}{,}{, \Or,}, m \Os, n \Os,\\\\
-\Rq, i \Od m, &Fam(i),j \Od n, \Bb{m \Oe n}{,}{, \Or,}, m \Os, n \Os,\\\\
-\Rq, &Fam(i), i \Od m,j \Od n, \Bb{m \Oe n}{,}{, \Or,}, m \Os, n \Os,\\\\
+\Rq, i \Od m,j \Od n, \Bb{if(m \Pe n)}{,}{, \Or,}, m \Os, n \Os, &Fam(i),\\\\
+\Rq, i \Od m,j \Od n, \Bb{if(m \Pe n)}{,}{, \Or,}, &Fam(i), m \Os, n \Os,\\\\
+\Rq, i \Od m,j \Od n, \Bb{if(m \Pe n)}{, &Fam(i),}{, \Or, &Fam(i),}, m \Os, n \Os,\\\\
+\Rq, i \Od m,j \Od n, \Bb{if(m \Pe n)}{, &Fam(i),}{, &Fam(i), \Or,}, m \Os, n \Os,\\\\
+\Rq, i \Od m,j \Od n, &Fam(i), \Bb{if(m \Pe n)}{,}{, \Or,}, m \Os, n \Os,\\\\
+\Rq, i \Od m, &Fam(i),j \Od n, \Bb{if(m \Pe n)}{,}{, \Or,}, m \Os, n \Os,\\\\
+\Rq, &Fam(i), i \Od m,j \Od n, \Bb{if(m \Pe n)}{,}{, \Or,}, m \Os, n \Os,\\\\
+\Rq, &Fam(i), i \Od m,j \Od n, m \Pe n, m \Os, n \Os,\\\\
 \Rq,  &Fam(i), i \Ps j,
 \end{math}
 \bigskip
@@ -206,8 +207,10 @@ premise \; 2:\\
 \Rq,\In \Ps m, &Fam(i), m \nPu, R(m), \\\\
 \Rq,\In \Ps m, &Fam(i), m \nPu, m \On, R(m), \\\\
 \Rq,\In \Ps m, m \nPu, m \On, &Fam(i), R(m), \\\\
+\Rq, m \nPu, \In \Ps m, m \On, &Fam(i), R(m), \\\\
 \Rq, m \nPu, m \On,\In \Pn m, &Fam(i), R(m), \\\\
 \Rq, m \nPu, m \On,\In \Pn m, R(m), &Fam(i), \\\\
+\Rq, m \nPu, \In \Ps m, m \On, R(m), &Fam(i), \\\\
 \Rq,\In \Ps m, m \nPu, m \On, R(m), &Fam(i), \\\\
 \Rq,\In \Ps m, m \nPu, R(m), &Fam(i), \\\\
 \Rq, m \nPu,\In \Ps m, R(m), &Fam(i), \\\\\\
@@ -234,11 +237,15 @@ premise \; 1:\\
 premise \; 2:\\
 ,\In \Pn i, &Fam(i), R(i), \Rq ,\In \Pn i, R(i), &Fam(i),\Ri \\\\
 ,i \nPu, \In \Ps i, &Fam(i), R(i),, \\\\
+\Rq,\In \Ps i, i \nPu, &Fam(i), R(i), \\\\
 \Rq,\In \Ps i, &Fam(i), i \nPu, R(i), \\\\
 \Rq,\In \Ps i, &Fam(i), i \nPu, i \On, R(i), \\\\
+\Rq,\In \Ps i, i \nPu, &Fam(i), i \On, R(i), \\\\
 \Rq,\In \Ps i, i \nPu, i \On, &Fam(i), R(i), \\\\
+\Rq, i \nPu, \In \Ps i, i \On, &Fam(i), R(i), \\\\
 \Rq, i \nPu, i \On,\In \Pn i, &Fam(i), R(i), \\\\
 \Rq, i \nPu, i \On,\In \Pn i, R(i), &Fam(i), \\\\
+\Rq, i \nPu, \In \Ps i, i \On, R(i), &Fam(i), \\\\
 \Rq,\In \Ps i, i \nPu, i \On, R(i), &Fam(i), \\\\
 \Rq,\In \Ps i, i \nPu, R(i), &Fam(i), \\\\
 \Rq, i \nPu,\In \Ps i, R(i), &Fam(i), \\\\\\
@@ -258,11 +265,16 @@ conclusion:\\
 \[, &Fam(i), i \Oc m, R(m), R(n), m \Ps n, m \Os, \Rq , i \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i), \]
 proof:\\
 \begin{math} 
-, &Fam(i), i \Oc m, R(m), R(n), m \Ps n, m \Os,\\\\
-\Rq, i \Oc m, &Fam(i), &Fam(m), R(m), R(n), m \Ps n, m \Os,\\\\
-\Rq, i \Oc m,R(m), R(n), m \Ps n, &Fam(i), &Fam(m), m \Os,\\\\
-\Rq , i \Oc m, R(m), R(n), m \Ps n, &Fam(i), m \Os, \\\\
-\Rq , i \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i), 
+,&Fam(i), i \Oc m, R(m), R(n), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, &Fam(i), &Fam(m), R(m), R(n), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, &Fam(i), R(m), &Fam(m), R(n), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, &Fam(i), R(m), R(n), &Fam(m), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, &Fam(i), R(m), R(n), m \Ps n, &Fam(m), m \Os,\\\\
+\Rq,i \Oc m, &Fam(i), R(m), R(n), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, R(m), &Fam(i), R(n), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, R(m), R(n), &Fam(i), m \Ps n, m \Os,\\\\
+\Rq,i \Oc m, R(m), R(n), m \Ps n, &Fam(i), m \Os,\\\\
+\Rq,i \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),
 \end{math}
 \bigskip
 \bigskip
@@ -270,26 +282,23 @@ proof:\\
 \[, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os, \Rq , j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i), \]
 proof:\\
 \begin{math} 
-, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,\\\\
-\Rq, \Bb{if(i \Ps j)}{,}{,}, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, i \Ps j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, i \Ps j, &Fam(i), i \Oc m, R(m), R(n), m \Ps n, m \Os,}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, i \Ps j, i \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, &Fam(i), R(m), R(n), m \Ps n, m \Os,},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),},\\\\
-\\
-\Rq, \Bb{if(i \Ps j)}{, }{,}, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),\\\\
-\\
-\Rq, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),
+,&Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,\\\\
+\Rq,\Bb{if(i \Ps j)}{,}{,}, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,\\\\
+\Rq,\Bb{if(i \Ps j)}{, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,}{, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, &Fam(i), i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os,}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, &Fam(i), i \Ps j, i \Oc m, R(m), R(n), m \Ps n, m \Os,}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, &Fam(i), i \Oc m, R(m), R(n), m \Ps n, m \Os,}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, i \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, &Fam(i), j \Oc m, R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, &Fam(i), R(m), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, R(m), &Fam(i), R(n), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, R(m), R(n), &Fam(i), m \Ps n, m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, R(m), R(n), m \Ps n, &Fam(i), m \Os,},\\\\
+\Rq,\Bb{}{, i \Ps j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, i \nPs j, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),},\\\\
+\Rq,\Bb{if(i \Ps j)}{, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),}{, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),},\\\\
+\Rq,\Bb{if(i \Ps j)}{,}{,}, j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),\\\\
+\Rq,j \Oc m, R(m), R(n), m \Ps n, m \Os, &Fam(i),
 \end{math}
 \bigskip
 \bigskip
@@ -319,12 +328,21 @@ proof:\\
 \[, &Fam(i), i \Pc j, \Rq , i \Pc j, &Fam(i),\]
 proof:\\
 \begin{math} 
-, &Fam(i), i \Pc j,\\\\
-\Rq , &Fam(i), i \Oc m, j \Oc n, R(m), R(n), m \Ps n, n \Os, m \Os,\\\\
-\Rq ,i \Oc m, &Fam(i),  &Fam(m),  j \Oc n, R(m), R(n), m \Ps n, n \Os, m \Os,\\\\
-\Rq ,i \Oc m,  j \Oc n, R(m), R(n), m \Ps n, n \Os, &Fam(i),  &Fam(m), m \Os,\\\\
-\Rq ,i \Oc m,  j \Oc n, R(m), R(n), m \Ps n, n \Os, &Fam(i), m \Os,\\\\
-\Rq , i \Oc m, j \Oc n, R(m), R(n), m \Ps n, m \Os, n \Os, &Fam(i),
+,&Fam(i), i \Pc j,\\\\
+\Rq,&Fam(i), i \Oc m, j \Oc n, R(m), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, &Fam(i), &Fam(m), j \Oc n, R(m), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, &Fam(i), j \Oc n, &Fam(m), R(m), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, &Fam(i), j \Oc n, R(m), &Fam(m), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, &Fam(i), j \Oc n, R(m), R(n), &Fam(m), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, &Fam(i), j \Oc n, R(m), R(n), m \Ps n, &Fam(m), m \Os, n \Os,\\\\
+\Rq,i \Oc m, &Fam(i), j \Oc n, R(m), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, j \Oc n, &Fam(i), R(m), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, j \Oc n, R(m), &Fam(i), R(n), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, j \Oc n, R(m), R(n), &Fam(i), m \Ps n, m \Os, n \Os,\\\\
+\Rq,i \Oc m, j \Oc n, R(m), R(n), m \Ps n, &Fam(i), m \Os, n \Os,\\\\
+\Rq,i \Oc m, j \Oc n, R(m), R(n), m \Ps n, m \Os, &Fam(i), n \Os,\\\\
+\Rq,i \Oc m, j \Oc n, R(m), R(n), m \Ps n, m \Os, n \Os, &Fam(i),\\\\
+\Rq,i \Pc j, &Fam(i),
 \end{math}
 \bigskip
 \bigskip
@@ -335,19 +353,38 @@ proof:\\
 \[, &Fam(i), m \Pc n, \Rq , m \Pc n, &Fam(i),\]
 proof:\\
 \begin{math} 
-, &Fam(i), m \Pc n,\\\\
-\Rq , &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,}{,}, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os, }{, i \nPs m , &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, &Fam(i), i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os, }{, i \nPs m , &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, i \Oc m_0, &Fam(i), &Fam(m_0), n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os, }{, i \nPs m , &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, &Fam(i), &Fam(m_0), m_0 \Os, }{, i \nPs m , &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, &Fam(i),  m_0 \Os, }{, i \nPs m , &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, &Fam(i),  m_0 \Os, }{, i \nPs m , m \Oc m_0, &Fam(i), n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, &Fam(i),  m_0 \Os, }{, i \nPs m , m \Oc m_0,n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, &Fam(i),  m_0 \Os,},\\\\\\
-\Rq , \Bb{if(i \Ps m)}{,i \Ps m, }{, i \nPs m ,}, m \Oc m_0,n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, n_0 \Os, &Fam(i),  m_0 \Os,\\\\\\
-\Rq ,  m \Oc m_0,n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0,  m_0 \Os, n_0 \Os, &Fam(i),\\\\
-\Rq , m \Pc n, &Fam(i),
+,&Fam(i), m \Pc n,\\\\
+\Rq,&Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,\\\\
+\Rq,\Bb{if(i \Ps m)}{,}{,}, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,\\\\
+\Rq,\Bb{if(i \Ps m)}{, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, &Fam(i), i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, &Fam(i), i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, &Fam(i), i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, &Fam(i), &Fam(m_0), n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, &Fam(i), n \Oc n_0, &Fam(m_0), R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, &Fam(i), n \Oc n_0, R(m_0), &Fam(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, &Fam(i), n \Oc n_0, R(m_0), R(n_0), &Fam(m_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, &Fam(i), n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, &Fam(m_0), m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, &Fam(i), n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, n \Oc n_0, &Fam(i), R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), &Fam(i), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), &Fam(i), m_0 \Ps n_0, m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, &Fam(i), m_0 \Os, n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, &Fam(i), n_0 \Os,}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, i \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, &Fam(i), m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, &Fam(i), n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, n \Oc n_0, &Fam(i), R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, n \Oc n_0, R(m_0), &Fam(i), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), &Fam(i), m_0 \Ps n_0, m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, &Fam(i), m_0 \Os, n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, &Fam(i), n_0 \Os,},\\\\
+\Rq,\Bb{}{, i \Ps m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, i \nPs m, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),},\\\\
+\Rq,\Bb{if(i \Ps m)}{, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),}{, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),},\\\\
+\Rq,\Bb{if(i \Ps m)}{,}{,}, m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),\\\\
+\Rq,m \Oc m_0, n \Oc n_0, R(m_0), R(n_0), m_0 \Ps n_0, m_0 \Os, n_0 \Os, &Fam(i),\\\\
+\Rq,m \Pc n, &Fam(i),
 \end{math}
 \bigskip
 \bigskip

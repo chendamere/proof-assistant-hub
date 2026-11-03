@@ -138,13 +138,17 @@ function parseFile(filePath) {
     if (sectionMatch) {
       currentSection = sectionMatch[1];
       currentSubsection = '';
+      // New section: do not attach following math to the previous theorem.
+      lastTheorem = null;
     }
     const subsectionMatch = trimmed.match(/\\subsection\{([^}]+)\}/);
     if (subsectionMatch) {
       currentSubsection = subsectionMatch[1];
       // Axiom-of-inference math describes the induction method. Do not attach it
       // to the previous theorem or store it as a rule.
-      if (/axiom of inference/i.test(currentSubsection)) lastTheorem = null;
+      // Also clear on subsection so case-labeled blocks (e.g. Ins;Ins) are not
+      // glued onto the last display theorem of the prior subsection.
+      lastTheorem = null;
     }
 
     if (!inProofBlock && /induction/i.test(trimmed) && /proof/i.test(trimmed)) inductionNext = true;

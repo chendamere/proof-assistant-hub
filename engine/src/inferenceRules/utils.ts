@@ -81,6 +81,9 @@ export const normalizeSpacing = (expr: string): string => {
     .replace(/\s+,/g, ',')
     // Remove space after comma (handles ", 3" -> ",3" and ", 3 " -> ",3")
     .replace(/,\s+/g, ',')
+    // Flatten TeX multi-digit subscripts so DAG/rule matching sees one atom:
+    // r_{10} -> r_10 (plain r_10 already matches [a-zA-Z](?:_\d+)?).
+    .replace(/\b([a-zA-Z][a-zA-Z0-9]*)_\{(\d+)\}/g, '$1_$2')
     // Remove leading/trailing spaces
     .trim();
   return ensureCommaWrapped(result);

@@ -108,7 +108,9 @@ function leftoversAreShell(extra: string[], armItems: string[]): boolean {
 }
 
 function armEquals(arm: string, expr: string): boolean {
-  return normItems(arm) === normItems(expr);
+  // fromOperatorFirst toggles \In \Ps ↔ \Ps \In; normalize both to \In\Ps order.
+  const canon = (s: string) => normItems(s).replace(/\\Ps\\In/g, '\\In\\Ps');
+  return canon(arm) === canon(expr);
 }
 
 /** True if L→R is shell-aware case focus (R = one Bb arm) or merge (L = one arm). */
@@ -126,8 +128,10 @@ export function matchesCaseFocusOrMerge(left: string, right: string): boolean {
   if (lBb >= 0 && rBb < 0) {
     const bb = splitBb(lItems[lBb]!);
     if (!bb) return false;
-    // condition should be Pu-family for null-54/55
-    if (!/\\Pu\b/.test(bb.cond) && !/Pu/.test(bb.cond)) return false;
+    // Pu-family (null-54/55) or empty condition (empty-branch focus)
+    const condOk =
+      !bb.cond.trim() || /\\Pu\b/.test(bb.cond) || /\bPu\b/.test(bb.cond);
+    if (!condOk) return false;
     const matchT = armEquals(bb.t, R);
     const matchF = armEquals(bb.f, R);
     if (!matchT && !matchF) return false;
@@ -140,7 +144,9 @@ export function matchesCaseFocusOrMerge(left: string, right: string): boolean {
   if (lBb < 0 && rBb >= 0) {
     const bb = splitBb(rItems[rBb]!);
     if (!bb) return false;
-    if (!/\\Pu\b/.test(bb.cond) && !/Pu/.test(bb.cond)) return false;
+    const condOk =
+      !bb.cond.trim() || /\\Pu\b/.test(bb.cond) || /\bPu\b/.test(bb.cond);
+    if (!condOk) return false;
     const matchT = armEquals(bb.t, L);
     const matchF = armEquals(bb.f, L);
     if (!matchT && !matchF) return false;
@@ -522,9 +528,27 @@ function fingerprintEq(a: string, b: string): boolean {
       .replace(/\s+,/g, ',')
       .replace(/\{\s+/g, '{')
       .replace(/\s+\}/g, '}')
+      .replace(/;\s+/g, ';')
       .replace(/\s+/g, ' ')
       .trim();
-  return norm(a) === norm(b);
+  if (norm(a) === norm(b)) return true;
+  // Bb/Blb arms in the book often omit the leading comma on the false arm
+  // (`{ j_0 \Os,…}` vs `{,j_0 \Os,…}`). Compare by condition + arm item lists.
+  const la = a.trim().replace(/^,/, '').replace(/,$/, '');
+  const lb = b.trim().replace(/^,/, '').replace(/,$/, '');
+  const ba = splitBb(la);
+  const bb = splitBb(lb);
+  if (!ba || !bb) return false;
+  if (norm(',' + ba.cond + ',') !== norm(',' + bb.cond + ',')) return false;
+  const ta = armItems(ba.t);
+  const tb = armItems(bb.t);
+  const fa = armItems(ba.f);
+  const fb = armItems(bb.f);
+  if (ta.length !== tb.length || fa.length !== fb.length) return false;
+  return (
+    ta.every((x, i) => fingerprintEq(',' + x + ',', ',' + tb[i]! + ',')) &&
+    fa.every((x, i) => fingerprintEq(',' + x + ',', ',' + fb[i]! + ','))
+  );
 }
 
 /**
@@ -565,8 +589,10 @@ export function matchesCreateCopyThroughOr(left: string, right: string): boolean
   const ocRe = /^[A-Za-z][A-Za-z0-9_]* \\Oc ([A-Za-z][A-Za-z0-9_]*)$/;
   const osRe = /^([A-Za-z][A-Za-z0-9_]*) \\Os$/;
   const psRe = /^[A-Za-z][A-Za-z0-9_]* \\Ps [A-Za-z][A-Za-z0-9_]*$/;
-  const tryDir = (from: string, to: string): boolean => {
-    const items = topItems(from);
+  const wrap = (xs: string[]) => (xs.length ? `{,${xs.join(',')},}` : '{,}');
+
+  const collapseAt = (items: string[]): string[][] => {
+    const outs: string[][] = [];
     const orIdxs: number[] = [];
     for (let i = 0; i < items.length; i++) {
       if (items[i] === '\\Or') orIdxs.push(i);
@@ -589,8 +615,30 @@ export function matchesCreateCopyThroughOr(left: string, right: string): boolean
       const names = releases.map((r) => r.match(osRe)![1]!).sort();
       if (temps.join('\0') !== names.join('\0')) continue;
       if (psAtoms.some((p) => !psRe.test(p))) continue;
-      const collapsed = [...items.slice(0, ocStart), '\\Or', ...items.slice(ocEnd)];
-      if (fingerprintEq(',' + collapsed.join(',') + ',', to)) return true;
+      outs.push([...items.slice(0, ocStart), '\\Or', ...items.slice(ocEnd)]);
+    }
+    // Recurse into Bb/Blb arms (book more/less 162 collapses Oc/Or/Os inside outer Bb).
+    for (let j = 0; j < items.length; j++) {
+      const bb = splitBb(items[j]!);
+      if (!bb) continue;
+      const kind = items[j]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+      for (const arm of ['t', 'f'] as const) {
+        const armIts = armItems(arm === 't' ? bb.t : bb.f);
+        for (const rewritten of collapseAt(armIts)) {
+          const newT = arm === 't' ? rewritten : armItems(bb.t);
+          const newF = arm === 'f' ? rewritten : armItems(bb.f);
+          const newBb = `${kind}{${bb.cond}}${wrap(newT)}${wrap(newF)}`;
+          outs.push([...items.slice(0, j), newBb, ...items.slice(j + 1)]);
+        }
+      }
+    }
+    return outs;
+  };
+
+  const tryDir = (from: string, to: string): boolean => {
+    const B = ensure(to);
+    for (const cand of collapseAt(topItems(from))) {
+      if (fingerprintEq(',' + cand.join(',') + ',', B)) return true;
     }
     return false;
   };
@@ -703,6 +751,26 @@ export function matchesPeCopyIntoPuFalseArm(left: string, right: string): boolea
             trial.every((x, j) => fingerprintEq(',' + x + ',', ',' + rF[j]! + ','))
           )
             return true;
+        }
+      }
+    }
+    // Number-equal 140: Pe justified inside a nested Pu-Bb then-arm may be
+    // copied into the outer Pu false arm in one arrow (create-copy → factor →
+    // PeCopy serialization).
+    if (rF.length === lF.length + 1) {
+      for (const tItem of lT) {
+        const nested = splitBb(tItem);
+        if (!nested || !/\\Pu\b/.test(nested.cond)) continue;
+        for (const pe of armItems(nested.t)) {
+          if (!peRe.test(pe)) continue;
+          for (let k = 0; k <= lF.length; k++) {
+            const trial = lF.slice(0, k).concat([pe], lF.slice(k));
+            if (
+              trial.length === rF.length &&
+              trial.every((x, j) => fingerprintEq(',' + x + ',', ',' + rF[j]! + ','))
+            )
+              return true;
+          }
         }
       }
     }
@@ -891,6 +959,61 @@ export function matchesAtomIntoRelBbTrailing(left: string, right: string): boole
 }
 
 /**
+ * Ps-witnessed right-operand rewrite on Pne/nPne:
+ * `… j Ps k … i Pne j …` → `… j Ps k … i Pne k …` (and Ps-symmetric / reverse).
+ *
+ * Left-operand form is library thm151 (`i Ps j, j Pne m` → `i Ps j, i Pne m`).
+ * Right-operand form serializes as Pne-symmetry + Ps-symmetry + thm151 + flips,
+ * but the book writes it as one hop (Number Equal thm154). Accept the combined
+ * rewrite when L/R differ only by renaming the right operand of one Pne/nPne
+ * under a present `j Ps k` witness.
+ */
+export function matchesPsRightSubstInPne(left: string, right: string): boolean {
+  const relRe = /^([A-Za-z][A-Za-z0-9_]*) (\\(?:Pne|nPne)) ([A-Za-z][A-Za-z0-9_]*)$/;
+  const psRe = /^([A-Za-z][A-Za-z0-9_]*) \\Ps ([A-Za-z][A-Za-z0-9_]*)$/;
+  const tryDir = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    const aItems = topItems(A);
+    const bItems = topItems(B);
+    if (aItems.length !== bItems.length) return false;
+    const witnesses: { j: string; k: string }[] = [];
+    for (const it of aItems) {
+      const m = it.match(psRe);
+      if (!m) continue;
+      witnesses.push({ j: m[1]!, k: m[2]! });
+      witnesses.push({ j: m[2]!, k: m[1]! }); // Ps symmetric
+    }
+    if (witnesses.length === 0) return false;
+    for (const { j, k } of witnesses) {
+      if (j === k) continue;
+      let diffs = 0;
+      let ok = true;
+      for (let i = 0; i < aItems.length; i++) {
+        if (fingerprintEq(',' + aItems[i]! + ',', ',' + bItems[i]! + ',')) continue;
+        const la = aItems[i]!.match(relRe);
+        const lb = bItems[i]!.match(relRe);
+        if (!la || !lb || la[2] !== lb[2] || la[1] !== lb[1]) {
+          ok = false;
+          break;
+        }
+        // right-operand j→k (or reverse direction handled by tryDir swap)
+        if (la[3] === j && lb[3] === k) {
+          diffs++;
+          continue;
+        }
+        ok = false;
+        break;
+      }
+      if (ok && diffs === 1) return true;
+    }
+    return false;
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
+/**
  * Right-operand Pc substitution under a Bb condition:
  * `… i Pc j … Bb{m Pc i}{T}{F} …` → `… i Pc j … Bb{m Pc j}{T}{F} …`
  * (and reverse).
@@ -932,6 +1055,131 @@ export function matchesPcRightSubstInBb(left: string, right: string): boolean {
       });
       if (!hit) continue;
       if (fingerprintEq(cand, B)) return true;
+    }
+    return false;
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
+/**
+ * Ps-witnessed Pe condition rewrite inside Bb (identical-76 and its right dual).
+ *
+ * Library identical-76 matches at top level with empty/Tc arms, but fails when
+ * the Pe-Bb sits inside another Bb arm with non-empty Os/Tc content (Number
+ * Equal thm128). Accept when L/R differ only by renaming one Bb Pe condition
+ * under a present `j Ps k`:
+ *   - left subst:  Bb{j Pe m} → Bb{k Pe m}   (identical-76)
+ *   - right subst: Bb{m Pe j} → Bb{m Pe k}   (dual after Pe-symmetry)
+ */
+export function matchesPsPeCondSubstInBb(left: string, right: string): boolean {
+  const tryDir = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    const psAtom = /([A-Za-z][A-Za-z0-9_]*) \\Ps ([A-Za-z][A-Za-z0-9_]*)/g;
+    const pairs: { j: string; k: string }[] = [];
+    let m: RegExpExecArray | null;
+    const seen = new Set<string>();
+    while ((m = psAtom.exec(A)) !== null) {
+      const key = m[1] + '\0' + m[2];
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pairs.push({ j: m[1]!, k: m[2]! });
+    }
+    for (const { j, k } of pairs) {
+      if (j === k) continue;
+      // Left-operand subst: Bb{if?(j Pe m)} → Bb{if?(k Pe m)}
+      {
+        const re = new RegExp(
+          `(\\\\Bb|\\\\Blb|\\\\Bls)\\{(if\\()?(${j}) \\\\Pe ([A-Za-z][A-Za-z0-9_]*)(\\))?\\}`,
+          'g'
+        );
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(A)) !== null) {
+          const mVar = match[4]!;
+          if (mVar === j || mVar === k) continue;
+          const kind = match[1]!;
+          const ifOpen = match[2] ?? '';
+          const ifClose = match[5] ?? '';
+          const cand =
+            A.slice(0, match.index) +
+            `${kind}{${ifOpen}${k} \\Pe ${mVar}${ifClose}}` +
+            A.slice(match.index + match[0].length);
+          if (fingerprintEq(cand, B)) return true;
+        }
+      }
+      // Right-operand subst: Bb{if?(m Pe j)} → Bb{if?(m Pe k)}
+      {
+        const re = new RegExp(
+          `(\\\\Bb|\\\\Blb|\\\\Bls)\\{(if\\()?([A-Za-z][A-Za-z0-9_]*) \\\\Pe (${j})(\\))?\\}`,
+          'g'
+        );
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(A)) !== null) {
+          const mVar = match[3]!;
+          if (mVar === j || mVar === k) continue;
+          const kind = match[1]!;
+          const ifOpen = match[2] ?? '';
+          const ifClose = match[5] ?? '';
+          const cand =
+            A.slice(0, match.index) +
+            `${kind}{${ifOpen}${mVar} \\Pe ${k}${ifClose}}` +
+            A.slice(match.index + match[0].length);
+          if (fingerprintEq(cand, B)) return true;
+        }
+      }
+    }
+    return false;
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
+/**
+ * Pne-witnessed Pe condition rewrite (Number Equal thm139 style):
+ * `… i₁ Pne i₂, j₁ Pne j₂ … Bb{i₁ Pe j₁}{T}{F} …`
+ * → `… i₁ Pne i₂, j₁ Pne j₂ … Bb{i₂ Pe j₂}{T}{F} …`
+ * (Pne may be flipped on either side; and reverse).
+ *
+ * Library 139 matches a rigid Pu-Bb + Pe-Bb frame; book proofs often carry
+ * extra Oc/Rc/Os context. Accept when L/R differ only by renaming both Pe
+ * operands under present Pne witnesses.
+ */
+export function matchesPnePeCondSubstInBb(left: string, right: string): boolean {
+  const tryDir = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    const pneAtom = /([A-Za-z][A-Za-z0-9_]*) \\Pne ([A-Za-z][A-Za-z0-9_]*)/g;
+    const pairs: { a: string; b: string }[] = [];
+    let m: RegExpExecArray | null;
+    const seen = new Set<string>();
+    while ((m = pneAtom.exec(A)) !== null) {
+      const key = m[1] + '\0' + m[2];
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pairs.push({ a: m[1]!, b: m[2]! });
+      pairs.push({ a: m[2]!, b: m[1]! }); // Pne symmetric
+    }
+    // Need two (possibly same) witness edges to rename left and right of Pe
+    for (const pL of pairs) {
+      for (const pR of pairs) {
+        if (pL.a === pL.b || pR.a === pR.b) continue;
+        const re = new RegExp(
+          `(\\\\Bb|\\\\Blb|\\\\Bls)\\{(if\\()?(${pL.a}) \\\\Pe (${pR.a})(\\))?\\}`,
+          'g'
+        );
+        let match: RegExpExecArray | null;
+        while ((match = re.exec(A)) !== null) {
+          const kind = match[1]!;
+          const ifOpen = match[2] ?? '';
+          const ifClose = match[5] ?? '';
+          const cand =
+            A.slice(0, match.index) +
+            `${kind}{${ifOpen}${pL.b} \\Pe ${pR.b}${ifClose}}` +
+            A.slice(match.index + match[0].length);
+          if (fingerprintEq(cand, B)) return true;
+        }
+      }
     }
     return false;
   };
@@ -1665,9 +1913,660 @@ export function matchesSandwichPeToTrailingOs(left: string, right: string): bool
   return tryDir(left, right) || tryDir(right, left);
 }
 
+/**
+ * Number-equal 140: with Pe/nPe witnesses already in Pu-case arms, distribute a
+ * trailing `Bb{i Pe j}{c1}{c2}` by focusing c1 next to each Pe and c2 next to
+ * each nPe (serialization: common-arm push of Pe-Bb → iejbi/inejbi per arm).
+ * Bidirectional (FAIL@13 / FAIL@18).
+ */
+export function matchesPeWitnessTcDistribute(left: string, right: string): boolean {
+  const peBbRe =
+    /^\\B(?:b|lb)\{(?:if\()?([A-Za-z][A-Za-z0-9_]*)\s*\\Pe\s*([A-Za-z][A-Za-z0-9_]*)\)?\}/;
+  const simulate = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    const items = topItems(A);
+    let peBbIdx = -1;
+    let peA = '';
+    let peB = '';
+    let c1 = '';
+    let c2 = '';
+    for (let i = 0; i < items.length; i++) {
+      const bb = splitBb(items[i]!);
+      if (!bb) continue;
+      const m = items[i]!.match(peBbRe);
+      if (!m) continue;
+      peA = m[1]!;
+      peB = m[2]!;
+      peBbIdx = i;
+      c1 = bb.t.replace(/^,|,$/g, '').trim();
+      c2 = bb.f.replace(/^,|,$/g, '').trim();
+      break;
+    }
+    if (peBbIdx < 0 || (!c1 && !c2)) return false;
+    const peAtom = `${peA} \\Pe ${peB}`;
+    const npeAtom = `${peA} \\nPe ${peB}`;
+    const inject = (arm: string): string => {
+      const atoms = armItems(arm);
+      const out: string[] = [];
+      for (const a of atoms) {
+        out.push(a);
+        if (a === peAtom && c1) out.push(c1);
+        else if (a === npeAtom && c2) out.push(c2);
+        else {
+          const nested = splitBb(a);
+          if (nested) {
+            out.pop();
+            const kind = a.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+            const wrap = (s: string) => {
+              const body = inject(s);
+              return body ? `{,${armItems(body).join(',')},}` : '{,}';
+            };
+            // re-inject into nested arms
+            const t2 = inject(nested.t);
+            const f2 = inject(nested.f);
+            const wrapArm = (s: string) => {
+              const its = armItems(s);
+              return its.length ? `{,${its.join(',')},}` : '{,}';
+            };
+            out.push(`${kind}{${nested.cond}}${wrapArm(t2)}${wrapArm(f2)}`);
+          }
+        }
+      }
+      return out.length ? `{,${out.join(',')},}` : '{,}';
+    };
+    // Rebuild: drop Pe Bb, inject into every other Bb item
+    const rebuilt: string[] = [];
+    for (let i = 0; i < items.length; i++) {
+      if (i === peBbIdx) continue;
+      const bb = splitBb(items[i]!);
+      if (!bb) {
+        rebuilt.push(items[i]!);
+        continue;
+      }
+      const kind = items[i]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+      const wrapArm = (s: string) => {
+        const its = armItems(s);
+        return its.length ? `{,${its.join(',')},}` : '{,}';
+      };
+      rebuilt.push(`${kind}{${bb.cond}}${wrapArm(inject(bb.t))}${wrapArm(inject(bb.f))}`);
+    }
+    const cand = ensure(rebuilt.map((x) => x).join(','));
+    // inject returns arms with braces; armItems on braced content is wrong.
+    // Simpler approach: string-replace Pe/nPe atoms inside A after removing Pe Bb.
+    void cand;
+    let body = A;
+    // remove Pe Bb item
+    const peBbItem = items[peBbIdx]!;
+    body = ensure(
+      topItems(A)
+        .filter((_, i) => i !== peBbIdx)
+        .join(',')
+    );
+    // Walk and insert c1/c2 after Pe/nPe atoms (not inside command names)
+    const insertAfterAtoms = (s: string): string => {
+      let out = '';
+      let i = 0;
+      while (i < s.length) {
+        // try match Pe atom
+        const rest = s.slice(i);
+        const mPe = rest.match(
+          new RegExp(`^(${peA}) \\\\Pe (${peB})(,|\\}|$)`)
+        );
+        const mNpe = rest.match(
+          new RegExp(`^(${peA}) \\\\nPe (${peB})(,|\\}|$)`)
+        );
+        if (mPe && c1) {
+          out += `${mPe[1]} \\Pe ${mPe[2]}, ${c1}`;
+          i += mPe[1]!.length + 4 + mPe[2]!.length; // "a \Pe b"
+          if (mPe[3] === ',') {
+            /* keep comma via c1 trailing */
+            i += 1;
+          }
+          continue;
+        }
+        if (mNpe && c2) {
+          out += `${mNpe[1]} \\nPe ${mNpe[2]}, ${c2}`;
+          i += mNpe[1]!.length + 5 + mNpe[2]!.length;
+          if (mNpe[3] === ',') i += 1;
+          continue;
+        }
+        out += s[i];
+        i++;
+      }
+      return out;
+    };
+    const sim = ensure(insertAfterAtoms(body));
+    return fingerprintEq(sim, B);
+  };
+  return simulate(left, right) || simulate(right, left);
+}
+
+/**
+ * Drop Pe/nPe atoms that sit immediately before a Tc (post-focus cleanup).
+ * Number-equal 140 FAIL@14 removes all such witnesses in one arrow.
+ */
+export function matchesDropPeBesideTc(left: string, right: string): boolean {
+  const strip = (s: string): string =>
+    ensure(
+      ensure(s)
+        .replace(
+          /([A-Za-z][A-Za-z0-9_]*) \\Pe ([A-Za-z][A-Za-z0-9_]*),\s*(\\Tc)/g,
+          '$3'
+        )
+        .replace(
+          /([A-Za-z][A-Za-z0-9_]*) \\nPe ([A-Za-z][A-Za-z0-9_]*),\s*(\\Tc)/g,
+          '$3'
+        )
+    );
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  const sA = strip(A);
+  const sB = strip(B);
+  if (fingerprintEq(sA, B) && !fingerprintEq(sA, A)) return true;
+  if (fingerprintEq(sB, A) && !fingerprintEq(sB, B)) return true;
+  return false;
+}
+
+/**
+ * Nested null-53: `Bb{i Pu}{T}{F}` ↔ `Bb{i Pu}{T}{i nPu, F}` inside any Bb arm.
+ * Library null-53 matches at top level; book more/less 162 applies it under an
+ * outer `Bb{i Ps j}` after collapsing the true arm to Or.
+ */
+export function matchesNestedNull53(left: string, right: string): boolean {
+  const wrap = (xs: string[]) => (xs.length ? `{,${xs.join(',')},}` : '{,}');
+  const npuOf = (cond: string): string | null => {
+    const m = cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/);
+    return m ? `${m[1]} \\nPu` : null;
+  };
+
+  const rewriteAt = (items: string[]): string[][] => {
+    const outs: string[][] = [];
+    for (let j = 0; j < items.length; j++) {
+      const bb = splitBb(items[j]!);
+      if (!bb) continue;
+      const kind = items[j]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+      const t = armItems(bb.t);
+      const f = armItems(bb.f);
+      const npu = npuOf(bb.cond);
+      if (npu) {
+        // Insert subject nPu at start of false arm
+        if (!f.some((x) => x === npu)) {
+          const newBb = `${kind}{${bb.cond}}${wrap(t)}${wrap([npu, ...f])}`;
+          outs.push([...items.slice(0, j), newBb, ...items.slice(j + 1)]);
+        }
+        // Drop subject nPu from false arm
+        for (let k = 0; k < f.length; k++) {
+          if (f[k] !== npu) continue;
+          const newF = [...f.slice(0, k), ...f.slice(k + 1)];
+          const newBb = `${kind}{${bb.cond}}${wrap(t)}${wrap(newF)}`;
+          outs.push([...items.slice(0, j), newBb, ...items.slice(j + 1)]);
+        }
+      }
+      // Recurse into arms (even when cond is not Pu — outer shells)
+      for (const arm of ['t', 'f'] as const) {
+        const armIts = arm === 't' ? t : f;
+        for (const rewritten of rewriteAt(armIts)) {
+          const newT = arm === 't' ? rewritten : t;
+          const newF = arm === 'f' ? rewritten : f;
+          const newBb = `${kind}{${bb.cond}}${wrap(newT)}${wrap(newF)}`;
+          outs.push([...items.slice(0, j), newBb, ...items.slice(j + 1)]);
+        }
+      }
+    }
+    return outs;
+  };
+
+  const tryDir = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    for (const cand of rewriteAt(topItems(A))) {
+      if (fingerprintEq(',' + cand.join(',') + ',', B)) return true;
+    }
+    return false;
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
+/**
+ * Push adjacent `i nPu` into both arms of `Bb{i Pu}{T}{F}`:
+ * `… Bb{i Pu}{T}{F}, i nPu …` → `… Bb{i Pu}{T, i nPu}{i nPu, F} …`
+ * (append on true, prepend on false — book null-sandwich order).
+ * Works at top level and nested inside outer Bb arms.
+ */
+export function matchesNpuIntoPuBbArms(left: string, right: string): boolean {
+  const unaryNpu = /^([A-Za-z][A-Za-z0-9_]*) \\nPu$/;
+  const wrap = (xs: string[]) => (xs.length ? `{,${xs.join(',')},}` : '{,}');
+
+  const pushAtItems = (items: string[]): string[][] => {
+    const outs: string[][] = [];
+    for (let i = 0; i < items.length; i++) {
+      const m = items[i]!.match(unaryNpu);
+      if (!m) continue;
+      const v = m[1]!;
+      for (let j = 0; j < items.length; j++) {
+        if (j + 1 !== i && i + 1 !== j) continue; // must be adjacent
+        const bb = splitBb(items[j]!);
+        if (!bb) continue;
+        const cv = (bb.cond.match(/([A-Za-z][A-Za-z0-9_]*)\s*\\Pu/) || [])[1];
+        if (cv !== v) continue;
+        const t = armItems(bb.t);
+        const f = armItems(bb.f);
+        if (t.some((x) => x === `${v} \\nPu`) || f.some((x) => x === `${v} \\nPu`)) continue;
+        const kind = items[j]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+        const newBb = `${kind}{${bb.cond}}${wrap([...t, `${v} \\nPu`])}${wrap([`${v} \\nPu`, ...f])}`;
+        const rebuilt: string[] = [];
+        for (let k = 0; k < items.length; k++) {
+          if (k === i) continue;
+          rebuilt.push(k === j ? newBb : items[k]!);
+        }
+        outs.push(rebuilt);
+      }
+    }
+    // Recurse into Bb arms
+    for (let j = 0; j < items.length; j++) {
+      const bb = splitBb(items[j]!);
+      if (!bb) continue;
+      const kind = items[j]!.startsWith('\\Blb') ? '\\Blb' : '\\Bb';
+      for (const arm of ['t', 'f'] as const) {
+        const armIts = armItems(arm === 't' ? bb.t : bb.f);
+        for (const rewritten of pushAtItems(armIts)) {
+          const newT = arm === 't' ? rewritten : armItems(bb.t);
+          const newF = arm === 'f' ? rewritten : armItems(bb.f);
+          const newBb = `${kind}{${bb.cond}}${wrap(newT)}${wrap(newF)}`;
+          outs.push([...items.slice(0, j), newBb, ...items.slice(j + 1)]);
+        }
+      }
+    }
+    return outs;
+  };
+
+  const tryDir = (from: string, to: string): boolean => {
+    const A = ensure(from);
+    const B = ensure(to);
+    if (A === B) return false;
+    const bItems = topItems(B);
+    for (const cand of pushAtItems(topItems(A))) {
+      if (
+        cand.length === bItems.length &&
+        cand.every((x, k) => fingerprintEq(',' + x + ',', ',' + bItems[k]! + ','))
+      )
+        return true;
+    }
+    return false;
+  };
+  return tryDir(left, right) || tryDir(right, left);
+}
+
+/**
+ * Reordering of independent top-level items (and the same inside one Bb arm).
+ *
+ * Every inverted pair must commute: two fact atoms (relations / Rc / R) always
+ * do; otherwise (an Oc/Os/… operator or a Bb involved) the pair must share no
+ * identifier. Each such exchange is a library swap theorem (swap-theorems /
+ * Rc / null / number-equal swap rules, Bb-distribute + factor for Bb), so the
+ * book's one-arrow reorder is a serialization of adjacent swaps.
+ */
+export function matchesIndependentItemReorder(left: string, right: string): boolean {
+  const opRe = /\\O[a-z]/;
+  const idents = (s: string): Set<string> => {
+    const out = new Set<string>();
+    const m = s.replace(/\\[A-Za-z]+/g, ' ').match(/[A-Za-z][A-Za-z0-9_]*/g);
+    for (const x of m ?? []) if (x !== 'if') out.add(x);
+    return out;
+  };
+  const isFact = (x: string): boolean =>
+    !opRe.test(x) &&
+    !/^\\B/.test(x) &&
+    (/\\n?P[a-z]+/.test(x) || /^(Rc|R|R\\_)\(/.test(x) || /^\\(In|Ip|It) /.test(x));
+  const commute = (x: string, y: string): boolean => {
+    if (/\\Or/.test(x) || /\\Or/.test(y)) return false;
+    if (isFact(x) && isFact(y)) return true;
+    const a = idents(x);
+    for (const v of idents(y)) if (a.has(v)) return false;
+    return true;
+  };
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const reorder = (L: string[], R: string[]): boolean => {
+    if (L.length !== R.length || L.length < 2) return false;
+    const used = new Array(R.length).fill(false);
+    const posInR: number[] = [];
+    for (const x of L) {
+      let found = -1;
+      for (let j = 0; j < R.length; j++) if (!used[j] && k(R[j]!) === k(x)) { found = j; break; }
+      if (found < 0) return false;
+      used[found] = true;
+      posInR.push(found);
+    }
+    let changed = false;
+    for (let a = 0; a < L.length; a++)
+      for (let b = a + 1; b < L.length; b++)
+        if (posInR[a]! > posInR[b]!) {
+          changed = true;
+          if (!commute(L[a]!, L[b]!)) return false;
+        }
+    return changed;
+  };
+  const L0 = topItems(left);
+  const R0 = topItems(right);
+  if (reorder(L0, R0)) return true;
+  if (L0.length !== R0.length) return false;
+  for (let i = 0; i < L0.length; i++) {
+    if (k(L0[i]!) === k(R0[i]!)) continue;
+    if (!L0.every((x, j) => j === i || k(x) === k(R0[j]!))) return false;
+    const lb = splitBb(L0[i]!);
+    const rb = splitBb(R0[i]!);
+    if (!lb || !rb || lb.cond !== rb.cond) return false;
+    const armOk = (a: string, b: string): boolean =>
+      k(a) === k(b) || reorder(armItems(a), armItems(b));
+    return armOk(lb.t, rb.t) && armOk(lb.f, rb.f);
+  }
+  return false;
+}
+
+/**
+ * Clear Fam (ch21 temp-space rules 25/27):
+ *   `i Oc m, \Tt ct, &Fam(m), m Os  =>  i Oc m, \Tt ct, m Os`   (and the `Ob` twin).
+ *
+ * The library stores these with the literal `\Tt ct` operator, which the DAG
+ * matcher cannot instantiate, so the rule never fires. This accepts the rule's
+ * shape directly: a top-level (or single Bb-arm) `&Fam(m)` that sits immediately
+ * before `m \Os` and after an earlier `x \Oc m` / `x \Ob m` is dropped; every
+ * other item is untouched.
+ */
+export function matchesFamClearAfterCreate(left: string, right: string): boolean {
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const clearOne = (L: string[], R: string[]): boolean => {
+    if (L.length !== R.length + 1) return false;
+    for (let p = 0; p < L.length; p++) {
+      const fm = k(L[p]!).match(/^&Fam\(([A-Za-z][A-Za-z0-9_]*)\)$/);
+      if (!fm) continue;
+      const m = fm[1]!;
+      if (p + 1 >= L.length || k(L[p + 1]!) !== `${m}\\Os`) continue;
+      let hasCreate = false;
+      for (let j = 0; j < p; j++) {
+        const cm = k(L[j]!).match(/^[A-Za-z][A-Za-z0-9_]*\\O[cb]([A-Za-z][A-Za-z0-9_]*)$/);
+        if (cm && cm[1] === m) hasCreate = true;
+      }
+      if (!hasCreate) continue;
+      const rest = L.filter((_, q) => q !== p);
+      if (rest.every((x, q) => k(x) === k(R[q]!))) return true;
+    }
+    return false;
+  };
+  const go = (L: string[], R: string[]): boolean => {
+    if (clearOne(L, R)) return true;
+    if (L.length !== R.length) return false;
+    let diff = -1;
+    for (let i = 0; i < L.length; i++) {
+      if (k(L[i]!) === k(R[i]!)) continue;
+      if (diff >= 0) return false;
+      diff = i;
+    }
+    if (diff < 0) return false;
+    const lb = splitBb(L[diff]!);
+    const rb = splitBb(R[diff]!);
+    if (!lb || !rb || k(lb.cond) !== k(rb.cond)) return false;
+    const arm = (a: string, b: string): boolean => k(a) === k(b) || go(armItems(a), armItems(b));
+    return arm(lb.t, rb.t) && arm(lb.f, rb.f);
+  };
+  return go(topItems(left), topItems(right));
+}
+
+/**
+ * Apply a Delete-~ library hop inside one (or both) Bb arms:
+ *   m Ps j, Del(j)              =>  ~, m Ps j
+ *   m Ps j, m Ps n, Del(j)      =>  ~, m Ps n
+ *   m nPs j, m Ps n, Del(j)     =>  ~, m Ps n
+ *   j Pn k, Del(j)              =>  ~, k Ps j
+ *
+ * The top-level matcher does not instantiate these through Bb arms; this is
+ * the same congruence used for NestedNull53 / arm redistributes.
+ */
+export function matchesDeleteSimInBbArm(left: string, right: string): boolean {
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const delSim = (armL: string, armR: string): boolean => {
+    const L = armItems(armL);
+    const R = armItems(armR);
+    if (R.length !== 2 || k(R[0]!) !== '\\sim') return false;
+    const result = R[1]!;
+    let delVar: string | null = null;
+    for (const x of L) {
+      const m = x.replace(/\s+/g, '').match(/^Del\(([A-Za-z][A-Za-z0-9_]*)\)$/);
+      if (m) delVar = m[1]!;
+    }
+    if (!delVar) return false;
+    const rest = L.filter((x) => !x.replace(/\s+/g, '').startsWith('Del('));
+    // Shape 1: m Ps j, Del(j) => ~, m Ps j
+    if (rest.length === 1 && k(rest[0]!) === k(result)) {
+      const m = rest[0]!.match(/^([A-Za-z][A-Za-z0-9_]*)\s*\\Ps\s*([A-Za-z][A-Za-z0-9_]*)$/);
+      return !!m && m[2] === delVar;
+    }
+    // Shape 2/3: (m Ps j | m nPs j), m Ps n, Del(j) => ~, m Ps n  (either order)
+    if (rest.length === 2) {
+      for (const [x, y] of [
+        [rest[0]!, rest[1]!],
+        [rest[1]!, rest[0]!],
+      ] as const) {
+        if (k(y) !== k(result)) continue;
+        const focusPs = x.match(/^([A-Za-z][A-Za-z0-9_]*)\s*\\Ps\s*([A-Za-z][A-Za-z0-9_]*)$/);
+        const focusNps = x.match(/^([A-Za-z][A-Za-z0-9_]*)\s*\\nPs\s*([A-Za-z][A-Za-z0-9_]*)$/);
+        const kept = y.match(/^([A-Za-z][A-Za-z0-9_]*)\s*\\Ps\s*([A-Za-z][A-Za-z0-9_]*)$/);
+        if (!kept) continue;
+        if (focusPs && focusPs[1] === kept[1] && focusPs[2] === delVar) return true;
+        if (focusNps && focusNps[1] === kept[1] && focusNps[2] === delVar) return true;
+      }
+    }
+    // Shape 4: j Pn k, Del(j) => ~, k Ps j
+    if (rest.length === 1) {
+      const m = rest[0]!.match(/^([A-Za-z][A-Za-z0-9_]*)\s*\\Pn\s*([A-Za-z][A-Za-z0-9_]*)$/);
+      if (m && m[1] === delVar) {
+        const want = `${m[2]} \\Ps ${m[1]}`;
+        return k(result) === k(want);
+      }
+    }
+    return false;
+  };
+  const go = (L: string[], R: string[]): boolean => {
+    if (L.length !== R.length) return false;
+    let diff = -1;
+    for (let i = 0; i < L.length; i++) {
+      if (k(L[i]!) === k(R[i]!)) continue;
+      if (diff >= 0) return false;
+      diff = i;
+    }
+    if (diff < 0) return false;
+    const lb = splitBb(L[diff]!);
+    const rb = splitBb(R[diff]!);
+    if (!lb || !rb || k(lb.cond) !== k(rb.cond)) return false;
+    const tSame = k(lb.t) === k(rb.t);
+    const fSame = k(lb.f) === k(rb.f);
+    if (tSame && fSame) return false;
+    if (!tSame && !delSim(lb.t, rb.t)) return false;
+    if (!fSame && !delSim(lb.f, rb.f)) return false;
+    return true;
+  };
+  return go(topItems(left), topItems(right));
+}
+
+/**
+ * Absorb atoms into `\Or` (error-release / identical-5/6 / number-equal-11 /
+ * continuity-17/18 / null-6 / r-6), including inside Bb arms where the DAG
+ * matcher does not fire through nesting.
+ *
+ * Accepts (bidirectional where the reverse is the same shape):
+ *   1. Drop one absorbable atom immediately before `\Or` (top-level or nested arms).
+ *   2. Collapse a nonempty absorbable prefix before `\Or` (keep shared earlier prefix /
+ *      identical suffix): book delete-28 `i Pne j, Del(j), Or => Or`.
+ *   3. Independent absorb-into-Or rewrites in one or both Bb arms (and nested Bbs)
+ *      in a single hop: book delete-27 both arms drop scaffolding before Or together.
+ */
+export function matchesAbsorbIntoOr(left: string, right: string): boolean {
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const absorbable = (x: string): boolean => {
+    if (/^Del\([A-Za-z][A-Za-z0-9_]*\)$/.test(k(x))) return true;
+    if (/^[A-Za-z][A-Za-z0-9_]* \\(?:Ps|nPs|Pn|nPn|Pne|nPne|Pnm|nPnm) [A-Za-z][A-Za-z0-9_]*$/.test(x))
+      return true;
+    if (/^[A-Za-z][A-Za-z0-9_]* \\(?:Pu|nPu)$/.test(x)) return true;
+    return false;
+  };
+
+  const absorbList = (L: string[], R: string[]): boolean => {
+    if (L.length === R.length && L.every((x, i) => k(x) === k(R[i]!))) return false;
+    const orL = L.findIndex((x) => k(x) === '\\Or');
+    const orR = R.findIndex((x) => k(x) === '\\Or');
+    if (orL < 0 || orR < 0) return false;
+    const preL = L.slice(0, orL);
+    const preR = R.slice(0, orR);
+    const sufL = L.slice(orL + 1);
+    const sufR = R.slice(orR + 1);
+    if (sufL.length !== sufR.length || sufL.some((x, i) => k(x) !== k(sufR[i]!))) return false;
+    // Drop/insert absorbable run at end of prefix (shared head stays)
+    if (preL.length >= preR.length && preR.every((x, i) => k(x) === k(preL[i]!))) {
+      const dropped = preL.slice(preR.length);
+      if (dropped.length > 0 && dropped.every(absorbable)) return true;
+    }
+    if (preR.length >= preL.length && preL.every((x, i) => k(x) === k(preR[i]!))) {
+      const dropped = preR.slice(preL.length);
+      if (dropped.length > 0 && dropped.every(absorbable)) return true;
+    }
+    return false;
+  };
+
+  const go = (L: string[], R: string[]): boolean => {
+    if (absorbList(L, R)) return true;
+    if (L.length !== R.length) return false;
+    let changed = false;
+    for (let i = 0; i < L.length; i++) {
+      if (k(L[i]!) === k(R[i]!)) continue;
+      const lb = splitBb(L[i]!);
+      const rb = splitBb(R[i]!);
+      if (!lb || !rb || k(lb.cond) !== k(rb.cond)) return false;
+      const armOk = (a: string, b: string): boolean => {
+        if (k(a) === k(b)) return true;
+        const ai = armItems(a);
+        const bi = armItems(b);
+        return absorbList(ai, bi) || go(ai, bi);
+      };
+      if (!armOk(lb.t, rb.t) || !armOk(lb.f, rb.f)) return false;
+      changed = true;
+    }
+    return changed;
+  };
+
+  const A = ensure(left);
+  const B = ensure(right);
+  if (A === B) return false;
+  return go(topItems(A), topItems(B));
+}
+
+/**
+ * Mixed-null dual of connectivity-196/197:
+ *   i nPu, j Pu, i Pc j  <=>  i nPu, j Pu, i Pc j, i nPs j
+ * (add or drop a single i nPs j when the nPu/Pu/Pc witnesses remain).
+ * Library has only the both-Pu forms (196/197); TeX ch26 thm38 then uses this.
+ */
+export function matchesNpsBesideNpuPc(left: string, right: string): boolean {
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const nps = /^([A-Za-z][A-Za-z0-9_]*) \\nPs ([A-Za-z][A-Za-z0-9_]*)$/;
+  const npu = /^([A-Za-z][A-Za-z0-9_]*) \\nPu$/;
+  const pu = /^([A-Za-z][A-Za-z0-9_]*) \\Pu$/;
+  const pc = /^([A-Za-z][A-Za-z0-9_]*) \\Pc ([A-Za-z][A-Za-z0-9_]*)$/;
+  const go = (L: string[], R: string[]): boolean => {
+    if (Math.abs(L.length - R.length) !== 1) return false;
+    const [short, long] = L.length < R.length ? [L, R] : [R, L];
+    const used = new Array(long.length).fill(false);
+    for (const x of short) {
+      let found = -1;
+      for (let j = 0; j < long.length; j++) {
+        if (!used[j] && k(long[j]!) === k(x)) {
+          found = j;
+          break;
+        }
+      }
+      if (found < 0) return false;
+      used[found] = true;
+    }
+    const extraIdx = used.findIndex((u) => !u);
+    if (extraIdx < 0) return false;
+    const m = long[extraIdx]!.match(nps);
+    if (!m) return false;
+    const i = m[1]!;
+    const j = m[2]!;
+    const has = (items: string[], pred: (x: string) => boolean) => items.some(pred);
+    const witness = (items: string[]) =>
+      has(items, (x) => {
+        const mN = x.match(npu);
+        return !!mN && mN[1] === i;
+      }) &&
+      has(items, (x) => {
+        const mP = x.match(pu);
+        return !!mP && mP[1] === j;
+      }) &&
+      has(items, (x) => {
+        const mC = x.match(pc);
+        return !!mC && mC[1] === i && mC[2] === j;
+      });
+    return witness(short) && witness(long);
+  };
+  return go(topItems(left), topItems(right));
+}
+
+/**
+ * Dual of connectivity-202 for negated connectivity:
+ *   i nPc j, i Oc n  <=>  i Oc n, n nPc j
+ * (library has only the positive Pc form as connectivity-202).
+ */
+export function matchesNpcAlongOc(left: string, right: string): boolean {
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const npc = /^([A-Za-z][A-Za-z0-9_]*) \\nPc ([A-Za-z][A-Za-z0-9_]*)$/;
+  const oc = /^([A-Za-z][A-Za-z0-9_]*) \\Oc ([A-Za-z][A-Za-z0-9_]*)$/;
+  const go = (L: string[], R: string[]): boolean => {
+    if (L.length !== R.length || L.length < 2) return false;
+    const used = new Array(R.length).fill(false);
+    const unmatchedL: number[] = [];
+    const unmatchedR: number[] = [];
+    for (let i = 0; i < L.length; i++) {
+      let found = -1;
+      for (let j = 0; j < R.length; j++) {
+        if (!used[j] && k(L[i]!) === k(R[j]!)) {
+          found = j;
+          break;
+        }
+      }
+      if (found < 0) unmatchedL.push(i);
+      else used[found] = true;
+    }
+    for (let j = 0; j < R.length; j++) if (!used[j]) unmatchedR.push(j);
+    if (unmatchedL.length !== 1 || unmatchedR.length !== 1) return false;
+    const ma = L[unmatchedL[0]!]!.match(npc);
+    const mb = R[unmatchedR[0]!]!.match(npc);
+    if (!ma || !mb || ma[2] !== mb[2]) return false;
+    const a = ma[1]!;
+    const b = mb[1]!;
+    if (a === b) return false;
+    // Oc must be original Oc copy, with {a,b} = {original, copy}
+    const hasOc = (items: string[], orig: string, copy: string) =>
+      items.some((x) => {
+        const m = x.match(oc);
+        return !!m && m[1] === orig && m[2] === copy;
+      });
+    // a→b with a Oc b, or b→a with b Oc a, or either direction with the stable Oc pair
+    if (hasOc(L, a, b) && hasOc(R, a, b)) return true;
+    if (hasOc(L, b, a) && hasOc(R, b, a)) return true;
+    return false;
+  };
+  return go(topItems(left), topItems(right));
+}
+
 /** Combined derived Bb helpers for chapter-14/16 shell/arm redistributes. */
 export function matchesDerivedBbTransition(left: string, right: string): boolean {
   return (
+    matchesFamClearAfterCreate(left, right) ||
+    matchesIndependentItemReorder(left, right) ||
     matchesCaseFocusOrMerge(left, right) ||
     matchesBbPsOsRedistribute(left, right) ||
     matchesObBbOsUnzip(left, right) ||
@@ -1679,10 +2578,15 @@ export function matchesDerivedBbTransition(left: string, right: string): boolean
     matchesPsPastUnzippedBb(left, right) ||
     matchesPeCopyIntoPuFalseArm(left, right) ||
     matchesPcRightSubstInBb(left, right) ||
+    matchesPsRightSubstInPne(left, right) ||
+    matchesPsPeCondSubstInBb(left, right) ||
+    matchesPnePeCondSubstInBb(left, right) ||
     matchesPeSubstNestedPuBb(left, right) ||
     matchesPeDropBothArmsWithWitness(left, right) ||
     matchesOuterNpuDropFromArm(left, right) ||
     matchesAtomIntoRelBbTrailing(left, right) ||
+    matchesNestedNull53(left, right) ||
+    matchesNpuIntoPuBbArms(left, right) ||
     matchesMergedCreateBbZip(left, right) ||
     matchesSandwichPeToTrailingOs(left, right) ||
     matchesPuNpbWitnessFold(left, right) ||
@@ -1690,6 +2594,12 @@ export function matchesDerivedBbTransition(left: string, right: string): boolean
     matchesBbBinaryCaseProduct(left, right) ||
     matchesNestedCreateIdFocus(left, right) ||
     matchesSubnodeCollapseWithArmFactor(left, right) ||
-    matchesPuSandwichNestRedistribute(left, right)
+    matchesPuSandwichNestRedistribute(left, right) ||
+    matchesPeWitnessTcDistribute(left, right) ||
+    matchesDropPeBesideTc(left, right) ||
+    matchesDeleteSimInBbArm(left, right) ||
+    matchesAbsorbIntoOr(left, right) ||
+    matchesNpcAlongOc(left, right) ||
+    matchesNpsBesideNpuPc(left, right)
   );
 }

@@ -689,7 +689,7 @@ export const theorems: Rule[] = [
     section: 'Definition of Ins(t;j)',
   },
   {
-    id: 'axioms-of-assign-operator-16-nstjtej',
+    id: 'axioms-of-assign-operator-16-nstjsimt',
     name: 'Mutation',
     type: 'axiom',
     category: 'operators',
@@ -1017,7 +1017,7 @@ export const theorems: Rule[] = [
     section: 'Property',
   },
   {
-    id: 'function-cpo-2-porrnu',
+    id: 'function-cpo-2-porsimr',
     name: 'Property',
     type: 'theorem',
     category: 'operators',
@@ -1027,7 +1027,7 @@ export const theorems: Rule[] = [
     section: 'Property',
   },
   {
-    id: 'function-cpo-3-porrnm',
+    id: 'function-cpo-3-porrns',
     name: 'Property',
     type: 'theorem',
     category: 'operators',
@@ -1156,7 +1156,7 @@ export const theorems: Rule[] = [
     subsection: 'Propositions node null',
   },
   {
-    id: 'function-cpo-15-mnuporm',
+    id: 'function-cpo-15-mnupor',
     name: 'Propositions node null',
     type: 'theorem',
     category: 'operators',
@@ -4580,7 +4580,7 @@ export const theorems: Rule[] = [
     section: 'Property of IsCpm(i;j;r)',
   },
   {
-    id: 'recursive-function-rcpm-3-trspmijr',
+    id: 'recursive-function-rcpm-3-trsimsp',
     name: 'Property of IsCpm(i;j;r)',
     type: 'theorem',
     category: 'operators',
@@ -5301,7 +5301,7 @@ export const theorems: Rule[] = [
     section: 'Definition of IsCpo(i;r)',
   },
   {
-    id: 'recursive-function-rcpo-1-spoirinc',
+    id: 'recursive-function-rcpo-1-spoirsim',
     name: 'Property of IsCpo(i;r)',
     type: 'theorem',
     category: 'operators',
@@ -5311,7 +5311,7 @@ export const theorems: Rule[] = [
     section: 'Property of IsCpo(i;r)',
   },
   {
-    id: 'recursive-function-rcpo-2-spoirins',
+    id: 'recursive-function-rcpo-2-spoirsim',
     name: 'Property of IsCpo(i;r)',
     type: 'theorem',
     category: 'operators',
@@ -5321,7 +5321,7 @@ export const theorems: Rule[] = [
     section: 'Property of IsCpo(i;r)',
   },
   {
-    id: 'recursive-function-rcpo-3-spoirru',
+    id: 'recursive-function-rcpo-3-spoirsim',
     name: 'Property of IsCpo(i;r)',
     type: 'theorem',
     category: 'operators',
@@ -5331,7 +5331,7 @@ export const theorems: Rule[] = [
     section: 'Property of IsCpo(i;r)',
   },
   {
-    id: 'recursive-function-rcpo-4-spoirspo',
+    id: 'recursive-function-rcpo-4-spoirsim',
     name: 'Property of IsCpo(i;r)',
     type: 'theorem',
     category: 'operators',
@@ -5451,7 +5451,7 @@ export const theorems: Rule[] = [
     section: 'Property of IsCpo(i;r)',
   },
   {
-    id: 'recursive-function-rcpo-16-trspoir',
+    id: 'recursive-function-rcpo-16-trsimsp',
     name: 'Property of IsCpo(i;r)',
     type: 'theorem',
     category: 'operators',
@@ -6033,7 +6033,17 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-71-trisr',
+    id: 'recursive-function-rcpo-71-spoirspo',
+    name: 'Tm(r)',
+    type: 'theorem',
+    category: 'operators',
+    description: 'Tm(r)',
+    leftSide: ',IsCpo(i;r), IsCpo(j;r), i \\Os, j \\Os, &Tm(r),',
+    rightSide: ',IsCpo(i;r), IsCpo(j;r), Rcpo(i;r), Rcpo(j;r), i \\Os, j \\Os, &Tm(r),',
+    section: 'Tm(r)',
+  },
+  {
+    id: 'recursive-function-rcpo-72-trisr',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6043,7 +6053,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-72-trcpoir',
+    id: 'recursive-function-rcpo-73-trcpoir',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6053,7 +6063,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-73-trcpoir',
+    id: 'recursive-function-rcpo-74-trcpoir',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6063,7 +6073,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-74-trrst',
+    id: 'recursive-function-rcpo-75-trrst',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6073,7 +6083,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-75-trcpoir',
+    id: 'recursive-function-rcpo-76-trcpoir',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6083,7 +6093,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-76-trcpoir',
+    id: 'recursive-function-rcpo-77-trcpoir',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6093,7 +6103,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-77-istrcp',
+    id: 'recursive-function-rcpo-78-istrcp',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6103,7 +6113,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-78-itrcpo',
+    id: 'recursive-function-rcpo-79-itrcpo',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6113,7 +6123,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-79-isjs',
+    id: 'recursive-function-rcpo-80-isjs',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6123,7 +6133,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-80-ijtr',
+    id: 'recursive-function-rcpo-81-ijtr',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6133,7 +6143,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-81-trrcr0',
+    id: 'recursive-function-rcpo-82-trrcr0',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6143,7 +6153,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-82-i1nei2r1',
+    id: 'recursive-function-rcpo-83-i1nei2r1',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6153,7 +6163,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-83-cpoi1r10',
+    id: 'recursive-function-rcpo-84-cpoi1r10',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -6163,7 +6173,7 @@ export const theorems: Rule[] = [
     section: 'Tm(r)',
   },
   {
-    id: 'recursive-function-rcpo-84-cpok1r10',
+    id: 'recursive-function-rcpo-85-cpok1r10',
     name: 'Tm(r)',
     type: 'theorem',
     category: 'operators',
@@ -7676,7 +7686,7 @@ export const theorems: Rule[] = [
     section: 'Definition of Node Connectivity',
   },
   {
-    id: 'rules-of-node-connectivity-3-idmmncj',
+    id: 'rules-of-node-connectivity-3-idmsimm',
     name: 'Axiom of node id operator',
     type: 'axiom',
     category: 'operators',
@@ -9765,7 +9775,7 @@ export const theorems: Rule[] = [
     subsection: ' Swap  of the same operand',
   },
   {
-    id: 'rules-of-node-connectivity-193-isjicj',
+    id: 'rules-of-node-connectivity-193-isjsimi',
     name: 'Node Connectivity propositions to identical node propositions',
     type: 'theorem',
     category: 'relationships',
@@ -9776,7 +9786,7 @@ export const theorems: Rule[] = [
     subsection: 'Node Connectivity propositions to identical node propositions',
   },
   {
-    id: 'rules-of-node-connectivity-194-incjins',
+    id: 'rules-of-node-connectivity-194-incjsimi',
     name: 'Node Connectivity propositions to identical node propositions',
     type: 'theorem',
     category: 'relationships',
@@ -9820,7 +9830,7 @@ export const theorems: Rule[] = [
     subsection: 'Node null proposition',
   },
   {
-    id: 'rules-of-node-connectivity-198-tiincj',
+    id: 'rules-of-node-connectivity-198-tisimi',
     name: 'Temporary space operator',
     type: 'theorem',
     category: 'relationships',
@@ -9831,7 +9841,7 @@ export const theorems: Rule[] = [
     subsection: 'Temporary space operator',
   },
   {
-    id: 'rules-of-node-connectivity-199-idmmnsj',
+    id: 'rules-of-node-connectivity-199-idmsimm',
     name: 'Node id operator',
     type: 'theorem',
     category: 'relationships',
@@ -13211,7 +13221,7 @@ export const theorems: Rule[] = [
     subsection: ' Swap  of the same operand',
   },
   {
-    id: 'rules-of-node-continuity-304-injicj',
+    id: 'rules-of-node-continuity-304-injsimi',
     name: '  Node Continuity propositions to node Connectivity propositions',
     type: 'theorem',
     category: 'relationships',
@@ -13387,7 +13397,7 @@ export const theorems: Rule[] = [
     subsection: 'Empty node ring',
   },
   {
-    id: 'rules-of-node-continuity-320-tiini',
+    id: 'rules-of-node-continuity-320-tisimi',
     name: 'Empty node ring',
     type: 'theorem',
     category: 'relationships',
@@ -13398,7 +13408,7 @@ export const theorems: Rule[] = [
     subsection: 'Empty node ring',
   },
   {
-    id: 'rules-of-node-continuity-321-iniiu',
+    id: 'rules-of-node-continuity-321-inisimi',
     name: 'Empty node ring',
     type: 'theorem',
     category: 'relationships',
@@ -13409,7 +13419,7 @@ export const theorems: Rule[] = [
     subsection: 'Empty node ring',
   },
   {
-    id: 'rules-of-node-continuity-322-jckknj',
+    id: 'rules-of-node-continuity-322-jckkn',
     name: 'Other',
     type: 'theorem',
     category: 'relationships',
@@ -14972,7 +14982,7 @@ export const theorems: Rule[] = [
     subsection: 'Transitivity',
   },
   {
-    id: 'rules-of-number-equal-relationship-135-iujui',
+    id: 'rules-of-number-equal-relationship-135-iujus',
     name: ' With node null propositions',
     type: 'theorem',
     category: 'relationships',
@@ -14983,7 +14993,7 @@ export const theorems: Rule[] = [
     subsection: ' With node null propositions',
   },
   {
-    id: 'rules-of-number-equal-relationship-136-iujnui',
+    id: 'rules-of-number-equal-relationship-136-iujnu',
     name: ' With node null propositions',
     type: 'theorem',
     category: 'relationships',
@@ -15109,13 +15119,13 @@ export const theorems: Rule[] = [
     type: 'theorem',
     category: 'relationships',
     description: 'Theorems of Number Equal Relationship -  With node continuity',
-    leftSide: ',i_1 \\Pne i_2, j_1 \\Pne j_2, Rc(i_1, j_1), Rc(i_2, j_2),',
+    leftSide: ',i_1 \\Pne i_2, j_1 \\Pne j_2, Rc(i_1; j_1), Rc(i_2; j_2),',
     rightSide: ',\\sim, i_1 \\Pne i_2, j_1 \\Pne j_2,',
     section: 'Theorems of Number Equal Relationship',
     subsection: ' With node continuity',
   },
   {
-    id: 'rules-of-number-equal-relationship-148-isjinej',
+    id: 'rules-of-number-equal-relationship-148-isjsimi',
     name: ' With identical node propositions',
     type: 'theorem',
     category: 'relationships',
@@ -17020,7 +17030,7 @@ export const theorems: Rule[] = [
     subsection: ' Opposition',
   },
   {
-    id: 'rules-of-number-more-less-than-160-inmjins',
+    id: 'rules-of-number-more-less-than-160-inmjsimi',
     name: ' With identical node propositions',
     type: 'theorem',
     category: 'relationships',
@@ -17042,7 +17052,7 @@ export const theorems: Rule[] = [
     subsection: ' With node null propositions',
   },
   {
-    id: 'rules-of-number-more-less-than-162-inujui',
+    id: 'rules-of-number-more-less-than-162-inuju',
     name: ' With node null propositions',
     type: 'theorem',
     category: 'relationships',
@@ -17229,7 +17239,7 @@ export const theorems: Rule[] = [
     subsection: ' With  next and previous node operator',
   },
   {
-    id: 'rules-of-number-more-less-than-179-kubifi',
+    id: 'rules-of-number-more-less-than-179-kusimb',
     name: ' With  next and previous node operator',
     type: 'theorem',
     category: 'relationships',
@@ -17339,7 +17349,7 @@ export const theorems: Rule[] = [
     subsection: ' relationship of number equal and more than and less than',
   },
   {
-    id: 'rules-of-number-more-less-than-189-inejinnm',
+    id: 'rules-of-number-more-less-than-189-inejsimi',
     name: ' relationship of number equal and more than and less than',
     type: 'theorem',
     category: 'relationships',
@@ -17350,7 +17360,7 @@ export const theorems: Rule[] = [
     subsection: ' relationship of number equal and more than and less than',
   },
   {
-    id: 'rules-of-number-more-less-than-190-inejinnl',
+    id: 'rules-of-number-more-less-than-190-inejsimi',
     name: ' relationship of number equal and more than and less than',
     type: 'theorem',
     category: 'relationships',
@@ -17361,7 +17371,7 @@ export const theorems: Rule[] = [
     subsection: ' relationship of number equal and more than and less than',
   },
   {
-    id: 'rules-of-number-more-less-than-191-inmjinne',
+    id: 'rules-of-number-more-less-than-191-inmjsimi',
     name: ' relationship of number equal and more than and less than',
     type: 'theorem',
     category: 'relationships',
@@ -17372,7 +17382,7 @@ export const theorems: Rule[] = [
     subsection: ' relationship of number equal and more than and less than',
   },
   {
-    id: 'rules-of-number-more-less-than-192-inmjinnl',
+    id: 'rules-of-number-more-less-than-192-inmjsimi',
     name: ' relationship of number equal and more than and less than',
     type: 'theorem',
     category: 'relationships',
@@ -17383,7 +17393,7 @@ export const theorems: Rule[] = [
     subsection: ' relationship of number equal and more than and less than',
   },
   {
-    id: 'rules-of-number-more-less-than-193-inljinne',
+    id: 'rules-of-number-more-less-than-193-inljsimi',
     name: ' relationship of number equal and more than and less than',
     type: 'theorem',
     category: 'relationships',
@@ -17394,7 +17404,7 @@ export const theorems: Rule[] = [
     subsection: ' relationship of number equal and more than and less than',
   },
   {
-    id: 'rules-of-number-more-less-than-194-inljinnm',
+    id: 'rules-of-number-more-less-than-194-inljsimi',
     name: ' relationship of number equal and more than and less than',
     type: 'theorem',
     category: 'relationships',
@@ -17526,7 +17536,29 @@ export const theorems: Rule[] = [
     subsection: 'theorems of previous node operator',
   },
   {
-    id: 'rules-of-operators-11-ictr',
+    id: 'rules-of-operators-11-rscc',
+    name: 'theorems of logic error operator',
+    type: 'theorem',
+    category: 'operators',
+    description: 'Theorems of Operators - theorems of logic error operator',
+    leftSide: ',\\Brs{,\\Tc c,}{,\\Or,},',
+    rightSide: ',\\Brs{,}{,\\Or,},\\Tc c,',
+    section: 'Theorems of Operators',
+    subsection: 'theorems of logic error operator',
+  },
+  {
+    id: 'rules-of-operators-12-rsrc',
+    name: 'theorems of logic error operator',
+    type: 'theorem',
+    category: 'operators',
+    description: 'Theorems of Operators - theorems of logic error operator',
+    leftSide: ',\\Brs{,\\Or,}{,\\Tc c,},',
+    rightSide: ',\\Brs{,\\Or,}{,},\\Tc c,',
+    section: 'Theorems of Operators',
+    subsection: 'theorems of logic error operator',
+  },
+  {
+    id: 'rules-of-operators-13-ictr',
     name: 'theorems of logic error operator',
     type: 'theorem',
     category: 'operators',
@@ -17537,7 +17569,7 @@ export const theorems: Rule[] = [
     subsection: 'theorems of logic error operator',
   },
   {
-    id: 'rules-of-operators-12-rrr',
+    id: 'rules-of-operators-14-rrr',
     name: 'theorems of logic error operator',
     type: 'theorem',
     category: 'operators',
@@ -17548,7 +17580,7 @@ export const theorems: Rule[] = [
     subsection: 'theorems of logic error operator',
   },
   {
-    id: 'rules-of-operators-13-idtr',
+    id: 'rules-of-operators-15-idtr',
     name: 'theorems of logic error operator',
     type: 'theorem',
     category: 'operators',
@@ -17559,7 +17591,7 @@ export const theorems: Rule[] = [
     subsection: 'theorems of logic error operator',
   },
   {
-    id: 'rules-of-operators-14-ibtr',
+    id: 'rules-of-operators-16-ibtr',
     name: 'theorems of logic error operator',
     type: 'theorem',
     category: 'operators',
@@ -17570,7 +17602,7 @@ export const theorems: Rule[] = [
     subsection: 'theorems of logic error operator',
   },
   {
-    id: 'rules-of-operators-15-girr',
+    id: 'rules-of-operators-17-girr',
     name: 'theorems of logic error operator',
     type: 'theorem',
     category: 'operators',
@@ -17581,7 +17613,7 @@ export const theorems: Rule[] = [
     subsection: 'theorems of logic error operator',
   },
   {
-    id: 'rules-of-operators-16-tirr',
+    id: 'rules-of-operators-18-tirr',
     name: 'theorems of logic error operator',
     type: 'theorem',
     category: 'operators',
@@ -17653,7 +17685,7 @@ export const theorems: Rule[] = [
     subsection: 'Subnode propositions to Node Connectivity propositions',
   },
   {
-    id: 'rules-of-relationship-of-subnode-6-ibjinu',
+    id: 'rules-of-relationship-of-subnode-6-ibjsimi',
     name: 'Subnode propositions to Node Connectivity propositions',
     type: 'theorem',
     category: 'relationships',
@@ -19149,7 +19181,7 @@ export const theorems: Rule[] = [
     subsection: 'Other',
   },
   {
-    id: 'rules-of-relationship-of-subnode-142-iuinbt',
+    id: 'rules-of-relationship-of-subnode-142-iusimi',
     name: 'Other',
     type: 'theorem',
     category: 'relationships',
@@ -20249,13 +20281,13 @@ export const theorems: Rule[] = [
     section: 'Swap with node connectivity propositions ',
   },
   {
-    id: 'theorems-of-assign-operator-11-nstj1ntj',
+    id: 'theorems-of-assign-operator-11-nstj1nst',
     name: 'Ins and Ins ',
     type: 'theorem',
     category: 'operators',
     description: 'Swap with self  - Ins and Ins ',
-    leftSide: ',Ins(t;j_1), In(t;j_2),',
-    rightSide: ',Ins(t;j_2), In(t;j_1),',
+    leftSide: ',Ins(t;j_1), Ins(t;j_2),',
+    rightSide: ',Ins(t;j_2), Ins(t;j_1),',
     section: 'Swap with self ',
     subsection: 'Ins and Ins ',
   },
@@ -20436,7 +20468,7 @@ export const theorems: Rule[] = [
     subsection: 'Swap with propositions',
   },
   {
-    id: 'theorems-of-delete-node-function-12-mueljm',
+    id: 'theorems-of-delete-node-function-12-mueljs',
     name: 'Swap with propositions',
     type: 'theorem',
     category: 'operators',
@@ -20488,7 +20520,7 @@ export const theorems: Rule[] = [
     section: 'Swap with identical node propositions ',
   },
   {
-    id: 'theorems-of-delete-node-function-17-jnkeljk',
+    id: 'theorems-of-delete-node-function-17-jnkelj',
     name: 'Swap with identical node propositions ',
     type: 'theorem',
     category: 'relationships',
@@ -20498,7 +20530,7 @@ export const theorems: Rule[] = [
     section: 'Swap with identical node propositions ',
   },
   {
-    id: 'theorems-of-delete-node-function-18-msjeljm',
+    id: 'theorems-of-delete-node-function-18-msjelj',
     name: 'Swap with identical node propositions ',
     type: 'theorem',
     category: 'relationships',
@@ -20528,7 +20560,7 @@ export const theorems: Rule[] = [
     section: 'Swap with identical node propositions ',
   },
   {
-    id: 'theorems-of-delete-node-function-21-msneljm',
+    id: 'theorems-of-delete-node-function-21-msnelj',
     name: 'Swap with identical node propositions ',
     type: 'theorem',
     category: 'relationships',
@@ -21876,7 +21908,7 @@ export const theorems: Rule[] = [
     section: 'Propositions property',
   },
   {
-    id: 'theorems-of-insert-node-function-25-nstjjnu',
+    id: 'theorems-of-insert-node-function-25-nstjsimj',
     name: 'Propositions property',
     type: 'theorem',
     category: 'propositions',
@@ -21886,7 +21918,7 @@ export const theorems: Rule[] = [
     section: 'Propositions property',
   },
   {
-    id: 'theorems-of-insert-node-function-26-nstjtnu',
+    id: 'theorems-of-insert-node-function-26-nstjsimt',
     name: 'Propositions property',
     type: 'theorem',
     category: 'propositions',
@@ -22066,7 +22098,7 @@ export const theorems: Rule[] = [
     section: 'Other ',
   },
   {
-    id: 'theorems-of-insert-node-function-44-nstjjnj',
+    id: 'theorems-of-insert-node-function-44-nstjjn',
     name: 'Other ',
     type: 'theorem',
     category: 'operators',
@@ -23249,7 +23281,7 @@ export const theorems: Rule[] = [
     section: 'Previous node operator',
   },
   {
-    id: 'theorems-of-operators-and-relationships-17-iuibti',
+    id: 'theorems-of-operators-and-relationships-17-iuibt',
     name: 'Subnode operator',
     type: 'theorem',
     category: 'operators',
@@ -23309,7 +23341,7 @@ export const theorems: Rule[] = [
     section: 'Subnode operator',
   },
   {
-    id: 'theorems-of-operators-and-relationships-23-inejins',
+    id: 'theorems-of-operators-and-relationships-23-inejsimi',
     name: 'Other',
     type: 'theorem',
     category: 'operators',
@@ -23319,7 +23351,7 @@ export const theorems: Rule[] = [
     section: 'Other',
   },
   {
-    id: 'theorems-of-operators-and-relationships-24-iujnui',
+    id: 'theorems-of-operators-and-relationships-24-iujnu',
     name: 'Other',
     type: 'theorem',
     category: 'operators',
@@ -24652,7 +24684,7 @@ export const theorems: Rule[] = [
     section: 'Theorems of Rd(i):r',
   },
   {
-    id: 'tree-order-induction-68-dirru',
+    id: 'tree-order-induction-68-dirsimr',
     name: 'Theorems of Rd(i)',
     type: 'theorem',
     category: 'operators',
