@@ -1,0 +1,6 @@
+,m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,
+,\Bb{if(j \Pe m)}{,}{,}, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,
+,\Bb{}{, j \Pe m,}{, j \nPe m,}, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,
+,\Bb{}{, j \Pe m, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,}{, j \nPe m, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,},
+,\Bb{}{, m \nPs j, j \Pe m, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,}{, j \nPe m, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,},
+,\Bb{}{, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \Pe m, j_0 \nPe m, j_0 \Os,}{, j \nPe m, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \nPe m, j_0 \Os,},

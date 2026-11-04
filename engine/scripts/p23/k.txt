@@ -1,0 +1,2 @@
+, m \nPs j, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \Pe m, j_0 \nPe m, j_0 \Os,
+, m \nPs j, j \Oc j_0, j_0 \On, j_0 \Os, \Or, Ins(t;j),

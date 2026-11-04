@@ -1,0 +1,115 @@
+{
+  "base": [
+    {
+      "index": 30,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_2 \\Pu,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 36,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\nPs r_2,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_1 \\Pu,n_2 \\Pu,n_2 \\Pu,n_1 \\Os,n_2 \\Os,",
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\nPs r_2,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_1 \\Pu,n_1 \\Pe n_2,n_2 \\Pu,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 40,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_2 \\Pu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 42,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\nPc r_2,r_1 \\nPs r_2,r_1 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,r_2 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 44,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 45,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,n_1 \\On,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 54,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\nPc r_2,n_1 \\nPu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 55,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,n_1 \\nPu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,",
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,n_1 \\nPu,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,",
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\nPu,r_1 \\Oc n_1,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,",
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,",
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,Cpo(r_2),r_2 \\nPu,r_2 \\nPu,r_2 \\Oc n_2,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 56,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+      ]
+    },
+    {
+      "index": 60,
+      "mids": [
+        ",r_1 \\Pne r_2,r_1 \\Pu,r_10 \\Pu,r_1 \\Pc r_10,r_2 \\Pu,r_20 \\Pu,r_2 \\Ps r_20,r_1 \\nPc r_2,Cpo(r_1),Cpo(r_2),r_1 \\Pne r_2,"
+      ]
+    }
+  ],
+  "then": [
+    {
+      "index": 5,
+      "mids": [
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_1 \\nPc r_2,r_1 \\nPu,r_10 \\Pu,r_1 \\nPs r_10,r_2 \\nPu,r_20 \\Pu,r_2 \\nPs r_20,Cpo(r_10),Cpo(r_20),"
+      ]
+    },
+    {
+      "index": 8,
+      "mids": [
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\nPc r_10,r_2 \\Pc r_20,r_1 \\nPc r_20,r_1 \\nPc r_2,r_1 \\nPu,r_10 \\Pu,r_1 \\nPs r_10,r_2 \\nPu,r_20 \\Pu,r_2 \\nPs r_20,Cpo(r_10),Cpo(r_20),"
+      ]
+    },
+    {
+      "index": 9,
+      "mids": [
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,r_2 \\nPc r_10,r_1 \\nPc r_20,r_1 \\nPu,r_1 \\nPs r_10,r_2 \\nPu,r_2 \\nPs r_20,Cpo(r_10),Cpo(r_20),r_1 \\On,r_1 \\Op,"
+      ]
+    },
+    {
+      "index": 10,
+      "mids": [
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,r_2 \\nPc r_10,r_2 \\nPs r_10,r_1 \\nPc r_20,r_1 \\nPu,r_1 \\nPs r_10,r_2 \\nPu,r_2 \\nPs r_20,Cpo(r_10),Cpo(r_20),r_1 \\On,r_1 \\Op,r_2 \\On,r_2 \\Op,"
+      ]
+    },
+    {
+      "index": 22,
+      "mids": [
+        ",r_2 \\nPc r_10,r_2 \\nPs r_10,r_1 \\nPc r_20,r_1 \\nPs r_20,r_1 \\nPs r_10,r_2 \\nPs r_20,r_1 \\nPu,r_2 \\nPu,\\In \\Ps r_1,r_1 \\On,r_2 \\On,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,Cpo(r_10),Cpo(r_20),r_1 \\Op,r_2 \\Op,",
+        ",r_2 \\nPc r_10,r_2 \\nPs r_10,r_1 \\nPc r_20,r_1 \\nPs r_20,r_1 \\nPs r_10,r_2 \\nPs r_20,r_1 \\nPu,r_2 \\nPu,r_1 \\On,\\In \\Pn r_1,r_2 \\On,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,Cpo(r_10),Cpo(r_20),r_1 \\Op,r_2 \\Op,"
+      ]
+    },
+    {
+      "index": 32,
+      "mids": [
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,r_2 \\nPc r_10,r_2 \\nPs r_10,r_1 \\nPc r_20,r_1 \\nPs r_10,r_2 \\nPs r_20,Cpo(r_10),r_1 \\nPs r_20,Cpo(r_20),r_1 \\nPu,r_2 \\nPu,r_1 \\On,r_2 \\On,r_1 \\Pne r_2,r_1 \\Op,r_2 \\Op,",
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,r_2 \\nPc r_10,r_2 \\nPs r_10,r_1 \\nPc r_20,r_1 \\nPs r_10,r_2 \\nPs r_20,Cpo(r_10),r_1 \\nPs r_20,Cpo(r_20),r_1 \\nPu,r_2 \\nPu,r_1 \\On,r_1 \\Pne r_2,r_2 \\On,r_1 \\Op,r_2 \\Op,"
+      ]
+    },
+    {
+      "index": 42,
+      "mids": [
+        ",\\In \\Ps r_1,r_1 \\Pne r_2,r_1 \\Pc r_10,r_2 \\Pc r_20,r_1 \\nPc r_2,r_20 \\Pu,r_10 \\Pu,r_2 \\nPc r_10,r_1 \\nPc r_20,r_1 \\nPs r_20,r_1 \\nPs r_10,r_2 \\nPs r_20,r_1 \\nPu,r_2 \\nPu,Cpo(r_10),Cpo(r_20),r_1 \\Pne r_2,"
+      ]
+    }
+  ]
+}

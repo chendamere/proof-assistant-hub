@@ -1,0 +1,178 @@
+{
+ "h00": [
+  ", i \\nPne j,",
+  ", j \\nPne i,"
+ ],
+ "h01": [
+  ", j \\nPne i,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j_0 \\nPe i_0, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h02": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j_0 \\nPe i_0, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{if(j_0 \\Pu)}{,}{, i_0 \\Pu,}, j_0 \\nPe i_0, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h03": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{if(j_0 \\Pu)}{,}{, i_0 \\Pu,}, j_0 \\nPe i_0, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\nPe i_0, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h04": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\nPe i_0, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, j_0 \\nPe i_0,}{, j_0 \\nPu, i_0 \\Pu, j_0 \\nPe i_0,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h05": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, j_0 \\nPe i_0,}{, j_0 \\nPu, i_0 \\Pu, j_0 \\nPe i_0,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu, j_0 \\nPe i_0,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h06": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu, j_0 \\nPe i_0,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu, i_0 \\nPe j_0,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h07": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu, i_0 \\nPe j_0,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu, j_0 \\nPu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h08": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu, j_0 \\nPu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h09": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h10": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, j_0 \\Pu, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu, j_0 \\Pu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h11": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu, j_0 \\Pu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,},}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h12": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,},}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,},}{, j_0 \\nPu, i_0 \\Pu, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,},}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h13": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,},}{, j_0 \\nPu, i_0 \\Pu, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,},}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h14": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, \\Bb{if(i_0 \\Pu)}{,}{, j_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, \\Bb{if(j_0 \\Pu)}{,}{, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h15": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, \\Bb{if(j_0 \\Pu)}{,}{, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h16": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j \\Oc j_1, j_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h17": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j \\Oc j_1, j_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j \\Oc j_1, j_1 \\Os, i \\Oc i_1, i_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h18": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j \\Oc j_1, j_1 \\Os, i \\Oc i_1, i_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), j_1 \\Os, i_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h19": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), j_1 \\Os, i_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), j_1 \\Os, i_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h20": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), j_1 \\Os, i_1 \\Os, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h21": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, i_0 \\Ps i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h22": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, i_0 \\Ps i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), i_0 \\Ps i_1, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h23": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), i_0 \\Ps i_1, \\Bb{}{, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_0 \\nPu,}{, i_0 \\Ps i_1, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h24": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_0 \\nPu,}{, i_0 \\Ps i_1, j_0 \\nPu, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Ps i_1, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h25": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_0 \\nPu,}{, j_0 \\nPu, i_0 \\Ps i_1, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_1 \\nPu,}{, j_0 \\nPu, i_0 \\Ps i_1, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h26": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_1 \\nPu,}{, j_0 \\nPu, i_0 \\Ps i_1, i_0 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_1 \\nPu,}{, j_0 \\nPu, i_0 \\Ps i_1, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h27": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_1 \\nPu,}{, j_0 \\nPu, i_0 \\Ps i_1, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_1 \\nPu,}{, i_0 \\Ps i_1, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h28": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_0 \\Ps i_1, i_1 \\nPu,}{, i_0 \\Ps i_1, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), i_0 \\Ps i_1, \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h29": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), i_0 \\Ps i_1, \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, i_0 \\Ps i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h30": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, i_0 \\Ps i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h31": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(j_1; i_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(i_1; j_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,"
+ ],
+ "h32": [
+  ", j \\Oc j_0, j \\Oc j_1, i \\Oc i_0, i \\Oc i_1, Rc(j_0; i_0), Rc(i_1; j_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_1 \\Os, i_1 \\Os, j_0 \\Os, i_0 \\Os,",
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,"
+ ],
+ "h33": [
+  ", j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), \\Bb{}{, i_1 \\nPu,}{, j_0 \\nPu, i_1 \\Pu,}, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,",
+  ", \\Bb{}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu,}, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,"
+ ],
+ "h34": [
+  ", \\Bb{}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu,}, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,",
+  ", \\Bb{}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},"
+ ],
+ "h35": [
+  ", \\Bb{}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},",
+  ", \\Bb{}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j_0 \\Os, i_0 \\Os, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu, i_1 \\Os, j_1 \\Os,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},"
+ ],
+ "h36": [
+  ", \\Bb{}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j_0 \\Os, i_0 \\Os, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu, i_1 \\Os, j_1 \\Os,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},",
+  ", \\Bb{}{, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu, i_1 \\Os, j_1 \\Os,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},"
+ ],
+ "h37": [
+  ", \\Bb{}{, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\nPu, i_1 \\Os, j_1 \\Os,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},",
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},"
+ ],
+ "h38": [
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), j_0 \\nPu, i_1 \\Pu, j_0 \\Os, i_0 \\Os, i_1 \\Os, j_1 \\Os,},",
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j_0 \\nPu, j_0 \\Os, i_0 \\Os, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\Pu, i_1 \\Os, j_1 \\Os,},"
+ ],
+ "h39": [
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Oc j_0, i \\Oc i_0, Rc(j_0; i_0), j_0 \\nPu, j_0 \\Os, i_0 \\Os, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\Pu, i_1 \\Os, j_1 \\Os,},",
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Pnm i, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\Pu, i_1 \\Os, j_1 \\Os,},"
+ ],
+ "h40": [
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Pnm i, i \\Oc i_1, j \\Oc j_1, Rc(i_1; j_1), i_1 \\Pu, i_1 \\Os, j_1 \\Os,},",
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Pnm i, i \\nPnm j,},"
+ ],
+ "h41": [
+  ", \\Bb{}{, i \\Pnm j,}{, j \\Pnm i, i \\nPnm j,},",
+  ", \\Bb{}{, i \\Pnm j,}{, i \\nPnm j, j \\Pnm i,},"
+ ],
+ "h42": [
+  ", \\Bb{}{, i \\Pnm j,}{, i \\nPnm j, j \\Pnm i,},",
+  ", \\Bb{if(i \\Pnm j)}{,}{, j \\Pnm i,},"
+ ],
+ "h43": [
+  ", \\Bb{if(i \\Pnm j)}{,}{, j \\Pnm i,},",
+  ", \\Bb{if(i \\Pnm j)}{,}{, i \\Pnl j,},"
+ ]
+}

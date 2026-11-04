@@ -1,0 +1,17 @@
+{
+ ",\\Bb{if(i \\Pu)}{, k \\Pu, i \\Pu,}{, k \\Pu, i \\nPu,}, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, => ,k \\Pu, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, },": [
+  ",k \\Pu, \\Bb{if(i \\Pu)}{, i \\Pu,}{, i \\nPu,}, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, },",
+  ",\\Bb{i \\Pu}{,}{,}, k \\Pu, \\Bb{i \\Pu}{,i \\Pu,}{,i \\nPu,}, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, },",
+  ",\\Bb{i \\Pu}{,}{,}, k \\Pu, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, },",
+  ",k \\Pu, \\Bb{if(i \\Pu)}{,}{,}, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, },"
+ ],
+ ",\\Bb{i \\Pu}{, i \\Pu, i \\Pne k, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},}, => ,\\Bb{i \\Pu}{, i \\Pu, i \\Pne k, k \\Pu, \\Bb{i \\Pnm k}{,}{, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},": [
+  ",\\Bb{i \\Pu}{, i \\Pne k, i \\Pu, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{,}{,}, i \\Pu, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{, i \\Pu,}{, i \\Pu,}, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{, i \\Pu, k \\Pu,}{, i \\Pu, k \\Pu,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{, i \\Pu, k \\Pu,}{, i \\Pu, k \\Pu, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  ",\\Bb{i \\Pu}{, i \\Pne k, i \\Pu, \\Bb{i \\Pnm k}{, k \\Pu,}{, k \\Pu, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  ",\\Bb{i \\Pu}{, i \\Pu, i \\Pne k, \\Bb{i \\Pnm k}{, k \\Pu,}{, k \\Pu, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},"
+ ]
+}

@@ -1,0 +1,3 @@
+,j \Oc m, m \Ps j, Ins(t;j), m \On, m \On, m \Ps k, m \Os,
+,j \Oc m, j \Ps m, Ins(t;j), m \On, m \On, m \Ps k, m \Os,
+,j \Oc m, Ins(t;j), m \On, m \On, m \Ps k, m \Os,

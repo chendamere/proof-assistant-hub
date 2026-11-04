@@ -1,0 +1,87 @@
+﻿#0 recursive-function-rc-7-cijcij
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pu, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{,}{, j_0 \Pu,}, i_0 \Pu, i_0 \Os, j_0 \Os,
+#1 theorems-of-node-null-comparison-49-bifiu
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{,}{, j_0 \Pu,}, i_0 \Pu, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,}, i_0 \Pu, i_0 \Os, j_0 \Os,
+#2 rules-of-empty-branch-function-2-lbifiu
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,}, i_0 \Pu, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, j_0 \Pu,}{, j_0 \nPu, i_0 \Pu,}, i_0 \Pu, i_0 \Os, j_0 \Os,
+#3 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, j_0 \Pu,}{, j_0 \nPu, i_0 \Pu,}, i_0 \Pu, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, j_0 \Pu, i_0 \Pu,}{, j_0 \nPu, i_0 \Pu,}, i_0 \Os, j_0 \Os,
+#4 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, j_0 \Pu, i_0 \Pu,}{, j_0 \nPu, i_0 \Pu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pu, i_0 \Pe j_0,}{, j_0 \nPu, i_0 \Pu, i_0 \nPe j_0,}, i_0 \Os, j_0 \Os,
+#5 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pu, i_0 \Pe j_0,}{, j_0 \nPu, i_0 \Pu, i_0 \nPe j_0,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, i_0 \Pu,}{, i_0 \nPe j_0, j_0 \nPu, i_0 \Pu,}, i_0 \Os, j_0 \Os,
+#6 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, i_0 \Pu,}{, i_0 \nPe j_0, j_0 \nPu, i_0 \Pu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{,}{, \Or,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+#7 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{,}{, \Or,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, \Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pe j_0, j_0 \nPu, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+#8 theorems-of-node-null-comparison-61-iejinu
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, \Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pe j_0, j_0 \nPu, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, \Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pe j_0, i_0 \nPu, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+#9 derived
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, \Bb{if(i_0 \Pu)}{, i_0 \Pe j_0,}{, i_0 \Pe j_0, i_0 \nPu, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{, }{, i_0 \nPu, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+#10 thm-nPu-branch-prop
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{, }{, i_0 \nPu, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+#11 theorems-of-node-null-comparison-49-bifiu
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu,\Bb{if(j_0 \Pu)}{,}{, i_0 \Pu,},}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu, \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,},}, i_0 \Os, j_0 \Os,
+#12 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,},}{, i_0 \nPe j_0, j_0 \nPu, \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,},}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,}, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+#13 recursive-function-rc-7-cijcij
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{if(i_0 \Pu)}{, }{, j_0 \Pu,}, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+#14 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),i \Oc i_1, i_1 \Os, j \Oc j_1, j_1 \Os, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+#15 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),i \Oc i_1, i_1 \Os, j \Oc j_1, j_1 \Os, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), i_1 \Os, j_1 \Os, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+#16 recursive-function-rc-9-cijisj
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), i_1 \Os, j_1 \Os, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_1 \Os, j_1 \Os, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+#17 FAIL
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_1 \Os, j_1 \Os, \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1; j_1), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+#18 FAIL
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1; j_1), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, i_0 \Ps i_1, j \Oc j_0, j \Oc j_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+#19 FAIL
+   A ,i \Oc i_0,i \Oc i_1, i_0 \Ps i_1, j \Oc j_0, j \Oc j_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_0 \Ps i_1, j_0 \Ps j_1,\Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+#20 FAIL
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_0 \Ps i_1, j_0 \Ps j_1,\Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_0 \Ps i_1,\Bb{}{, j_0 \Ps j_1, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \Ps j_1, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+#21 theorems-of-identical-node-comparison-81-isjjnu
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_0 \Ps i_1,\Bb{}{, j_0 \Ps j_1, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \Ps j_1, j_0 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_0 \Ps i_1,\Bb{}{, j_0 \Ps j_1, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \Ps j_1, j_1 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+#22 FAIL
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, i_0 \Ps i_1, j_0 \Ps j_1, Rc(i_0; j_0), Rc(i_1; j_1), i_0 \Ps i_1,\Bb{}{, j_0 \Ps j_1, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_0 \Ps j_1, j_1 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1; j_1), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_1 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+#23 FAIL
+   A ,i \Oc i_0,i \Oc i_1, j \Oc j_0, j \Oc j_1, Rc(i_0; j_0), Rc(i_1; j_1), \Bb{}{, i_0 \Pe j_0, }{, i_0 \nPe j_0, j_1 \nPu,}, i_1 \Os, j_1 \Os, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, i \Oc i_1, j \Oc j_1, Rc(i_1; j_1), i_1 \Os, j_1 \Os,}{, i_0 \nPe j_0, i \Oc i_1, j \Oc j_1, Rc(i_1; j_1), j_1 \nPu, i_1 \Os, j_1 \Os,}, i_0 \Os, j_0 \Os,
+#24 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), \Bb{}{, i_0 \Pe j_0, i \Oc i_1, j \Oc j_1, Rc(i_1; j_1), i_1 \Os, j_1 \Os,}{, i_0 \nPe j_0, i \Oc i_1, j \Oc j_1, Rc(i_1; j_1), j_1 \nPu, i_1 \Os, j_1 \Os,}, i_0 \Os, j_0 \Os,
+   B ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{}{, i_0 \Pe j_0,}{, i_0 \nPe j_0, j \Pnm i,}, i_0 \Os, j_0 \Os,
+#25 FAIL
+   A ,i \Oc i_0, j \Oc j_0, Rc(i_0; j_0),\Bb{}{, i_0 \Pe j_0,}{, i_0 \nPe j_0, j \Pnm i,}, i_0 \Os, j_0 \Os,
+   B ,\Bb{}{, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,}{, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \nPe j_0, i_0 \Os, j_0 \Os, j \Pnm i,},
+#26 FAIL
+   A ,\Bb{}{, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \Pe j_0, i_0 \Os, j_0 \Os,}{, i \Oc i_0, j \Oc j_0, Rc(i_0; j_0), i_0 \nPe j_0, i_0 \Os, j_0 \Os, j \Pnm i,},
+   B ,\Bb{}{,i \Pne j}{,i \nPne j, j \Pnm i,},
+#27 rules-of-number-equal-relationship-9-lbifinej
+   A ,\Bb{}{,i \Pne j}{,i \nPne j, j \Pnm i,},
+   B ,\Bb{if(i \Pne j)}{,}{, j \Pnm i,},
+#28 rules-of-number-more-less-than-7-inmjjnl
+   A ,\Bb{if(i \Pne j)}{,}{, j \Pnm i,},
+   B ,\Bb{if(i \Pne j)}{,}{, i \Pnl j,},

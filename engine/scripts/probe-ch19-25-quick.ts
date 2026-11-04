@@ -1,0 +1,13 @@
+import { just, stepsFor } from './ch19-lab';
+const s = stepsFor(25, 'flat');
+const fails: number[] = [];
+for (let i = 0; i < s.length - 1; i++) if (!just(25, s[i]!, s[i + 1]!)) fails.push(i);
+console.log('25 n', s.length, 'fails', fails.join(',') || 'none');
+const s128 = stepsFor(128, 'flat');
+const f128: number[] = [];
+for (let i = 0; i < s128.length - 1; i++) if (!just(128, s128[i]!, s128[i + 1]!)) f128.push(i);
+console.log(f128.length ? `FAIL 128 ${f128.join(',')}` : `PASS 128 n=${s128.length}`);
+const s140 = stepsFor(140, 'flat');
+const f140: number[] = [];
+for (let i = 0; i < s140.length - 1; i++) if (!just(140, s140[i]!, s140[i + 1]!)) f140.push(i);
+console.log(f140.length ? `FAIL 140 ${f140.join(',')}` : `PASS 140 n=${s140.length}`);

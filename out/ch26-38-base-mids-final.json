@@ -1,0 +1,40 @@
+{
+  "30": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\nPc r_2,r_1 \\Oc n_1,n_1 \\On,n_1 \\Pu,n_1 \\Os,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_2 \\Pu,n_2 \\Os,"
+  ],
+  "36": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\nPs r_2,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_1 \\Pu,n_2 \\Pu,n_2 \\Pu,n_1 \\Os,n_2 \\Os,",
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\nPs r_2,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_1 \\Pu,n_1 \\Pe n_2,n_2 \\Pu,n_1 \\Os,n_2 \\Os,"
+  ],
+  "40": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_2 \\Pu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "42": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,r_2 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,",
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,r_1 \\nPs r_2,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,r_2 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "44": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "45": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,n_1 \\On,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "46": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,n_1 \\nPu,n_1 \\On,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "51": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\nPc r_2,n_1 \\nPs r_2,Cpo(r_2),r_2 \\Oc n_2,n_1 \\nPu,n_2 \\nPu,n_1 \\On,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "54": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\nPc r_2,n_1 \\nPu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "55": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,Cpo(r_2),r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "56": [
+    ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+  ],
+  "60": [
+    ",r_1 \\Pne r_2,r_1 \\Pu,r_10 \\Pu,r_1 \\Pc r_10,r_2 \\Pu,r_20 \\Pu,r_2 \\Ps r_20,r_1 \\nPc r_2,Cpo(r_1),Cpo(r_2),r_1 \\Pne r_2,"
+  ]
+}

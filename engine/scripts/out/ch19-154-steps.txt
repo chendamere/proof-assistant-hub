@@ -1,0 +1,65 @@
+===== 0 =====
+,i \Pne j, \Bb{if(j \Pne m)}{,\Tc c_1,}{,\Tc c_2,},
+
+===== 1 =====
+,i \Pne j, j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, \Tc c_2,},
+
+===== 2 =====
+,i \Pne j, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1), i_1 \Os, m_1 \Os, j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, \Tc c_2,},
+
+===== 3 =====
+,i \Pne j, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1), j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 4 =====
+,i \Pne j, i \Oc i_1, m \Oc m_1 , j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 5 =====
+,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1 , Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 6 =====
+,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1 ,m_0 \Ps m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 7 =====
+,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1 ,m_0 \Ps m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 8 =====
+,i \Pne j, i \Oc i_1, i \Ps i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 9 =====
+,i \Oc i_1, i \Ps i_1,i \Pne j, j \Oc j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 10 =====
+,i \Oc i_1, i \Ps i_1,i_1 \Pne j, j \Oc j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 11 =====
+,i \Oc i_1, j \Oc j_0,j \Ps j_0, i_1 \Pne j, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 12 =====
+,i \Oc i_1, j \Oc j_0,j \Ps j_0, i_1 \Pne j_0, m \Oc m_0, m \Oc m_1, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 13 =====
+,i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 14 =====
+,i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(i_1 \Pu)}{,}{, m_1 \Pu,},\Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 15 =====
+,i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), i_1 \Pne j_0, m_0 \Pne m_1, \Bb{if(i_1 \Pu)}{,}{, m_1 \Pu,},\Bb{if(j_0 \Pe m_0)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 16 =====
+,i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), i_1 \Pne j_0, m_0 \Pne m_1, \Bb{if(i_1 \Pu)}{,}{, m_1 \Pu,},\Bb{if(i_1 \Pe m_1)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 17 =====
+,i \Oc i_1, j \Oc j_0, m \Oc m_0, m \Oc m_1, i_1 \Pne j_0, m_0 \Pne m_1, Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(i_1 \Pe m_1)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 18 =====
+,i \Pne j, i \Oc i_1, j \Oc j_0, m \Oc m_0, , Rc(j_0;m_0), Rc(i_1;m_1), \Bb{if(i_1 \Pe m_1)}{, j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_1,}{ j_0 \Os, m_0 \Os, i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 19 =====
+,i \Pne j, j \Oc j_0, m \Oc m_0, Rc(j_0;m_0), j_0 \Os, m_0 \Os, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1), \Bb{if(i_1 \Pe m_1)}{, i_1 \Os, m_1 \Os, \Tc c_1,}{ , i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 20 =====
+,i \Pne j, i \Oc i_1, m \Oc m_1 , Rc(i_1;m_1),\Bb{if(i_1 \Pe m_1)}{, i_1 \Os, m_1 \Os, \Tc c_1,}{ , i_1 \Os, m_1 \Os, \Tc c_2,},
+
+===== 21 =====
+,i \Pne j, \Bb{if(i \Pne m)}{,\Tc c_1,}{,\Tc c_2,},

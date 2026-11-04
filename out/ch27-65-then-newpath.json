@@ -1,0 +1,10 @@
+[
+  ",i \\nPu,\\In \\Ps i,IsCpo(i;r),&Fam(r),Rcpo(i;r),",
+  ",i \\nPu,IsCpo(i;r),\\In \\Ps i,&Fam(r),Rcpo(i;r),",
+  ",IsCpo(i;r),i \\nPu,\\In \\Ps i,&Fam(r),Rcpo(i;r),",
+  ",IsCpo(i;r),\\In \\Ps i,i \\nPu,&Fam(r),Rcpo(i;r),",
+  ",\\In \\Ps i,IsCpo(i;r),i \\nPu,&Fam(r),Rcpo(i;r),",
+  ",\\In \\Ps i,IsCpo(i;r),&Fam(r),i \\nPu,Rcpo(i;r),",
+  ",\\In \\Ps i,IsCpo(i;r),&Fam(r),i \\nPu,Cpo(r),r \\On,i \\On,Rcpo(i;r),",
+  ",\\In \\Ps i,IsCpo(i;r),i \\nPu,&Fam(r),Cpo(r),r \\On,i \\On,Rcpo(i;r),"
+]

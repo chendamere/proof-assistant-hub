@@ -1,0 +1,40 @@
+[
+ {
+  "part": "flat",
+  "hop": 3,
+  "mids": [
+   ", Ins(t;j), j \\nPu, j \\Pn i, j \\nPs i,"
+  ],
+  "A": ",Ins(t;j), j \\nPu, j \\Pn i, j \\Pnm i, j \\nPs i,",
+  "B": ",Ins(t;j), j \\Pn i, j \\nPs i,"
+ },
+ {
+  "part": "flat",
+  "hop": 13,
+  "mids": [
+   ", j \\Od dj, dj \\nPs j, i \\nPs j, i \\Od di, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,"
+  ],
+  "A": ",j \\Od dj, i \\nPs j, i \\Od di, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,",
+  "B": ",j \\Od dj, dj \\nPs j, i \\nPs j, i \\Od di, di \\nPs j, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 14,
+  "mids": [
+   ", j \\Od dj, i \\nPs j, dj \\nPs j, i \\Od di, di \\nPs j, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,",
+   ", i \\nPs j, j \\Od dj, dj \\nPs j, i \\Od di, di \\nPs j, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,"
+  ],
+  "A": ",j \\Od dj, dj \\nPs j, i \\nPs j, i \\Od di, di \\nPs j, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,",
+  "B": ",i \\nPs j, j \\Od dj, i \\Od di, dj \\nPs j, di \\nPs j, Ins(t;j), dj \\Pe di, dj \\Os, di \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 16,
+  "mids": [
+   ", i \\nPs j, j \\Od dj, dj \\nPs j, i \\Od di, di \\nPs j, dj \\Pe di, Ins(t;j), dj \\Os, di \\Os,",
+   ", i \\nPs j, j \\Od dj, i \\Od di, di \\nPs j, dj \\Pe di, Ins(t;j), dj \\Os, di \\Os,"
+  ],
+  "A": ",i \\nPs j, j \\Od dj, i \\Od di, dj \\nPs j, di \\nPs j, dj \\Pe di, Ins(t;j), dj \\Os, di \\Os,",
+  "B": ",i \\nPs j, j \\Od dj, i \\Od di, dj \\Pe di, Ins(t;j), dj \\Os, di \\Os,"
+ }
+]

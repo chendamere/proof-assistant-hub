@@ -1,0 +1,261 @@
+﻿
+======== THM 63 ========
+induction key Recursive_Function_Rcpo::63::, i \Ps i_0, r \Ps r_0, IsCpo(i_0;r_0), Rcpo(i_0;r_0), ⟺ , \sim, r \Pne i, nproofs=1
+flat key Recursive_Function_Rcpo::63::, i \Ps i_0, r \Ps r_0, IsCpo(i_0;r_0), Rcpo(i_0;r_0), ⟺ , \sim, r \Pne i, n=78
+--- proof 0
+thm 63 base n=13
+ FAIL 2->3
+  L ,i \Ps i_0,i_0 \Pu,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),
+  R ,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \Pu,Rcpo(i_0;r_0),
+ FAIL 3->4
+  L ,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \Pu,Rcpo(i_0;r_0),
+  R ,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),r_0 \Pu,i_0 \Pu,
+ FAIL 5->6
+  L ,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,r_0 \Pu,i_0 \Pu,
+  R ,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,r \Pu,i \Pu,
+ FAIL 7->8
+  L ,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,r \Pu,i \Pu,r \Pne i,
+  R ,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,r_0 \Pu,i_0 \Pu,r \Pne i,
+ FAIL 9->10
+  L ,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,r_0 \Pu,i_0 \Pu,Rcpo(i_0;r_0),r \Pne i,
+  R ,i \Ps i_0,i_0 \Pu,r \Ps r_0,IsCpo(i_0;r_0),r_0 \Pu,Rcpo(i_0;r_0),r \Pne i,
+ FAIL 10->11
+  L ,i \Ps i_0,i_0 \Pu,r \Ps r_0,IsCpo(i_0;r_0),r_0 \Pu,Rcpo(i_0;r_0),r \Pne i,
+  R ,i \Ps i_0,i \Pu,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \Pne i,
+fails=6
+thm 63 then n=61 +hyp
+ FAIL 2->3
+  L ,\In \Ps i,i \Ps i_0,i_0 \nPu,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \nPu,Rcpo(i_0;r_0),
+ FAIL 4->5
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \nPu,Cpo(r_0),r_0 \On,i_0 \On,Rcpo(i_0;r_0),
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \nPu,Cpo(r_0),r_0 \On,i_0 \On,Rcpo(i_0;r_0),i \On,i \Op,r \On,r \Op,
+ FAIL 5->6
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \nPu,Cpo(r_0),r_0 \On,i_0 \On,Rcpo(i_0;r_0),i \On,i \Op,r \On,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \nPu,Cpo(r_0),r_0 \On,i \nPs r_0,i_0 \On,Rcpo(i_0;r_0),i \On,r \On,i \Op,r \Op,
+ FAIL 7->8
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),i_0 \nPu,Cpo(r_0),r_0 \On,i_0 \On,i \nPs r_0,Rcpo(i_0;r_0),i \On,r \On,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i_0 \On,IsCpo(i_0;r_0),i \nPs r_0,Rcpo(i_0;r_0),i \On,r \On,i \Op,r \Op,
+ FAIL 9->10
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i_0 \On,IsCpo(i_0;r_0),i \nPs r_0,i \On,Rcpo(i_0;r_0),r \On,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i \nPs r_0,i \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \On,i \Op,r \Op,
+ FAIL 12->13
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \nPs r_0,i \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \On,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i \On,i_0 \On,IsCpo(i_0;r_0),r \nPs r_0,Rcpo(i_0;r_0),r \On,i \Op,r \Op,
+ FAIL 14->15
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i \On,i_0 \On,IsCpo(i_0;r_0),r \nPs r_0,r \On,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \nPs r_0,i \On,i_0 \On,IsCpo(i_0;r_0),r \On,Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 15->16
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \nPs r_0,i \On,i_0 \On,IsCpo(i_0;r_0),r \On,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 16->17
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,\In \Ps i,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 18->19
+  L ,\In \Ps i,IsCpo(i_0;r_0),i_0 \nPc r_0,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,\In \Ps i,IsCpo(i_0;r_0),i \nPc r_0,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 19->20
+  L ,\In \Ps i,IsCpo(i_0;r_0),i \nPc r_0,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,\In \Ps i,i_0 \nPu,IsCpo(i_0;r_0),i \nPc r_0,Cpo(r_0),i \Ps i_0,r \Ps r_0,r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 20->21
+  L ,\In \Ps i,i_0 \nPu,IsCpo(i_0;r_0),i \nPc r_0,Cpo(r_0),i \Ps i_0,r \Ps r_0,r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,\In \Ps i,i_0 \nPu,IsCpo(i_0;r_0),i \nPc r_0,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,i \Ps i_0,r \Ps r_0,Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 22->23
+  L ,i_0 \nPu,IsCpo(i_0;r_0),i \nPc r_0,\In \Ps i,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,i \Ps i_0,r \Ps r_0,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,i_0 \nPu,i \nPc r_0,IsCpo(i_0;r_0),Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,\In \Pn i,i \Ps i_0,r \Ps r_0,Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 23->24
+  L ,i_0 \nPu,i \nPc r_0,IsCpo(i_0;r_0),Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,\In \Pn i,i \Ps i_0,r \Ps r_0,Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,i_0 \nPu,i \nPc r_0,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,\In \Pn i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \Op,r \Op,
+ FAIL 24->25
+  L ,i_0 \nPu,i \nPc r_0,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,\In \Pn i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \Op,r \Op,
+  R ,i_0 \nPu,i \nPc r_0,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,\In \Pn i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+ FAIL 25->26
+  L ,i_0 \nPu,i \nPc r_0,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,\In \Pn i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,IsCpo(i_0;r_0),i \nPc r_0,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+ FAIL 26->27
+  L ,\In \Ps i,IsCpo(i_0;r_0),i \nPc r_0,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,IsCpo(i_0;r_0),i_0 \nPc r_0,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+ FAIL 29->30
+  L ,\In \Ps i,IsCpo(i_0;r_0),i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i \nPs r_0,r \On,i \On,i_0 \On,Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),i \nPs r_0,i \On,Rcpo(i_0;r_0),i \Pne r,i \Op,r \Op,
+ FAIL 31->32
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),i \nPs r_0,Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,i \nPs r_0,r \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+ FAIL 33->34
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i_0 \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+ FAIL 34->35
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),i \nPu,r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+ FAIL 36->37
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \nPu,i \On,i \Pne r,i \Op,r \Op,
+ FAIL 37->38
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \nPu,i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \nPs r_0,r \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \nPu,i \On,i \Pne r,i \Op,r \Op,
+ FAIL 38->39
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \nPs r_0,r \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \nPu,i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPs r_0,r \On,Rcpo(i_0;r_0),i \nPu,i \On,i \Pne r,i \Op,r \Op,
+ FAIL 40->41
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPs r_0,Rcpo(i_0;r_0),r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,r \nPs r_0,i_0 \On,i \nPu,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+ FAIL 43->44
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \nPu,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \nPu,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+ FAIL 46->47
+  L ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),r \nPu,r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+ FAIL 47->48
+  L ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),r \nPu,r \On,i \nPu,i \On,i \Pne r,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),i \Pne r,r \nPu,i \nPu,r \On,i \On,i \Op,r \Op,
+ FAIL 48->49
+  L ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),i \Pne r,r \nPu,i \nPu,r \On,i \On,i \Op,r \Op,
+  R ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),i \Pne r,r \nPu,i \nPu,
+ FAIL 50->51
+  L ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),r \nPu,i \nPu,i \Pne r,
+  R ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),r \nPu,Rcpo(i_0;r_0),i \nPu,i \Pne r,
+ FAIL 53->54
+  L ,\In \Ps i,i \Ps i_0,i \nPu,Cpo(r_0),r \Ps r_0,r_0 \nPu,r_0 \On,i_0 \On,i \nPu,IsCpo(i_0;r_0),Rcpo(i_0;r_0),i \nPu,i \Pne r,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \nPu,i \Pne r,
+ FAIL 54->55
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \nPu,i \Pne r,
+  R ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \Pne r,
+ FAIL 55->56
+  L ,\In \Ps i,i \Ps i_0,r \Ps r_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,IsCpo(i_0;r_0),i \nPu,Rcpo(i_0;r_0),i \Pne r,
+  R ,\In \Ps i,IsCpo(i_0;r_0),r \Ps r_0,i \Ps i_0,i \nPu,Cpo(r_0),r_0 \On,i_0 \On,Rcpo(i_0;r_0),i \Pne r,
+ FAIL 59->60
+  L ,\In \Ps i,IsCpo(i_0;r_0),r \Ps r_0,i \Ps i_0,i \nPu,Rcpo(i_0;r_0),i \Pne r,
+  R ,i \nPu,\In \Ps i,i \Ps i_0,r \Ps r_0,IsCpo(i_0;r_0),Rcpo(i_0;r_0),r \Pne i,
+fails=34
+
+======== THM 64 ========
+induction key Recursive_Function_Rcpo::64::, IsCpo(i;r), IsCpo(j;r), i \Pne j, Rcpo(i;r), R(j), ⟺ , IsCpo(i;r), IsCpo(j;r), i \Pne j, Rcpo(j;r), R(i), nproofs=1
+flat key Recursive_Function_Rcpo::64::, IsCpo(i;r), IsCpo(j;r), i \Pne j, Rcpo(i;r), R(j), ⟺ , IsCpo(i;r), IsCpo(j;r), i \Pne j, Rcpo(j;r), R(i), n=50
+--- proof 0
+thm 64 base n=11
+ FAIL 0->1
+  L ,i \Pu,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(i;r),R(j),
+  R ,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \Pu,Rcpo(i;r),R(j),
+ FAIL 9->10
+  L ,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \Pu,Rcpo(j;r),R(i),
+  R ,i \Pu,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(j;r),R(i),
+fails=2
+thm 64 then n=35 +hyp
+ FAIL 0->1
+  L ,i \nPu,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(i;r),R(j),
+  R ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \nPu,Rcpo(i;r),R(j),
+ FAIL 4->5
+  L ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),j \nPc r,i \Pne j,j \nPu,Cpo(r),r \On,i \On,Rcpo(i;r),R(j),
+  R ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),j \nPc r,i \Pne j,j \nPu,Cpo(r),j \nPu,r \On,i \On,Rcpo(i;r),R(j),
+ FAIL 5->6
+  L ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),j \nPc r,i \Pne j,j \nPu,Cpo(r),j \nPu,r \On,i \On,Rcpo(i;r),R(j),
+  R ,\In \Ps i,IsCpo(j;r),i \Pne j,j \nPu,Cpo(r),r \On,i \On,IsCpo(i;r),j \nPc r,j \nPu,Rcpo(i;r),R(j),
+ FAIL 9->10
+  L ,\In \Ps i,IsCpo(j;r),i \Pne j,j \nPu,Cpo(r),r \On,i \On,IsCpo(i;r),j \nPc r,j \nPu,j \On,Rcpo(i;r),R(j),
+  R ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),j \nPc r,i \Pne j,j \nPu,Cpo(r),j \nPu,r \On,i \On,j \On,Rcpo(i;r),R(j),
+ FAIL 10->11
+  L ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),j \nPc r,i \Pne j,j \nPu,Cpo(r),j \nPu,r \On,i \On,j \On,Rcpo(i;r),R(j),
+  R ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,j \nPu,j \nPu,Cpo(r),r \On,i \On,j \On,Rcpo(i;r),R(j),
+ FAIL 11->12
+  L ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,j \nPu,j \nPu,Cpo(r),r \On,i \On,j \On,Rcpo(i;r),R(j),
+  R ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),i \nPu,j \nPu,r \On,i \On,j \On,Rcpo(i;r),R(j),
+ FAIL 12->13
+  L ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),i \nPu,j \nPu,r \On,i \On,j \On,Rcpo(i;r),R(j),
+  R ,i \nPu,j \nPu,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,Rcpo(i;r),R(j),
+ FAIL 14->15
+  L ,i \nPu,j \nPu,\In \Ps i,IsCpo(i;r),IsCpo(j;r),Cpo(r),i \Pne j,r \On,i \nPu,j \nPu,i \On,j \On,Rcpo(i;r),R(j),
+  R ,i \nPu,j \nPu,IsCpo(i;r),\In \Ps i,Cpo(r),r \On,IsCpo(j;r),i \Pne j,i \nPu,j \nPu,i \On,j \On,Rcpo(i;r),R(j),
+ FAIL 16->17
+  L ,i \nPu,j \nPu,IsCpo(i;r),\In \Ps i,Cpo(r),r \On,IsCpo(j;r),i \nPu,j \nPu,i \On,j \On,i \Pne j,Rcpo(i;r),R(j),
+  R ,i \nPu,j \nPu,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,\In \Pn i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(i;r),R(j),
+ FAIL 17->18
+  L ,i \nPu,j \nPu,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,\In \Pn i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(i;r),R(j),
+  R ,i \nPu,j \nPu,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,\In \Pn i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(j;r),R(i),
+ FAIL 18->19
+  L ,i \nPu,j \nPu,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,\In \Pn i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(j;r),R(i),
+  R ,\In \Ps i,i \nPu,j \nPu,IsCpo(i;r),IsCpo(j;r),Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,i \Pne j,Rcpo(j;r),R(i),
+ FAIL 19->20
+  L ,\In \Ps i,i \nPu,j \nPu,IsCpo(i;r),IsCpo(j;r),Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,i \Pne j,Rcpo(j;r),R(i),
+  R ,\In \Ps i,i \nPu,j \nPu,IsCpo(i;r),IsCpo(j;r),Cpo(r),i \Pne j,r \On,i \nPu,j \nPu,i \On,j \On,Rcpo(j;r),R(i),
+ FAIL 20->21
+  L ,\In \Ps i,i \nPu,j \nPu,IsCpo(i;r),IsCpo(j;r),Cpo(r),i \Pne j,r \On,i \nPu,j \nPu,i \On,j \On,Rcpo(j;r),R(i),
+  R ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,Rcpo(j;r),R(i),
+ FAIL 22->23
+  L ,\In \Ps i,IsCpo(i;r),i \nPc r,IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),r \On,i \nPu,j \nPu,i \On,j \On,Rcpo(j;r),R(i),
+  R ,\In \Ps i,IsCpo(i;r),i \Pne j,i \nPu,j \nPu,Cpo(r),r \On,j \nPu,j \On,IsCpo(j;r),i \nPc r,i \nPu,i \On,Rcpo(j;r),R(i),
+ FAIL 26->27
+  L ,\In \Ps i,IsCpo(i;r),i \Pne j,i \nPu,j \nPu,Cpo(r),r \On,j \nPu,j \On,IsCpo(j;r),i \nPc r,i \nPu,Rcpo(j;r),R(i),
+  R ,\In \Ps i,IsCpo(i;r),i \nPc r,IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),i \nPu,j \nPu,r \On,j \On,Rcpo(j;r),R(i),
+ FAIL 27->28
+  L ,\In \Ps i,IsCpo(i;r),i \nPc r,IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),i \nPu,j \nPu,r \On,j \On,Rcpo(j;r),R(i),
+  R ,\In \Ps i,IsCpo(i;r),i \nPc r,IsCpo(j;r),i \Pne j,i \nPu,j \nPu,Cpo(r),r \On,j \On,Rcpo(j;r),R(i),
+ FAIL 33->34
+  L ,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,i \nPu,Rcpo(j;r),R(i),
+  R ,i \nPu,\In \Ps i,IsCpo(i;r),IsCpo(j;r),i \Pne j,Rcpo(j;r),R(i),
+fails=17
+
+======== THM 65 ========
+induction key Recursive_Function_Rcpo::65::, IsCpo(i;r), &Fam(r), Rcpo(i;r), ⟺ , IsCpo(i;r), Rcpo(i;r), &Fam(r), nproofs=1
+flat key Recursive_Function_Rcpo::65::, IsCpo(i;r), &Fam(r), Rcpo(i;r), ⟺ , IsCpo(i;r), Rcpo(i;r), &Fam(r), n=20
+--- proof 0
+thm 65 base n=6
+ FAIL 0->1
+  L ,i \Pu,IsCpo(i;r),&Fam(r),Rcpo(i;r),
+  R ,IsCpo(i;r),&Fam(r),i \Pu,Rcpo(i;r),
+fails=1
+thm 65 then n=10 +hyp
+ FAIL 0->1
+  L ,i \nPu,\In \Ps i,IsCpo(i;r),&Fam(r),Rcpo(i;r),
+  R ,\In \Ps i,IsCpo(i;r),&Fam(r),i \nPu,Rcpo(i;r),
+ FAIL 2->3
+  L ,\In \Ps i,IsCpo(i;r),&Fam(r),i \nPu,Cpo(r),r \On,i \On,Rcpo(i;r),
+  R ,\In \Ps i,IsCpo(i;r),i \nPu,Cpo(r),r \On,i \On,&Fam(r),Rcpo(i;r),
+ FAIL 4->5
+  L ,i \nPu,IsCpo(i;r),\In \Ps i,Cpo(r),r \On,i \On,&Fam(r),Rcpo(i;r),
+  R ,i \nPu,Cpo(r),r \On,i \On,\In \Pn i,IsCpo(i;r),&Fam(r),Rcpo(i;r),
+ FAIL 6->7
+  L ,i \nPu,Cpo(r),r \On,i \On,\In \Pn i,IsCpo(i;r),Rcpo(i;r),&Fam(r),
+  R ,\In \Ps i,IsCpo(i;r),i \nPu,Cpo(r),r \On,i \On,Rcpo(i;r),&Fam(r),
+ FAIL 8->9
+  L ,\In \Ps i,IsCpo(i;r),i \nPu,Rcpo(i;r),&Fam(r),
+  R ,i \nPu,\In \Ps i,IsCpo(i;r),Rcpo(i;r),&Fam(r),
+fails=5
+
+======== THM 69 ========
+induction key Recursive_Function_Rcpo::69::, IsCpo(i;r), i \Os, &Tm(r), ⟺ , IsCpo(i;r), Rcpo(i;r), i \Os, &Tm(r), nproofs=1
+flat key Recursive_Function_Rcpo::69::, IsCpo(i;r), i \Os, &Tm(r), ⟺ , IsCpo(i;r), Rcpo(i;r), i \Os, &Tm(r), n=19
+--- proof 0
+thm 69 base n=4
+OK
+thm 69 then n=11 +hyp
+ FAIL 0->1
+  L ,i \nPu,\In \Ps i,IsCpo(i;r),i \Os,&Tm(r),
+  R ,i \nPu,\In \Ps i,IsCpo(i;r),i \Os,Cpo(r),r \On,&Tm(r),
+ FAIL 4->5
+  L ,i \nPu,\In \Ps i,IsCpo(i;r),Cpo(r),i \On,r \On,i \Os,&Tm(r),
+  R ,i \nPu,IsCpo(i;r),\In \Ps i,Cpo(r),r \On,i \On,i \Os,&Tm(r),
+ FAIL 5->6
+  L ,i \nPu,IsCpo(i;r),\In \Ps i,Cpo(r),r \On,i \On,i \Os,&Tm(r),
+  R ,i \nPu,Cpo(r),r \On,i \On,\In \Pn i,IsCpo(i;r),i \Os,&Tm(r),
+ FAIL 7->8
+  L ,i \nPu,Cpo(r),r \On,i \On,\In \Pn i,IsCpo(i;r),Rcpo(i;r),i \Os,&Tm(r),
+  R ,\In \Ps i,IsCpo(i;r),i \nPu,Cpo(r),r \On,i \On,Rcpo(i;r),i \Os,&Tm(r),
+ FAIL 9->10
+  L ,\In \Ps i,IsCpo(i;r),i \nPu,Rcpo(i;r),i \Os,&Tm(r),
+  R ,i \nPu,\In \Ps i,IsCpo(i;r),Rcpo(i;r),i \Os,&Tm(r),
+fails=5
+
+======== THM 70 ========
+induction key undefined 
+flat key Recursive_Function_Rcpo::70::, IsCpo(i;r), R(i), &Tm(r), ⟺ , IsCpo(i;r), Rcpo(i;r), &Tm(r), n=13
+thm 70 flat n=13
+ FAIL 1->2
+  L ,IsCpo(i;r),i \Os,IsCpo(j;r),j \Os,&Tm(r),
+  R ,IsCpo(i;r),i \Os,IsCpo(j;r),Rcpo(j;r),j \Os,&Tm(r),
+ FAIL 7->8
+  L ,IsCpo(j;r),Rcpo(j;r),j \Os,IsCpo(i;r),i \Os,&Tm(r),
+  R ,IsCpo(j;r),Rcpo(j;r),j \Os,IsCpo(i;r),Rcpo(i;r),i \Os,&Tm(r),
+ FAIL 11->12
+  L ,IsCpo(i;r),IsCpo(j;r),Rcpo(j;r),Rcpo(i;r),j \Os,i \Os,&Tm(r),
+  R ,IsCpo(i;r),IsCpo(j;r),Rcpo(i;r),Rcpo(j;r),i \Os,j \Os,&Tm(r),
+fails=3

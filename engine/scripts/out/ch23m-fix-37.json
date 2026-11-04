@@ -1,0 +1,20 @@
+[
+ {
+  "part": "flat",
+  "hop": 1,
+  "mids": [
+   ", \\Bb{m \\Ps j}{,m \\Ps j,}{,}, m \\Ps n, Ins(t;j),"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{,}{,}, m \\Ps n, Ins(t;j),",
+  "B": ",\\Bb{if(m \\Ps j)}{, m \\Ps j,}{,m \\nPs j,}, m \\Ps n, Ins(t;j),"
+ },
+ {
+  "part": "flat",
+  "hop": 5,
+  "mids": [
+   ", \\Bb{m \\Ps j}{,}{,m \\nPs j,}, Ins(t;j), m \\Ps n,"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{, m \\Ps j,}{,m \\nPs j,}, Ins(t;j), m \\Ps n,",
+  "B": ",\\Bb{if(m \\Ps j)}{,}{,}, Ins(t;j), m \\Ps n,"
+ }
+]

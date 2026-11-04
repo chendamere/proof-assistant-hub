@@ -1,0 +1,29 @@
+[
+  {
+    "i": 0,
+    "mids": [
+      ",IsCpo(i;r),i \\Pu,&Fam(r),Rcpo(i;r),"
+    ],
+    "whys": [
+      "recursive-function-rcpo-4-spoirspo",
+      "rules-of-assign-operator-temp-space-38-amimum"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [],
+      "sameMultiset": true,
+      "A": [
+        "i \\Pu",
+        "IsCpo(i;r)",
+        "&Fam(r)",
+        "Rcpo(i;r)"
+      ],
+      "B": [
+        "IsCpo(i;r)",
+        "&Fam(r)",
+        "i \\Pu",
+        "Rcpo(i;r)"
+      ]
+    }
+  }
+]

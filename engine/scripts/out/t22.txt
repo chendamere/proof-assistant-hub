@@ -1,0 +1,5 @@
+,t \nPs j, Ins(t;j), ||| ,t \nPs j, t \nPu, Ins(t;j),
+,t \nPs j, t \nPu, Ins(t;j), ||| ,t \nPs j, Ins(t;j), t \nPu,
+,t \nPs j, Ins(t;j), t \nPu, ||| ,t \nPs j, Ins(t;j), t \Pe j, t \nPu,
+,t \nPs j, Ins(t;j), t \Pe j, t \nPu, ||| ,t \nPs j, Ins(t;j), t \Pe j, j \nPu,
+,t \nPs j, Ins(t;j), t \Pe j, j \nPu, ||| ,t \nPs j, Ins(t;j), j \nPu,

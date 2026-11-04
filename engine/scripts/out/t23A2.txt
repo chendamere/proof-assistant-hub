@@ -1,0 +1,4 @@
+, m \nPs j, t \nPs j, Ins(t;j), m \nPu, m \Ob n_0, n_0 \Op, m \Ps j, n_0 \Ps j, j \Pb n_0, n_0 \Os,
+, m \nPs j, t \nPs j, Ins(t;j), m \nPu, m \Ob n_0, n_0 \Op, m \Ps j, j \Ps n_0, j \Pb n_0, n_0 \Os,
+, m \nPs j, t \nPs j, Ins(t;j), m \nPu, m \Ob n_0, n_0 \Op, m \Ps j, \Or, n_0 \Os,
+, \Or,

@@ -1,0 +1,8 @@
+, m \Ps j, m \Ps n, Ins(t;j),
+, m \Ps j, j \Ps n, Ins(t;j),
+, m \Ps j, n \Ps j, Ins(t;j),
+, m \Ps j, Ins(t;j), n \Ps j,
+, Ins(t;j), m \Ps j, n \Ps j,
+, Ins(t;j), m \Ps j, j \Ps n,
+, Ins(t;j), m \Ps j, m \Ps n,
+, m \Ps j, Ins(t;j), m \Ps n,

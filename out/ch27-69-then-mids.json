@@ -1,0 +1,174 @@
+[
+  {
+    "i": 0,
+    "mids": [
+      ",i \\nPu,\\In \\Ps i,IsCpo(i;r),i \\Os,Cpo(r),&Tm(r),"
+    ],
+    "whys": [
+      "recursive-function-rcpo-67-mrporm",
+      "rules-of-assign-operator-temp-space-0-mnmmm"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [
+        "Cpo(r)",
+        "r\\On"
+      ],
+      "sameMultiset": false,
+      "A": [
+        "i \\nPu",
+        "\\In \\Ps i",
+        "IsCpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "i \\nPu",
+        "\\In \\Ps i",
+        "IsCpo(i;r)",
+        "i \\Os",
+        "Cpo(r)",
+        "r \\On",
+        "&Tm(r)"
+      ]
+    }
+  },
+  {
+    "i": 4,
+    "mids": [
+      ",i \\nPu,IsCpo(i;r),\\In \\Ps i,Cpo(r),i \\On,r \\On,i \\Os,&Tm(r),"
+    ],
+    "whys": [
+      "recursive-function-rcpo-13-spoirn",
+      "swap-next-next"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [],
+      "sameMultiset": true,
+      "A": [
+        "i \\nPu",
+        "\\In \\Ps i",
+        "IsCpo(i;r)",
+        "Cpo(r)",
+        "i \\On",
+        "r \\On",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "i \\nPu",
+        "IsCpo(i;r)",
+        "\\In \\Ps i",
+        "Cpo(r)",
+        "r \\On",
+        "i \\On",
+        "i \\Os",
+        "&Tm(r)"
+      ]
+    }
+  },
+  {
+    "i": 5,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [
+        "\\In\\Psi"
+      ],
+      "onlyB": [
+        "\\In\\Pni"
+      ],
+      "sameMultiset": false,
+      "A": [
+        "i \\nPu",
+        "IsCpo(i;r)",
+        "\\In \\Ps i",
+        "Cpo(r)",
+        "r \\On",
+        "i \\On",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "i \\nPu",
+        "Cpo(r)",
+        "r \\On",
+        "i \\On",
+        "\\In \\Pn i",
+        "IsCpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ]
+    }
+  },
+  {
+    "i": 7,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [
+        "\\In\\Pni"
+      ],
+      "onlyB": [
+        "\\In\\Psi"
+      ],
+      "sameMultiset": false,
+      "A": [
+        "i \\nPu",
+        "Cpo(r)",
+        "r \\On",
+        "i \\On",
+        "\\In \\Pn i",
+        "IsCpo(i;r)",
+        "Rcpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "\\In \\Ps i",
+        "IsCpo(i;r)",
+        "i \\nPu",
+        "Cpo(r)",
+        "r \\On",
+        "i \\On",
+        "Rcpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ]
+    }
+  },
+  {
+    "i": 9,
+    "mids": [
+      ",IsCpo(i;r),\\In \\Ps i,i \\nPu,Rcpo(i;r),i \\Os,&Tm(r),"
+    ],
+    "whys": [
+      "recursive-function-rcpo-4-spoirspo",
+      "next-order-induction-21-nsimn"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [],
+      "sameMultiset": true,
+      "A": [
+        "\\In \\Ps i",
+        "IsCpo(i;r)",
+        "i \\nPu",
+        "Rcpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "i \\nPu",
+        "\\In \\Ps i",
+        "IsCpo(i;r)",
+        "Rcpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ]
+    }
+  }
+]

@@ -1,0 +1,50 @@
+﻿n=49
+OK 0 ,r_10 \nPc r_20,i_1 \Ps i_2,j_1 \Ps j_2,r_1 \Ps r_10,r_2 \Ps r_20,Rcpo(i_1;r_10),Rcpo(j_1;r_10),Rcpo(i_2;r_20),Rcpo(j_2;
+XX 1 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),i_1 \Ps i_2,j_1 \Ps j_2,r_1 \Ps r_10,r_2 \Ps r_20,IsCpo
+XX 2 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 3 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 4 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 5 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 6 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 7 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 8 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 9 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 10 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 11 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 12 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 13 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 14 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 15 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 16 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 17 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 18 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 19 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 20 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 21 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 22 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 23 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 24 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 25 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 26 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 27 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 28 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 29 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 30 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 31 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 32 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 33 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 34 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 35 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 36 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 37 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 38 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 39 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 40 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 41 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 42 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 43 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 44 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 45 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+OK 46 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 47 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),IsCpo(i_2;r_10),IsCpo(j_2;r_10),IsCpo(i_2;r_20),IsCpo(j
+XX 48 ,IsCpo(i_1;r_10),IsCpo(j_1;r_10),IsCpo(i_1;r_20),IsCpo(j_1;r_20),r_10 \nPc r_20,i_1 \Ps i_2,j_1 \Ps j_2,r_1 \Ps r_10,r_2

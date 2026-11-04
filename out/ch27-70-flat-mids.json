@@ -1,0 +1,99 @@
+[
+  {
+    "i": 1,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [],
+      "onlyB": [
+        "Rcpo(j;r)"
+      ],
+      "sameMultiset": false,
+      "A": [
+        "IsCpo(i;r)",
+        "i \\Os",
+        "IsCpo(j;r)",
+        "j \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "IsCpo(i;r)",
+        "i \\Os",
+        "IsCpo(j;r)",
+        "Rcpo(j;r)",
+        "j \\Os",
+        "&Tm(r)"
+      ]
+    }
+  },
+  {
+    "i": 7,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [],
+      "onlyB": [
+        "Rcpo(i;r)"
+      ],
+      "sameMultiset": false,
+      "A": [
+        "IsCpo(j;r)",
+        "Rcpo(j;r)",
+        "j \\Os",
+        "IsCpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "IsCpo(j;r)",
+        "Rcpo(j;r)",
+        "j \\Os",
+        "IsCpo(i;r)",
+        "Rcpo(i;r)",
+        "i \\Os",
+        "&Tm(r)"
+      ]
+    }
+  },
+  {
+    "i": 11,
+    "mids": [
+      ",IsCpo(i;r),IsCpo(j;r),Rcpo(j;r),Rcpo(i;r),i \\Os,j \\Os,&Tm(r),",
+      ",IsCpo(i;r),Rcpo(j;r),IsCpo(j;r),Rcpo(i;r),i \\Os,j \\Os,&Tm(r),",
+      ",Rcpo(j;r),IsCpo(i;r),IsCpo(j;r),Rcpo(i;r),i \\Os,j \\Os,&Tm(r),",
+      ",Rcpo(j;r),IsCpo(i;r),Rcpo(i;r),IsCpo(j;r),i \\Os,j \\Os,&Tm(r),"
+    ],
+    "whys": [
+      "swap-release-release",
+      "recursive-function-rcpo-52-spoircpo",
+      "recursive-function-rcpo-4-spoirspo",
+      "recursive-function-rcpo-53-spoirspo",
+      "recursive-function-rcpo-53-spoirspo"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [],
+      "sameMultiset": true,
+      "A": [
+        "IsCpo(i;r)",
+        "IsCpo(j;r)",
+        "Rcpo(j;r)",
+        "Rcpo(i;r)",
+        "j \\Os",
+        "i \\Os",
+        "&Tm(r)"
+      ],
+      "B": [
+        "IsCpo(i;r)",
+        "IsCpo(j;r)",
+        "Rcpo(i;r)",
+        "Rcpo(j;r)",
+        "i \\Os",
+        "j \\Os",
+        "&Tm(r)"
+      ]
+    }
+  }
+]

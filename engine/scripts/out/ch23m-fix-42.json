@@ -1,0 +1,12 @@
+[
+ {
+  "part": "flat",
+  "hop": 3,
+  "mids": [
+   ", m \\Pe t, Ins(m;j), m \\Pe j, j \\Pe t,",
+   ", m \\Pe t, Ins(m;j), m \\Pe j, m \\Pe t,"
+  ],
+  "A": ",m \\Pe t, Ins(m;j), m \\Pe j, t \\Pe j,",
+  "B": ",m \\Pe t, Ins(m;j), m \\Pe j, t \\Pe m,"
+ }
+]

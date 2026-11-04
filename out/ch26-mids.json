@@ -1,0 +1,34 @@
+{
+  "35:base": [],
+  "35:then": [
+    {
+      "index": 4,
+      "mids": [
+        ",\\In \\Ps i,i \\nPc r,j \\nPc r,\\Bb{ j \\Pu}{,i \\nPu,j \\Pu,Cpo(r),}{,i \\nPu,i \\On,j \\On,Rc(i;j),Cpo(r),},",
+        ",\\In \\Ps i,i \\nPc r,\\Bb{ j \\Pu}{,j \\nPc r,i \\nPu,j \\Pu,Cpo(r),}{,j \\nPc r,i \\nPu,i \\On,j \\On,Rc(i;j),Cpo(r),},"
+      ]
+    },
+    {
+      "index": 12,
+      "mids": [
+        ",\\In \\Ps i,i \\nPc r,\\Bb{ j \\Pu}{,i \\nPu,j \\nPc r,Cpo(r),Rc(i;j),}{,i \\nPu,j \\nPc r,i \\On,j \\On,Rc(i;j),Cpo(r),},",
+        ",\\In \\Ps i,\\Bb{ j \\Pu}{,i \\nPc r,i \\nPu,j \\nPc r,Cpo(r),Rc(i;j),}{,i \\nPc r,i \\nPu,j \\nPc r,i \\On,j \\On,Rc(i;j),Cpo(r),},",
+        ",\\Bb{ j \\Pu}{,\\In \\Ps i,i \\nPc r,i \\nPu,j \\nPc r,Cpo(r),Rc(i;j),}{,\\In \\Ps i,i \\nPc r,i \\nPu,j \\nPc r,i \\On,j \\On,Rc(i;j),Cpo(r),},"
+      ]
+    },
+    {
+      "index": 18,
+      "mids": [
+        ",\\In \\Ps i,\\Bb{ j \\Pu}{,i \\nPc r,j \\nPc r,i \\nPu,Cpo(r),Rc(i;j),}{,i \\nPc r,i \\nPs r,j \\nPc r,j \\nPu,i \\nPu,i \\On,j \\On,Cpo(r),Rc(i;j),},"
+      ]
+    },
+    {
+      "index": 34,
+      "mids": [
+        ",\\In \\Ps i,i \\nPc r,\\Bb{ j \\Pu}{,j \\nPc r,i \\nPu,Cpo(r),Rc(i;j),}{,j \\nPc r,i \\nPu,Cpo(r),Rc(i;j),},",
+        ",\\In \\Ps i,i \\nPc r,j \\nPc r,\\Bb{ j \\Pu}{,i \\nPu,Cpo(r),Rc(i;j),}{,i \\nPu,Cpo(r),Rc(i;j),},",
+        ",\\In \\Ps i,i \\nPc r,j \\nPc r,i \\nPu,\\Bb{ j \\Pu}{,Cpo(r),Rc(i;j),}{,Cpo(r),Rc(i;j),},"
+      ]
+    }
+  ]
+}

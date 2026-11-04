@@ -1,0 +1,4 @@
+, t \nPs j, m \nPs j, Ins(t;j), ||| , t \nPs j, m \nPs j, Ins(t;j), m \nPs j,
+, t \nPs j, k \nPs j, Ins(t;j), ||| , t \nPs j, k \nPs j, Ins(t;j), k \nPs j,
+, t \nPs n, m \nPs n, Ins(t;n), ||| , t \nPs n, m \nPs n, Ins(t;n), m \nPs n,
+, t \nPs n, j \nPs n, Ins(t;n), ||| , t \nPs n, j \nPs n, Ins(t;n), j \nPs n,

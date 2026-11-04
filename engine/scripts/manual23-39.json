@@ -1,0 +1,39 @@
+{
+ ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_0, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,=>,Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,": [
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, m \\Ps j_0, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\Ps j_0, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc m, j \\Oc j_0, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc m, j \\Oc j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,"
+ ],
+ ",Ins(t;j), j \\Oc j_0, j \\Oc m, m \\On, m \\On, m \\Os, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,=>,Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,": [
+  ",Ins(t;j), j \\Oc j_0, j \\Oc m, m \\On, m \\Os, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,",
+  ",Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Os, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,"
+ ],
+ ",j \\Oc m, m \\On, Ins(t;j), m \\Ps k, m \\Os,=>,j \\Oc m, m \\Ps j, m \\On, Ins(t;j), m \\Ps k, m \\Os,": [
+  ",j \\Oc m, j \\Ps m, m \\On, Ins(t;j), m \\Ps k, m \\Os,"
+ ],
+ ",j \\Oc m, m \\Ps j, Ins(t;j), m \\On, m \\On, m \\Ps k, m \\Os,=>,j \\Oc m, Ins(t;j), m \\On, m \\On, m \\Ps k, m \\Os,": [
+  ",j \\Oc m, j \\Ps m, Ins(t;j), m \\On, m \\On, m \\Ps k, m \\Os,"
+ ],
+ ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, j_1 \\On, m \\On, m \\Ps j_1, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,=>,Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,": [
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, j_1 \\On, m \\Ps j_1, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc m, j \\Oc j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc m, j \\Oc j_0, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\Ps j_0, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, m \\Ps j_0, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_0, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, m \\Ps j_0, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\Ps j_0, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc m, j \\Oc j_0, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  ", Ins(t;j), j \\Oc m, j \\Oc j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,"
+ ]
+}

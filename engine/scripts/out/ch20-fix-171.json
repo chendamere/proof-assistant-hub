@@ -1,0 +1,130 @@
+[
+ {
+  "part": "base",
+  "hop": 4,
+  "mids": [
+   ", i \\Pnm j, i \\nPu, j \\Pnm k, k \\Pu, i \\Pnm k,",
+   ", i \\Pnm j, i \\nPu, k \\Pu, j \\Pnm k, i \\Pnm k,",
+   ", i \\Pnm j, k \\Pu, j \\Pnm k, i \\Pnm k,"
+  ],
+  "A": ",i \\Pnm j, j \\Pnm k, i \\nPu, k \\Pu, i \\Pnm k,",
+  "B": ",k \\Pu, i \\Pnm j, j \\Pnm k, i \\Pnm k,"
+ },
+ {
+  "part": "then",
+  "hop": 0,
+  "mids": [
+   ", k \\nPu, \\In \\Ps k, i \\Pnm j, i \\nPu, j \\Pnm k,"
+  ],
+  "A": ",k \\nPu, \\In \\Ps k, i \\Pnm j, j \\Pnm k,",
+  "B": ",k \\nPu, \\In \\Ps k, i \\Pnm j, i \\nPu, j \\Pnm k, j \\nPu,"
+ },
+ {
+  "part": "then",
+  "hop": 1,
+  "mids": [
+   ", \\In \\Ps k, k \\nPu, i \\Pnm j, i \\nPu, j \\Pnm k, j \\nPu,",
+   ", \\In \\Ps k, i \\Pnm j, k \\nPu, i \\nPu, j \\Pnm k, j \\nPu,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, k \\nPu, j \\Pnm k, j \\nPu,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, j \\Pnm k, k \\nPu, j \\nPu,"
+  ],
+  "A": ",k \\nPu, \\In \\Ps k, i \\Pnm j, i \\nPu, j \\Pnm k, j \\nPu,",
+  "B": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu,"
+ },
+ {
+  "part": "then",
+  "hop": 2,
+  "mids": null,
+  "A": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu,",
+  "B": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, i \\Op, k \\On, k \\Op, j \\On, j \\Op,"
+ },
+ {
+  "part": "then",
+  "hop": 3,
+  "mids": [
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, i \\Op, k \\Op, j \\On, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, i \\Op, j \\On, k \\Op, j \\Op,"
+  ],
+  "A": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, i \\Op, k \\On, k \\Op, j \\On, j \\Op,",
+  "B": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,"
+ },
+ {
+  "part": "then",
+  "hop": 4,
+  "mids": [
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, j \\Pnm k, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, i \\Pnm j, j \\Pnm k, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, i \\Pnm j, k \\nPu, j \\Pnm k, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, i \\Pnm j, j \\Pnm k, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, i \\Pnm j, j \\nPu, j \\Pnm k, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\Pnm j, j \\Pnm k, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\Pnm j, i \\On, j \\Pnm k, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, i \\Pnm j, j \\Pnm k, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, i \\Pnm j, k \\On, j \\Pnm k, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, i \\Pnm j, j \\Pnm k, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, i \\Pnm j, j \\On, j \\Pnm k, i \\Op, k \\Op, j \\Op,"
+  ],
+  "A": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+  "B": ",\\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm j, j \\Pnm k, i \\Op, k \\Op, j \\Op,"
+ },
+ {
+  "part": "then",
+  "hop": 5,
+  "mids": null,
+  "A": ",\\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm j, j \\Pnm k, i \\Op, k \\Op, j \\Op,",
+  "B": ",i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, \\In \\Pn k, i \\Pnm j, j \\Pnm k, i \\Op, k \\Op, j \\Op,"
+ },
+ {
+  "part": "then",
+  "hop": 7,
+  "mids": null,
+  "A": ",i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, \\In \\Pn k, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+  "B": ",\\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,"
+ },
+ {
+  "part": "then",
+  "hop": 8,
+  "mids": [
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, i \\Pnm j, j \\On, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, i \\Pnm j, k \\On, j \\On, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\Pnm j, i \\On, k \\On, j \\On, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, k \\nPu, i \\Pnm j, j \\nPu, i \\On, k \\On, j \\On, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\nPu, i \\Pnm j, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\Pnm k, j \\On, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, k \\nPu, j \\nPu, i \\On, j \\Pnm k, k \\On, j \\On, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, k \\nPu, j \\nPu, j \\Pnm k, i \\On, k \\On, j \\On, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, k \\nPu, j \\Pnm k, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, i \\nPu, j \\Pnm k, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, i \\Pnm k, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, i \\Pnm k, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\Pnm k, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, k \\nPu, i \\Pnm k, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\nPu, i \\Pnm k, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,"
+  ],
+  "A": ",\\In \\Ps k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\Op, k \\Op, j \\Op,",
+  "B": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,"
+ },
+ {
+  "part": "then",
+  "hop": 9,
+  "mids": null,
+  "A": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\nPu, k \\nPu, j \\nPu, i \\On, k \\On, j \\On, i \\Op, k \\Op, j \\Op,",
+  "B": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\nPu, k \\nPu, j \\nPu,"
+ },
+ {
+  "part": "then",
+  "hop": 10,
+  "mids": [
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k, k \\nPu, j \\nPu,",
+   ", \\In \\Ps k, i \\Pnm j, j \\Pnm k, k \\nPu, i \\Pnm k, j \\nPu,",
+   ", \\In \\Ps k, i \\Pnm j, k \\nPu, j \\Pnm k, i \\Pnm k, j \\nPu,",
+   ", \\In \\Ps k, k \\nPu, i \\Pnm j, j \\Pnm k, i \\Pnm k, j \\nPu,",
+   ", k \\nPu, \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k, j \\nPu,",
+   ", k \\nPu, \\In \\Ps k, i \\Pnm j, j \\Pnm k, j \\nPu, i \\Pnm k,"
+  ],
+  "A": ",\\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k, i \\nPu, k \\nPu, j \\nPu,",
+  "B": ",k \\nPu, \\In \\Ps k, i \\Pnm j, j \\Pnm k, i \\Pnm k,"
+ }
+]

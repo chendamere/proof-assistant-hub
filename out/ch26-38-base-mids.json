@@ -1,0 +1,277 @@
+[
+  {
+    "i": 30,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\nPc r_2,r_1 \\Oc n_1,n_1 \\On,n_1 \\Pu,n_1 \\Os,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_2 \\Pu,n_2 \\Os,"
+    ],
+    "whys": [
+      "function-cpo-25-mncnpor",
+      "derived"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [],
+      "sameMultiset": true,
+      "lenA": 16,
+      "lenB": 16
+    }
+  },
+  {
+    "i": 36,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [],
+      "onlyB": [
+        "n_1\\Pen_2"
+      ],
+      "sameMultiset": false,
+      "lenA": 17,
+      "lenB": 18
+    }
+  },
+  {
+    "i": 40,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,n_1 \\nPc r_2,n_1 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,n_2 \\Pu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "rules-of-node-connectivity-194-incjins",
+      "derived"
+    ],
+    "cls": {
+      "onlyA": [
+        "n_1\\nPcr_2",
+        "n_1\\nPsr_2"
+      ],
+      "onlyB": [
+        "r_1\\nPcr_2"
+      ],
+      "sameMultiset": false,
+      "lenA": 19,
+      "lenB": 18
+    }
+  },
+  {
+    "i": 41,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [
+        "n_1\\Pu",
+        "n_2\\Pu"
+      ],
+      "onlyB": [
+        "r_1\\Pu",
+        "r_2\\Pu"
+      ],
+      "sameMultiset": false,
+      "lenA": 18,
+      "lenB": 18
+    }
+  },
+  {
+    "i": 42,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,r_2 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,",
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,r_1 \\nPs r_2,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,r_2 \\Pu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "rules-of-node-connectivity-76-incjmu",
+      "rules-of-node-connectivity-194-incjins",
+      "derived"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [
+        "r_1\\nPsr_2"
+      ],
+      "sameMultiset": false,
+      "lenA": 18,
+      "lenB": 19
+    }
+  },
+  {
+    "i": 44,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_1 \\nPc r_2,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\On,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "rules-of-node-connectivity-194-incjins",
+      "rules-of-node-connectivity-76-incjmu"
+    ],
+    "cls": {
+      "onlyA": [
+        "r_1\\nPsr_2"
+      ],
+      "onlyB": [],
+      "sameMultiset": false,
+      "lenA": 19,
+      "lenB": 18
+    }
+  },
+  {
+    "i": 45,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\nPu,r_1 \\Oc n_1,n_1 \\On,Cpo(r_2),r_2 \\Oc n_2,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "thm-Cpo-property",
+      "thm-Cpo-property"
+    ],
+    "cls": {
+      "onlyA": [],
+      "onlyB": [
+        "r_1\\nPu",
+        "r_2\\nPu"
+      ],
+      "sameMultiset": false,
+      "lenA": 18,
+      "lenB": 20
+    }
+  },
+  {
+    "i": 46,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [
+        "r_1\\nPu",
+        "r_2\\nPu"
+      ],
+      "onlyB": [
+        "n_1\\nPu",
+        "n_2\\nPu"
+      ],
+      "sameMultiset": false,
+      "lenA": 20,
+      "lenB": 20
+    }
+  },
+  {
+    "i": 51,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\nPc r_2,n_1 \\nPs r_2,Cpo(r_2),r_2 \\Oc n_2,n_1 \\nPu,n_2 \\nPu,n_1 \\On,n_2 \\On,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "theorems-of-node-null-comparison-37-inumnm",
+      "recursive-function-rc-5-inujnu"
+    ],
+    "cls": {
+      "onlyA": [
+        "n_1\\On",
+        "n_2\\On"
+      ],
+      "onlyB": [],
+      "sameMultiset": false,
+      "lenA": 21,
+      "lenB": 19
+    }
+  },
+  {
+    "i": 54,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,Cpo(r_1),r_1 \\Oc n_1,n_1 \\nPc r_2,n_1 \\nPu,Cpo(r_2),r_2 \\Oc n_2,n_2 \\nPu,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "rules-of-node-connectivity-194-incjins",
+      "derived"
+    ],
+    "cls": {
+      "onlyA": [
+        "n_1\\nPcr_2",
+        "n_1\\nPsr_2"
+      ],
+      "onlyB": [
+        "r_1\\nPcr_2"
+      ],
+      "sameMultiset": false,
+      "lenA": 19,
+      "lenB": 18
+    }
+  },
+  {
+    "i": 55,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [
+        "n_1\\nPu",
+        "n_2\\nPu"
+      ],
+      "onlyB": [
+        "r_1\\nPu",
+        "r_2\\nPu"
+      ],
+      "sameMultiset": false,
+      "lenA": 18,
+      "lenB": 18
+    }
+  },
+  {
+    "i": 56,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Ps r_10,r_2 \\Ps r_20,r_10 \\Pu,r_20 \\Pu,r_1 \\Pu,r_2 \\Pu,r_1 \\nPc r_2,Cpo(r_1),r_1 \\Oc n_1,Cpo(r_2),r_2 \\nPu,r_2 \\Oc n_2,Rc(n_1;n_2),n_1 \\Pe n_2,n_1 \\Os,n_2 \\Os,"
+    ],
+    "whys": [
+      "thm-Cpo-property",
+      "thm-Cpo-property"
+    ],
+    "cls": {
+      "onlyA": [
+        "r_1\\nPu",
+        "r_2\\nPu"
+      ],
+      "onlyB": [],
+      "sameMultiset": false,
+      "lenA": 18,
+      "lenB": 16
+    }
+  },
+  {
+    "i": 60,
+    "mids": [
+      ",r_1 \\Pne r_2,r_1 \\Pu,r_10 \\Pu,r_1 \\Pc r_10,r_2 \\Pu,r_20 \\Pu,r_2 \\Ps r_20,r_1 \\nPc r_2,Cpo(r_1),Cpo(r_2),r_1 \\Pne r_2,"
+    ],
+    "whys": [
+      "rules-of-node-connectivity-196-iujui",
+      "rules-of-node-connectivity-196-iujui"
+    ],
+    "cls": {
+      "onlyA": [
+        "r_1\\Psr_10",
+        "r_2\\Psr_20"
+      ],
+      "onlyB": [
+        "r_1\\Pcr_10",
+        "r_2\\Pcr_20"
+      ],
+      "sameMultiset": false,
+      "lenA": 11,
+      "lenB": 11
+    }
+  },
+  {
+    "i": 64,
+    "mids": [],
+    "whys": [],
+    "unsolved": true,
+    "cls": {
+      "onlyA": [
+        "Cpo(r_1)",
+        "Cpo(r_2)"
+      ],
+      "onlyB": [
+        "Cpo(r_10)",
+        "Cpo(r_20)"
+      ],
+      "sameMultiset": false,
+      "lenA": 10,
+      "lenB": 10
+    }
+  }
+]

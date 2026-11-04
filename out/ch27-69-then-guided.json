@@ -1,0 +1,29 @@
+[
+  {
+    "i": 0,
+    "mids": [
+      ",i \\nPu,\\In \\Ps i,IsCpo(i;r),i \\Os,Cpo(r),&Tm(r),"
+    ]
+  },
+  {
+    "i": 4,
+    "mids": [
+      ",i \\nPu,IsCpo(i;r),\\In \\Ps i,Cpo(r),i \\On,r \\On,i \\Os,&Tm(r),"
+    ]
+  },
+  {
+    "i": 5,
+    "mids": [],
+    "unsolved": true
+  },
+  {
+    "i": 7,
+    "mids": [],
+    "unsolved": true
+  },
+  {
+    "i": 9,
+    "mids": [],
+    "unsolved": true
+  }
+]

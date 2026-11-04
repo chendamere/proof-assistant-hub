@@ -1,0 +1,16 @@
+[
+ {
+  "part": "flat",
+  "hop": 4,
+  "mids": null,
+  "A": ",\\Bb{if(i \\Pc j)}{, j \\Pu, Ins(t;j), i \\Pc j,}{, j \\Pu, i \\nPc j, Ins(t;j), i \\Pc j,},",
+  "B": ",\\Bb{if(i \\Pc j)}{, j \\Pu, Ins(t;j), i \\Pc j,}{, j \\Pu, i \\nPc j, Ins(t;j), i \\nPc j, i \\Pc j,},"
+ },
+ {
+  "part": "flat",
+  "hop": 6,
+  "mids": null,
+  "A": ",\\Bb{if(i \\Pc j)}{, j \\Pu, Ins(t;j), i \\Pc j,}{, j \\Pu, i \\nPc j, Ins(t;j), \\Or,},",
+  "B": ",\\Bb{if(i \\Pc j)}{, j \\Pu, Ins(t;j), i \\Pc j,}{, \\Or,},"
+ }
+]

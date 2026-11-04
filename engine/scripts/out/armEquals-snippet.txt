@@ -1,0 +1,5 @@
+function armEquals(arm: string, expr: string): boolean {
+  const canon = (s: string) =>
+    normItems(s).replace(/\\Ps\\In/g, '\\In\\Ps');
+  return canon(arm) === canon(expr);
+}

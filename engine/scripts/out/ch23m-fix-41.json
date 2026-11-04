@@ -1,0 +1,47 @@
+[
+ {
+  "part": "flat",
+  "hop": 0,
+  "mids": [
+   ", \\Bb{m \\Ps j}{,m \\Ps j,}{,}, m \\nPu, Ins(t;j),"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{,}{,}, m \\nPu, Ins(t;j),",
+  "B": ",\\Bb{if(m \\Ps j)}{, m \\Ps j,}{,m \\nPs j,}, m \\nPu, Ins(t;j),"
+ },
+ {
+  "part": "flat",
+  "hop": 2,
+  "mids": [
+   ",\\Bb{m \\Ps j}{,m \\Ps j,m \\nPu,Ins(t;j),}{, m \\nPs j, m \\nPu, m \\nPu, Ins(t;j),},"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{, m \\Ps j, m \\nPu, Ins(t;j),}{,m \\nPs j, m \\nPu, Ins(t;j),},",
+  "B": ",\\Bb{if(m \\Ps j)}{, m \\Ps j, m \\nPu, Ins(t;j),}{,m \\nPs j, m \\nPu, Ins(t;j), m \\nPu,},"
+ },
+ {
+  "part": "flat",
+  "hop": 4,
+  "mids": [
+   ",\\Bb{m \\Ps j}{, m \\nPu, m \\Ps j, Ins(t;j), j \\nPu,}{,m \\nPs j,m \\nPu,Ins(t;j),m \\nPu,},"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{, m \\Ps j, m \\nPu, Ins(t;j), j \\nPu,}{,m \\nPs j, m \\nPu, Ins(t;j), m \\nPu,},",
+  "B": ",\\Bb{if(m \\Ps j)}{, m \\nPu, Ins(t;j), m \\Ps j, j \\nPu,}{,m \\nPs j, m \\nPu, Ins(t;j), m \\nPu,},"
+ },
+ {
+  "part": "flat",
+  "hop": 6,
+  "mids": [
+   ",\\Bb{m \\Ps j}{, m \\nPu, m \\Ps j, Ins(t;j), m \\nPu,}{,m \\nPs j,m \\nPu,Ins(t;j),m \\nPu,},"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{, m \\nPu, Ins(t;j), m \\Ps j, m \\nPu,}{,m \\nPs j, m \\nPu, Ins(t;j), m \\nPu,},",
+  "B": ",\\Bb{if(m \\Ps j)}{, m \\Ps j, m \\nPu, Ins(t;j), m \\nPu,}{,m \\nPs j, m \\nPu, Ins(t;j), m \\nPu,},"
+ },
+ {
+  "part": "flat",
+  "hop": 8,
+  "mids": [
+   ", \\Bb{m \\Ps j}{,}{,m \\nPs j,}, m \\nPu, Ins(t;j), m \\nPu,"
+  ],
+  "A": ",\\Bb{if(m \\Ps j)}{, m \\Ps j,}{,m \\nPs j,}, m \\nPu, Ins(t;j), m \\nPu,",
+  "B": ",\\Bb{if(m \\Ps j)}{,}{,}, m \\nPu, Ins(t;j), m \\nPu,"
+ }
+]

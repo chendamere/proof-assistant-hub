@@ -1,0 +1,17 @@
+[
+  ",i \\Pu, IsCpo(i;r), IsCpo(j;r), i \\Pne j, Rcpo(i;r), R(j),",
+  ",IsCpo(i;r),i \\Pu,IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pu,i \\Pne j,Rcpo(i;r),R(j),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,i \\Pu,Rcpo(i;r),R(j),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,i \\Pu,R(j),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,j \\Pu,R(j),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,j \\Pu,",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,i \\Pu,",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,i \\Pu,R(i),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,j \\Pu,R(i),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,j \\Pu,Rcpo(j;r),R(i),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pne j,i \\Pu,Rcpo(j;r),R(i),",
+  ",IsCpo(i;r),IsCpo(j;r),i \\Pu,i \\Pne j,Rcpo(j;r),R(i),",
+  ",IsCpo(i;r),i \\Pu,IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",i \\Pu,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),"
+]

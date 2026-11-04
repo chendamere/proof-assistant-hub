@@ -1,0 +1,59 @@
+[
+ {
+  "part": "flat",
+  "hop": 5,
+  "mids": [
+   ", i \\nPc j, j \\nPu, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, j \\Pc j_0, R(i_0), R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, i \\Oc i_0, j \\nPu, j \\Oc j_0, j \\Ps j_0, j \\Pc j_0, R(i_0), R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\nPu, j \\Ps j_0, j \\Pc j_0, R(i_0), R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, j \\nPu, j \\Pc j_0, R(i_0), R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, j \\nPu, R(i_0), j \\Pc j_0, R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+  ],
+  "A": ",j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, j \\Pc j_0, R(i_0), R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+  "B": ",i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, R(i_0), j \\nPu, j \\Pc j_0, R(j_0), Ins(t;j), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 7,
+  "mids": [
+   ", i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, j \\nPu, R(i_0), j \\Pc j_0, Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\nPu, j \\Ps j_0, R(i_0), j \\Pc j_0, Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, i \\Oc i_0, j \\nPu, j \\Oc j_0, j \\Ps j_0, R(i_0), j \\Pc j_0, Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", i \\nPc j, j \\nPu, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, R(i_0), j \\Pc j_0, Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, R(i_0), j \\Pc j_0, Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, j \\Pc j_0, R(i_0), Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, R(i_0), Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+  ],
+  "A": ",i \\nPc j, i \\Oc i_0, j \\Oc j_0, j \\Ps j_0, R(i_0), j \\nPu, j \\Pc j_0, Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+  "B": ",j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, R(i_0), Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 9,
+  "mids": [
+   ", j \\nPu, i \\Oc i_0, i \\nPc j, i \\Ps i_0, j \\Oc j_0, R(i_0), Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+  ],
+  "A": ",j \\nPu, i \\nPc j, i \\Oc i_0, i \\Ps i_0, j \\Oc j_0, R(i_0), Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+  "B": ",j \\nPu, i \\Oc i_0, i \\Ps i_0, i \\nPc j, j \\Oc j_0, R(i_0), Ins(t;j), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 13,
+  "mids": [
+   ", j \\nPu, i \\Oc i_0, i \\Ps i_0, i_0 \\nPc j, j \\Oc j_0, Ins(t;j), R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", j \\nPu, i \\Oc i_0, i \\Ps i_0, i \\nPc j, j \\Oc j_0, Ins(t;j), R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+   ", j \\nPu, i \\Oc i_0, i \\nPc j, j \\Oc j_0, Ins(t;j), R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+  ],
+  "A": ",j \\nPu, i \\Oc i_0, i \\Ps i_0, j \\Oc j_0, i_0 \\nPc j, Ins(t;j), R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+  "B": ",j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, Ins(t;j), R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 14,
+  "mids": [
+   ", j \\nPu, i \\nPc j, i \\Oc i_0, Ins(t;j), j \\Oc j_0, R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+  ],
+  "A": ",j \\nPu, i \\nPc j, i \\Oc i_0, j \\Oc j_0, Ins(t;j), R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,",
+  "B": ",j \\nPu, i \\nPc j, Ins(t;j), i \\Oc i_0, j \\Oc j_0, R(i_0), R(j_0), i_0 \\nPs j_0, i_0 \\Os, j_0 \\Os,"
+ }
+]

@@ -1,0 +1,4 @@
+, j \nPn m, m \Op, Ins(t;j), ||| , m \Op, j \nPs m, Ins(t;j),
+, m \Op, j \nPs m, Ins(t;j), ||| , m \Op, m \nPs j, Ins(t;j),
+, m \Op, m \nPs j, m \On, Ins(t;j), m \Op, ||| , m \Op, j \nPs m, m \On, Ins(t;j), m \Op,
+, m \Op, j \nPs m, m \On, Ins(t;j), m \Op, ||| , j \nPn m, m \Op, m \On, Ins(t;j), m \Op,

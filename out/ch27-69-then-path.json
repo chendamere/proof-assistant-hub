@@ -1,0 +1,16 @@
+[
+  ",i \\nPu, \\In \\Ps i, IsCpo(i;r), i \\Os, &Tm(r),",
+  ",i \\nPu,\\In \\Ps i,IsCpo(i;r),i \\On,i \\Os,&Tm(r),",
+  ",i \\nPu,\\In \\Ps i,i \\On,IsCpo(i;r),i \\Os,&Tm(r),",
+  ",i \\nPu,i \\On,\\In \\Pn i,IsCpo(i;r),i \\Os,&Tm(r),",
+  ",i \\On,i \\nPu,\\In \\Pn i,IsCpo(i;r),i \\Os,&Tm(r),",
+  ",i \\On,i \\nPu,\\In \\Pn i,IsCpo(i;r),Rcpo(i;r),i \\Os,&Tm(r),",
+  ",i \\On,\\In \\Pn i,i \\nPu,IsCpo(i;r),Rcpo(i;r),i \\Os,&Tm(r),",
+  ",\\In \\Ps i,i \\On,i \\nPu,IsCpo(i;r),Rcpo(i;r),i \\Os,&Tm(r),",
+  ",\\In \\Ps i,i \\On,i \\nPu,IsCpo(i;r),i \\Os,Rcpo(i;r),&Tm(r),",
+  ",\\In \\Ps i,i \\nPu,i \\On,IsCpo(i;r),i \\Os,Rcpo(i;r),&Tm(r),",
+  ",\\In \\Ps i,i \\nPu,IsCpo(i;r),i \\On,i \\Os,Rcpo(i;r),&Tm(r),",
+  ",\\In \\Ps i,i \\nPu,IsCpo(i;r),i \\Os,Rcpo(i;r),&Tm(r),",
+  ",\\In \\Ps i,i \\nPu,IsCpo(i;r),Rcpo(i;r),i \\Os,&Tm(r),",
+  ",i \\nPu,\\In \\Ps i,IsCpo(i;r),Rcpo(i;r),i \\Os,&Tm(r),"
+]

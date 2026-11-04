@@ -1,0 +1,69 @@
+[
+ {
+  "part": "flat",
+  "hop": 3,
+  "mids": [
+   ",j \\Oc m, j \\Ps m, m \\On, Ins(t;j), m \\Ps k, m \\Os,"
+  ],
+  "A": ",j \\Oc m, m \\On, Ins(t;j), m \\Ps k, m \\Os,",
+  "B": ",j \\Oc m, m \\Ps j, m \\On, Ins(t;j), m \\Ps k, m \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 5,
+  "mids": [
+   ",j \\Oc m, j \\Ps m, Ins(t;j), m \\On, m \\On, m \\Ps k, m \\Os,"
+  ],
+  "A": ",j \\Oc m, m \\Ps j, Ins(t;j), m \\On, m \\On, m \\Ps k, m \\Os,",
+  "B": ",j \\Oc m, Ins(t;j), m \\On, m \\On, m \\Ps k, m \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 21,
+  "mids": [
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, m \\Ps j_0, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\Ps j_0, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc m, j \\Oc j_0, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc m, j \\Oc j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,"
+  ],
+  "A": ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_0, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  "B": ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, m \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 25,
+  "mids": [
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, j_1 \\On, m \\Ps j_1, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc m, j \\Oc j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc m, j \\Oc j_0, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\Ps j_0, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, m \\Ps j_0, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, m \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_0 \\Ps j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, m \\Ps j_0, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, m \\Ps j_0, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, m \\Ps j_0, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\Ps j_0, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc m, j \\Oc j_0, m \\Ps j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+   ", Ins(t;j), j \\Oc m, j \\Oc j_0, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,"
+  ],
+  "A": ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_0 \\Ps j_1, j_1 \\On, m \\On, m \\Ps j_1, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,",
+  "B": ",Ins(t;j), j \\Oc j_0, j \\Oc m, j_0 \\On, m \\On, j_0 \\Oc j_1, j_1 \\On, m \\On, j_1 \\Ps k, m \\Os, j_1 \\Os, j_0 \\Os,"
+ },
+ {
+  "part": "flat",
+  "hop": 27,
+  "mids": [
+   ",Ins(t;j), j \\Oc j_0, j \\Oc m, m \\On, m \\Os, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,",
+   ",Ins(t;j), j \\Oc j_0, j \\Oc m, m \\Os, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,"
+  ],
+  "A": ",Ins(t;j), j \\Oc j_0, j \\Oc m, m \\On, m \\On, m \\Os, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,",
+  "B": ",Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\Oc j_1, j_1 \\On, j_1 \\Ps k, j_1 \\Os, j_0 \\Os,"
+ }
+]

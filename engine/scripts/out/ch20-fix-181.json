@@ -1,0 +1,17 @@
+[
+ {
+  "part": "flat",
+  "hop": 16,
+  "mids": [
+   ",\\Bb{i \\Pu}{, i \\Pne k, i \\Pu, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+   ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{,}{,}, i \\Pu, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+   ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{, i \\Pu,}{, i \\Pu,}, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+   ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{, i \\Pu, k \\Pu,}{, i \\Pu, k \\Pu,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+   ",\\Bb{i \\Pu}{, i \\Pne k, \\Bb{i \\Pnm k}{, i \\Pu, k \\Pu,}{, i \\Pu, k \\Pu, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+   ",\\Bb{i \\Pu}{, i \\Pne k, i \\Pu, \\Bb{i \\Pnm k}{, k \\Pu,}{, k \\Pu, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+   ",\\Bb{i \\Pu}{, i \\Pu, i \\Pne k, \\Bb{i \\Pnm k}{, k \\Pu,}{, k \\Pu, i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},"
+  ],
+  "A": ",\\Bb{i \\Pu}{, i \\Pu, i \\Pne k, k \\Pu,}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},",
+  "B": ",\\Bb{i \\Pu}{, i \\Pu, i \\Pne k, k \\Pu, \\Bb{i \\Pnm k}{,}{,i \\Pne k,},}{,k \\Pu,i \\nPu,i \\Pnm k,\\Bb{i \\Pnm k}{,}{,i \\Pne k,},},"
+ }
+]

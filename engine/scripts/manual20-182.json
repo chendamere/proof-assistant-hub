@@ -1,0 +1,22 @@
+{
+ ",k \\nPu, i \\nPu, k \\On, i \\On, \\In \\Pn k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\Op, i \\Op, => ,\\In \\Ps k, k \\nPu, i \\nPu, k \\On, i \\On, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\Op, i \\Op,": [
+  ",k \\nPu, i \\nPu, k \\On, \\In \\Pn k, i \\On, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\Op, i \\Op,",
+  ",k \\nPu, i \\nPu, \\In \\Ps k, k \\On, i \\On, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\Op, i \\Op,",
+  ",k \\nPu, \\In \\Ps k, i \\nPu, k \\On, i \\On, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\Op, i \\Op,"
+ ],
+ ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu, k \\On, i \\On,}{, k \\nPu, i \\nPu, k \\On, i \\On, i \\Pne k,}, k \\Op, i \\Op, => ,\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k,}, k \\nPu, i \\nPu, k \\On, i \\On, k \\Op, i \\Op,": [
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu, k \\On, i \\On,}{, k \\nPu, i \\nPu, k \\On, i \\Pne k, i \\On,}, k \\Op, i \\Op,",
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu, k \\On, i \\On,}{, k \\nPu, i \\nPu, i \\Pne k, k \\On, i \\On,}, k \\Op, i \\Op,",
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu, k \\On, i \\On,}{, k \\nPu, i \\Pne k, i \\nPu, k \\On, i \\On,}, k \\Op, i \\Op,",
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu, k \\On, i \\On,}{, i \\Pne k, k \\nPu, i \\nPu, k \\On, i \\On,}, k \\Op, i \\Op,"
+ ],
+ ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\nPu, i \\nPu, => ,\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, k \\nPu, i \\nPu, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, },": [
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu,}{, i \\Pne k, k \\nPu, i \\nPu,},",
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu,}{, k \\nPu, i \\Pne k, i \\nPu,},",
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{, k \\nPu, i \\nPu,}{, k \\nPu, i \\nPu, i \\Pne k,},"
+ ],
+ ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\nPu, i \\nPu, k \\On, i \\On, k \\Op, i \\Op, => ,\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\nPu, i \\nPu,": [
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\nPu, i \\nPu, k \\On, k \\Op, i \\On, i \\Op,",
+  ",\\In \\Ps k, i \\Pnm k, i \\nPu, i \\On, \\Bb{if(i \\Pnm k)}{,}{, i \\Pne k, }, k \\nPu, i \\nPu, i \\On, i \\Op,"
+ ]
+}

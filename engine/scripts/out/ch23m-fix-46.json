@@ -1,0 +1,15 @@
+[
+ {
+  "part": "flat",
+  "hop": 4,
+  "mids": [
+   ",j \\nPe m, m \\nPs j, Ins(t;j), j \\Oc j_0, j_0 \\On, \\Bb{}{, j_0 \\Pe m, j_0 \\Os,}{, j_0 \\nPe m, j_0 \\Os,},",
+   ",j \\nPe m, m \\nPs j, Ins(t;j), j \\Oc j_0, \\Bb{}{, j_0 \\On, j_0 \\Pe m, j_0 \\Os,}{, j_0 \\On, j_0 \\nPe m, j_0 \\Os,},",
+   ",j \\nPe m, m \\nPs j, Ins(t;j), \\Bb{}{, j \\Oc j_0, j_0 \\On, j_0 \\Pe m, j_0 \\Os,}{, j \\Oc j_0, j_0 \\On, j_0 \\nPe m, j_0 \\Os,},",
+   ",j \\nPe m, m \\nPs j, \\Bb{}{, Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\Pe m, j_0 \\Os,}{, Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\nPe m, j_0 \\Os,},",
+   ",j \\nPe m, \\Bb{}{, m \\nPs j, Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\Pe m, j_0 \\Os,}{, m \\nPs j, Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\nPe m, j_0 \\Os,},"
+  ],
+  "A": ",j \\nPe m, m \\nPs j, Ins(t;j), j \\Oc j_0, j_0 \\On, \\Bb{}{, j_0 \\Pe m,}{, j_0 \\nPe m,}, j_0 \\Os,",
+  "B": ",\\Bb{}{, j \\nPe m, m \\nPs j, Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\Pe m, j_0 \\Os,}{, j \\nPe m, m \\nPs j, Ins(t;j), j \\Oc j_0, j_0 \\On, j_0 \\nPe m, j_0 \\Os,},"
+ }
+]

@@ -1,0 +1,2 @@
+, Ins(t;j), m \Ps j,
+, m \Ps j, Ins(t;j),

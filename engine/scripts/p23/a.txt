@@ -1,0 +1,2 @@
+,Ins(t;j), j \Oc j_0, j \Oc m, j_0 \On, m \On, j_0 \Oc j_1, j_0 \Ps j_1, j_1 \On, m \On, m \Ps j_1, j_1 \Ps k, m \Os, j_1 \Os, j_0 \Os,
+,Ins(t;j), j \Oc j_0, j \Oc m, j_0 \On, m \On, j_0 \Oc j_1, j_1 \On, m \On, j_1 \Ps k, m \Os, j_1 \Os, j_0 \Os,

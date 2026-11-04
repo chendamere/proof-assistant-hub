@@ -1,0 +1,18 @@
+p0_base fails=0 fixedHops=0
+p0_then fails=5 fixedHops=3
+  hop 0: 3 mids
+  hop 7: 1 mids
+  hop 16: 3 mids
+p1_base fails=0 fixedHops=2
+  hop 0: 3 mids
+  hop 5: 3 mids
+p1_then fails=8 fixedHops=1
+  hop 5: 2 mids
+p2_base fails=3 fixedHops=1
+  hop 0: 1 mids
+p2_then fails=8 fixedHops=2
+  hop 0: 4 mids
+  hop 3: 1 mids
+p3_base fails=2 fixedHops=1
+  hop 0: 4 mids
+p3_then fails=12 fixedHops=0

@@ -1,0 +1,18 @@
+[
+  ",i \\nPu, \\In \\Ps i, IsCpo(i;r), IsCpo(j;r), i \\Pne j, Rcpo(i;r), R(j),",
+  ",i \\On,i \\Op,i \\nPu,\\In \\Ps i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\Op,i \\On,i \\nPu,\\In \\Ps i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\Op,i \\nPu,i \\On,\\In \\Ps i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\Op,i \\nPu,\\In \\Ps i,i \\On,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\Op,i \\nPu,i \\On,\\In \\Pn i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\Op,i \\On,i \\nPu,\\In \\Pn i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\On,i \\Op,i \\nPu,\\In \\Pn i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(i;r),R(j),",
+  ",i \\On,i \\Op,i \\nPu,\\In \\Pn i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",i \\On,i \\nPu,i \\Op,\\In \\Pn i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",i \\On,i \\nPu,\\In \\Pn i,i \\Op,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",i \\On,\\In \\Pn i,i \\nPu,i \\Op,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",\\In \\Ps i,i \\On,i \\nPu,i \\Op,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",\\In \\Ps i,i \\On,i \\Op,i \\nPu,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",\\In \\Ps i,i \\nPu,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),",
+  ",i \\nPu,\\In \\Ps i,IsCpo(i;r),IsCpo(j;r),i \\Pne j,Rcpo(j;r),R(i),"
+]

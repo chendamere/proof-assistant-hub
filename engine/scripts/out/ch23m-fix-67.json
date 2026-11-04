@@ -1,0 +1,30 @@
+[
+ {
+  "part": "flat",
+  "hop": 0,
+  "mids": null,
+  "A": ", m \\Pc j, m \\Pc n, Ins(t;j),",
+  "B": ",m \\Pc j, n \\Pc j, Ins(t;j),"
+ },
+ {
+  "part": "flat",
+  "hop": 1,
+  "mids": null,
+  "A": ",m \\Pc j, n \\Pc j, Ins(t;j),",
+  "B": ",Ins(t;j), m \\Pc j, n \\Pc j,"
+ },
+ {
+  "part": "flat",
+  "hop": 2,
+  "mids": null,
+  "A": ",Ins(t;j), m \\Pc j, n \\Pc j,",
+  "B": ",Ins(t;j), m \\Pc j, m \\Pc n,"
+ },
+ {
+  "part": "flat",
+  "hop": 3,
+  "mids": null,
+  "A": ",Ins(t;j), m \\Pc j, m \\Pc n,",
+  "B": ",m \\Pc j, Ins(t;j), m \\Pc n,"
+ }
+]
