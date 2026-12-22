@@ -930,7 +930,7 @@ export function trySiblingEqualityOnCondition(
         if (!atomSame(x, y as Atom)) return false;
         continue;
       }
-      if (x.type === 'hole' || y.type === 'hole') return false;
+      if (x.type === 'hole' || y.type !== 'branch') return false;
       if (x.kind !== y.kind) return false;
       if (!x.cond || !y.cond) {
         if (x.cond || y.cond) return false;
