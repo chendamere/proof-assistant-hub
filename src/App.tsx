@@ -11,7 +11,7 @@ import ProofStep from "./pages/ProofStep";
 import ProofSteps from "./pages/ProofSteps";
 import SubstitutionExample from "./pages/SubstitutionExample";
 import Glossary from "./pages/Glossary";
-import Bibliography from "./pages/Bibliography";
+import Paper from "./pages/Paper";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,7 +29,7 @@ const App = () => (
             {/* Auth route removed – all pages are publicly accessible */}
             <Route path="/" element={<Index />} />
             <Route path="/proof-steps" element={<ProofSteps />} />
-            <Route path="/bibliography" element={<Bibliography />} />
+            <Route path="/paper" element={<Paper />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -235,6 +235,98 @@
     content: '';
     @apply absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary/30 border border-primary/50;
   }
+
+
+  /* Research paper */
+  .paper-content {
+    @apply text-foreground;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .paper-content p {
+    @apply my-4;
+  }
+
+  .paper-content .title {
+    @apply text-3xl sm:text-4xl font-semibold leading-tight text-center mb-6;
+  }
+
+  .paper-content .author {
+    @apply text-center text-muted-foreground my-1;
+  }
+
+  .paper-content .abstract {
+    @apply my-10 p-6 rounded-lg border border-border bg-card/60;
+  }
+
+  .paper-content .abstract-title {
+    @apply text-xl font-semibold mb-3;
+  }
+
+  .paper-content > h1,
+  .paper-content .thebibliography h1 {
+    @apply text-2xl sm:text-3xl font-semibold mt-12 mb-5 pb-2 border-b border-border;
+  }
+
+  .paper-content h2 {
+    @apply text-xl sm:text-2xl font-semibold mt-9 mb-4;
+  }
+
+  .paper-content h3 {
+    @apply text-lg font-semibold mt-7 mb-3;
+  }
+
+  .paper-content a {
+    @apply text-primary underline underline-offset-2;
+  }
+
+  .paper-content ul {
+    @apply list-disc pl-6 my-4 space-y-2;
+  }
+
+  .paper-content ol {
+    @apply list-decimal pl-6 my-4 space-y-2;
+  }
+
+  .paper-content li > p {
+    @apply my-2;
+  }
+
+  .paper-content .axiom,
+  .paper-content .definition,
+  .paper-content .theorem {
+    @apply my-6 p-5 rounded-lg border border-border bg-card/70;
+  }
+
+  .paper-content .remark {
+    @apply my-6 p-5 rounded-lg border border-primary/30 bg-primary/5;
+  }
+
+  .paper-content .proof {
+    @apply my-4 pl-5 border-l-2 border-primary/30;
+  }
+
+  .paper-content math {
+    color: inherit;
+  }
+
+  .paper-content math[display="block"] {
+    @apply block max-w-full overflow-x-auto my-5 py-2;
+  }
+
+  .paper-content .thebibliography li {
+    @apply my-3;
+  }
+
+  .paper-content .footnotes {
+    @apply mt-12 text-sm text-muted-foreground;
+  }
+
+  .paper-content .footnotes hr {
+    @apply border-border mb-4;
+  }
+
 }
 
 @layer utilities {

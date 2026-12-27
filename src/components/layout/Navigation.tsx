@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, ListOrdered, Library, Sun, Moon } from 'lucide-react';
+import { BookOpen, ListOrdered, FileText, Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 
@@ -17,7 +17,7 @@ const Navigation: React.FC = () => {
   const navItems: NavItem[] = [
     { path: '/', label: 'Introduction', icon: <BookOpen className="w-4 h-4" /> },
     { path: '/proof-steps', label: 'Proof Steps', icon: <ListOrdered className="w-4 h-4" /> },
-    { path: '/bibliography', label: 'Bibliography', icon: <Library className="w-4 h-4" /> },
+    { path: '/paper', label: 'Paper', icon: <FileText className="w-4 h-4" /> },
   ];
 
   return (
