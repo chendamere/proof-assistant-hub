@@ -6,8 +6,8 @@ for (const id of ['100', '108', '124', '197', '202']) {
   console.log(id, 'steps', Array.isArray(v) ? v.length : 'n/a');
 }
 console.log('mtime', fs.statSync('proof-steps-table.json').mtime);
-if (fs.existsSync('public/proof-steps-table.json')) {
-  console.log('public mtime', fs.statSync('public/proof-steps-table.json').mtime);
-  console.log('public size', fs.statSync('public/proof-steps-table.json').size);
+if (fs.existsSync('public/data/proof-steps-table.json')) {
+  console.log('public mtime', fs.statSync('public/data/proof-steps-table.json').mtime);
+  console.log('public size', fs.statSync('public/data/proof-steps-table.json').size);
 }
 console.log('root size', fs.statSync('proof-steps-table.json').size);

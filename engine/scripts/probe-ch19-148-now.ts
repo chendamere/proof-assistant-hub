@@ -40,7 +40,7 @@ checkThen(148);
 
 // protect 141/145 via proof-steps table
 import fs from 'fs';
-const table = JSON.parse(fs.readFileSync('public/proof-steps-table.json', 'utf8')) as Record<
+const table = JSON.parse(fs.readFileSync('public/data/proof-steps-table.json', 'utf8')) as Record<
   string,
   string[]
 >;

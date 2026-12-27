@@ -327,7 +327,7 @@ const ProofSteps: React.FC = () => {
         if (data?.schemas && data?.proofs) setInduction(data);
       })
       .catch(() => { /* the chapter still lists ordinary proofs */ });
-    fetch(`${base}proof-steps-table.json`)
+    fetch(`${base}data/proof-steps-table.json`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load proof steps data');
         return res.json();
@@ -1175,7 +1175,7 @@ const ProofSteps: React.FC = () => {
               <CardContent className="pt-6">
                 <p className="text-destructive">{error}</p>
                 <p className="text-sm text-muted-foreground mt-2">
-                  Generate the data by running <code className="px-1.5 py-0.5 rounded bg-muted">node scripts/extract-proof-steps.js</code> and ensure <code className="px-1.5 py-0.5 rounded bg-muted">proof-steps-table.json</code> is in the <code className="px-1.5 py-0.5 rounded bg-muted">public/</code> folder.
+                  Generate the data by running <code className="px-1.5 py-0.5 rounded bg-muted">node scripts/extract-proof-steps.js</code> and ensure <code className="px-1.5 py-0.5 rounded bg-muted">proof-steps-table.json</code> is in the <code className="px-1.5 py-0.5 rounded bg-muted">public/data/</code> folder.
                 </p>
               </CardContent>
             </Card>

@@ -285,7 +285,7 @@ function main() {
   console.log(`Total theorems in table: ${Object.keys(table).length}`);
 
   const outPath = path.join(__dirname, '..', 'proof-steps-table.json');
-  const publicPath = path.join(__dirname, '..', 'public', 'proof-steps-table.json');
+  const publicPath = path.join(__dirname, '..', 'public', 'data', 'proof-steps-table.json');
   const json = JSON.stringify(table, null, 2);
   // Atomic write + retry: Windows often locks proof-steps-table.json while the
   // verifier or IDE has it open (UNKNOWN errno on writeFileSync).
