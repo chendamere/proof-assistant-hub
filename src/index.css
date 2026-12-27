@@ -273,6 +273,12 @@
     @apply text-xl sm:text-2xl font-semibold mt-9 mb-4;
   }
 
+  .paper-content h1,
+  .paper-content h2,
+  .paper-content section[id] {
+    scroll-margin-top: 7rem;
+  }
+
   .paper-content h3 {
     @apply text-lg font-semibold mt-7 mb-3;
   }
