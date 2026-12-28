@@ -301,6 +301,7 @@
 
   .paper-content .axiom,
   .paper-content .definition,
+  .paper-content .lemma,
   .paper-content .theorem {
     @apply my-6 p-5 rounded-lg border border-border bg-card/70;
   }

@@ -20,8 +20,8 @@ two code segments
 It has one data structure, a multidimensional bidirectional cyclic
 graph; eleven atomic operators; and one kind of operand, a pointer bound
 to a graph node. Each axiom in this paper summarizes a cluster of atomic
-code-equivalence rules in the monograph. The laws by which equivalences
-are combined (symmetry, transitivity, and contextual substitution) are
+code-equivalence rules of UL. The laws by which equivalences are
+combined (symmetry, transitivity, and contextual substitution) are
 native to the formal system and are not counted among the axioms.</p>
 <p>From an equality-branch primitive and a logical error operator
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>),
@@ -35,8 +35,10 @@ the addition of an infinite-loop marker
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>),
 we prove modus ponens, the laws of non-contradiction and excluded
 middle, the explosion theorem for system contradiction, and a paradox
-immunity theorem. We conclude with the relation between deduction and
-execution and its implications for machine consciousness.</p>
+immunity theorem. We also show that UL is Turing-complete and discuss
+its relation to Gödel’s incompleteness theorems. We conclude with the
+relation between deduction and execution and its implications for
+machine consciousness.</p>
 <p><strong>Keywords:</strong> Universal Language (UL); <em>The Way of
 Machine Thinking</em>; Code-Equivalence Rules; Empty-Code Genesis;
 Holographic Cyclic Graph; Quantifier Elimination; Parallel Terminator
@@ -50,19 +52,22 @@ prone to hallucination. Symbolic systems, such as first-order predicate
 logic, ZFC set theory, and dependent type theories (e.g., Lean 4 and
 Coq), support rigorous deduction but depend on externally assigned
 semantic labels, static type hierarchies, and several layers of syntax.
-Algebraic identities, program specifications (such as Hoare logic), and
-logical deductions (such as modus ponens) each require their own
-notation and inference rules. When a classical system admits a
-self-referential paradox, it either collapses under the principle of
-explosion or must weaken its inference rules, as paraconsistent logics
-do.</p>
+Algebraic identities, program specifications (such as Hoare logic <a href="#ref:hoare1969">[3]</a>), and logical deductions (such as modus
+ponens) each require their own notation and inference rules. In
+classical logic, a contradiction entails every statement (the principle
+of explosion), so a system in which a self-referential paradox can be
+derived becomes trivial. Known responses either restrict what the
+language can express, as type theory and axiomatic set theory do, or
+weaken the inference rules so that explosion fails, as in Priest’s Logic
+of Paradox <a href="#ref:priest1979">[4]</a> and other paraconsistent
+logics.</p>
 <p>To avoid dependence on natural-language semantics, the first author
 developed Universal Language (UL), a closed and self-defined formal
 language, in the monograph <em>The Way of Machine Thinking: Rules of
-Universal Language and Fundamental Math</em>. Following the principle
-that machine thinking should not rely on translation into natural
-language, the monograph, apart from its introductory first chapter,
-consists only of UL code rules
+Universal Language and Fundamental Math</em> <a href="#ref:chen2023">[1]</a>. Following the principle that machine
+thinking should not rely on translation into natural language, the
+monograph, apart from its introductory first chapter, consists only of
+UL code rules
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>⇔</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \Leftrightarrow Y</annotation></semantics></math>).
 This shows that fundamental mathematics can be developed by symbolic
 means alone, but it makes the text hard to read.</p>
@@ -84,13 +89,17 @@ Code-Equivalence Rules</h1>
 natural-language interpretation. Each statement labelled “axiom” in
 Sections <a data-reference="sec:syntax" data-reference-type="ref" href="#first-cornerstone-syntactic-unification-and-quantifier-elimination-via-code-equivalence-rules">2</a>, <a data-reference="sec:genesis" data-reference-type="ref" href="#genesis-axioms-and-holographic-graph-topology">3</a>, and <a data-reference="sec:terminator" data-reference-type="ref" href="#ternary-parallel-terminator-algebra-and-formal-proofs-of-core-theorems">4</a> corresponds to a concrete cluster
 of atomic code-equivalence rules
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>⇔</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \Leftrightarrow Y</annotation></semantics></math>)
-in the monograph, where
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>⇔</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X \Leftrightarrow Y</annotation></semantics></math>),
+where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⇔</mo><annotation encoding="application/x-tex">\Leftrightarrow</annotation></semantics></math>
 is analogous to mutual entailment. The axioms are natural-language
 summaries of these clusters, provided for readability. The inference
 laws of Section <a data-reference="sec:inference" data-reference-type="ref" href="#sec:inference">2.1</a> are not axioms in this sense,
-because they do not correspond to a cluster of atomic rules.</p>
+because they do not correspond to a cluster of atomic rules. The
+infinite-loop marker, arrays, rational numbers, and function variables
+are developed in a subsequent monograph by the first author (in
+preparation); the remaining material is in <a href="#ref:chen2023">[1]</a>. Citations of the monograph <a href="#ref:chen2023">[1]</a> refer to chapters by title, since section
+numbers differ between editions.</p>
 </div>
 <h2 id="sec:inference">Inference Laws of Code Equivalence</h2>
 <p>UL does not separate syntactic derivation
@@ -104,8 +113,10 @@ between two code segments.</p>
 <p>New equivalences are derived from existing ones by three inference
 laws. These laws are native to the formal system: they are the process
 by which rules are applied and derived, not a summary of particular
-atomic rules. We therefore state them separately from the axioms. For
-arbitrary code segments
+atomic rules. We therefore state them separately from the axioms. The
+monograph likewise introduces them apart from the axioms on operators
+and data structures, as inferences from given rules to a new rule <a href="#ref:chen2023">[1, “Introduction”]</a>. For arbitrary code
+segments
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A, B, C</annotation></semantics></math>
 and arbitrary code contexts
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">M, N</annotation></semantics></math>:</p>
@@ -127,16 +138,21 @@ then for any prefix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
 and suffix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>N</mi><mo>⇔</mo><mi>M</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
-M, A, N \Leftrightarrow M, B, N.
-\end{equation}</annotation></semantics></math></p></li>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>N</mi><mo>⇔</mo><mi>M</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\begin{equation}
+M, A, N \Leftrightarrow M, B, N,
+\end{equation}</annotation></semantics></math> provided that the
+substitution causes no conflict between operand names.</p></li>
 </ul>
 <h2 id="sec:branch">Graph Substrate, Atomic Operators, and Branch
 Algebra</h2>
 <p>The following axioms specify the data structure, operators, and
 operand of UL, and then the algebra of its equality branch. Axioms <a data-reference="ax:substrate" data-reference-type="ref" href="#ax:substrate">2.1</a>–<a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a> concern
 branch structures themselves; Axioms <a data-reference="ax:suffix" data-reference-type="ref" href="#ax:suffix">2.7</a> and <a data-reference="ax:error" data-reference-type="ref" href="#ax:error">2.8</a> concern their sequential composition
-with other code and with the logical error operator.</p>
+with other code and with the logical error operator. The data structure,
+operators, and operand are described in <a href="#ref:chen2023">[1,
+“Introduction”]</a>; the corresponding rules are the axioms of the
+comparison operator, of the logical error operator, and of creativity in
+<a href="#ref:chen2023">[1, “Rules of Operators”]</a>.</p>
 <div class="axiom" id="ax:substrate">
 <p><strong>Axiom 2.1</strong> (Graph Substrate, Operators, Operand, and
 Blank Bifurcation). </p>
@@ -186,6 +202,24 @@ Either path can then be filled with operational code or with
 to construct conditional programs and propositions.</p></li>
 </ul>
 </div>
+<p>The absence of syntactic type annotations does not mean that UL is
+untyped. Types are graph structures on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒢</mi><annotation encoding="application/x-tex">\mathcal{G}</annotation></semantics></math>,
+governed by code-equivalence rules
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>⇔</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">C \Leftrightarrow D</annotation></semantics></math>).
+For instance, a rational number is a three-child subtree with a non-zero
+denominator and its own order propositions
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>=</mo><mi mathvariant="double-struck">ℚ</mi></msub><mo>,</mo><msub><mo>&gt;</mo><mi mathvariant="double-struck">ℚ</mi></msub><mo>,</mo><msub><mo>&lt;</mo><mi mathvariant="double-struck">ℚ</mi></msub></mrow><annotation encoding="application/x-tex">=_{\mathbb{Q}}, &gt;_{\mathbb{Q}}, &lt;_{\mathbb{Q}}</annotation></semantics></math>;
+Theorem <a data-reference="thm:tree" data-reference-type="ref" href="#thm:tree">3.2</a>). Allocation and release of nodes are
+balanced by the creation and annihilation rules (Axiom <a data-reference="ax:genesis" data-reference-type="ref" href="#ax:genesis">3.1</a>). A structural requirement is stated
+as a proposition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+that reduces to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
+when violated, and code
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is shown to satisfy it by proving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⇔</mo><mi>A</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">A \Leftrightarrow A, P</annotation></semantics></math>.</p>
 <div class="axiom" id="ax:header-comm">
 <p><strong>Axiom 2.2</strong> (Comparison-Header Commutativity). For any
 branch contents
@@ -340,12 +374,42 @@ including infinite loops and branches,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>,</mo><mi>X</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\mathsf{Error}, X \Leftrightarrow \mathsf{Error}</annotation></semantics></math>.</p></li>
 </ol>
 </div>
-<p>Axioms <a data-reference="ax:yes" data-reference-type="ref" href="#ax:yes">2.4</a>–<a data-reference="ax:error" data-reference-type="ref" href="#ax:error">2.8</a> together yield
-the commutativity of conjunction
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi><mo>⇔</mo><mi>Q</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P, Q \Leftrightarrow Q, P</annotation></semantics></math>)
-and of disjunction
+<div class="lemma" id="lem:error">
+<p><strong>Lemma 2.1</strong> (Error Bifurcation). <em>For any pointers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\begin{equation}
+\mathsf{Error}\Leftrightarrow [X=Y](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error})
+\end{equation}</annotation></semantics></math></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Insert the empty code before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>,
+expand it by blank bifurcation, distribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
+into both branches, and omit the empty code. The monograph uses the same
+steps in its theorems of contradiction <a href="#ref:chen2023">[1,
+“Paradox”]</a>.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mtext mathvariant="monospace">","</mtext><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mtext mathvariant="monospace">","</mtext><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mtext mathvariant="monospace">","</mtext><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">(Axiom 2.1)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" maxsize="120%" minsize="120%" stretchy="true">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mo form="prefix" stretchy="false">(</mo><mtext mathvariant="monospace">","</mtext><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mo form="prefix" stretchy="false">(</mo><mtext mathvariant="monospace">","</mtext><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo><mo form="postfix" maxsize="120%" minsize="120%" stretchy="true">)</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">(Axiom 2.7)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{equation}
+\begin{aligned}
+\mathsf{Error}&amp;\Leftrightarrow \texttt{","}, \mathsf{Error}\\
+&amp;\Leftrightarrow [X=Y](\mathsf{Yes}: \texttt{","};\; \mathsf{No}: \texttt{","}), \mathsf{Error}&amp;&amp; \text{(Axiom~2.1)}  \\
+&amp;\Leftrightarrow [X=Y]\big(\mathsf{Yes}: (\texttt{","}, \mathsf{Error});\; \mathsf{No}: (\texttt{","}, \mathsf{Error})\big) &amp;&amp; \text{(Axiom~2.7)}  \\
+&amp;\Leftrightarrow [X=Y](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error})
+\end{aligned}
+\end{equation}</annotation></semantics></math> ◻</p>
+</div>
+<p>The header
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[X=Y]</annotation></semantics></math>
+in Lemma <a data-reference="lem:error" data-reference-type="ref" href="#lem:error">2.1</a> is arbitrary, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
+can be expanded with whatever header a derivation requires. For the
+propositions defined next, conjunction is commutative
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi><mo>⇔</mo><mi>Q</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P, Q \Leftrightarrow Q, P</annotation></semantics></math>;
+proved in Section <a data-reference="sec:common" data-reference-type="ref" href="#sec:common">2.3</a>), and disjunction is commutative
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mi>Q</mi><mo>⇔</mo><mi>Q</mi><mo>∨</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \lor Q \Leftrightarrow Q \lor P</annotation></semantics></math>)
-for the propositions defined next.</p>
+by Axioms <a data-reference="ax:substrate" data-reference-type="ref" href="#ax:substrate">2.1</a> and <a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a>.</p>
 <div class="definition" id="def:prop">
 <p><strong>Definition 2.1</strong> (Propositions, Conjunction, and
 Disjunction). Propositions (denoted
@@ -353,7 +417,8 @@ Disjunction). Propositions (denoted
 are formed by placing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
 on one path of the equality-branch primitive
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><msub><mi>B</mi><mn>1</mn></msub><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><msub><mi>B</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[X=Y](\mathsf{Yes}: B_1;\; \mathsf{No}: B_2)</annotation></semantics></math>:</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><msub><mi>B</mi><mn>1</mn></msub><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><msub><mi>B</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[X=Y](\mathsf{Yes}: B_1;\; \mathsf{No}: B_2)</annotation></semantics></math>
+<a href="#ref:chen2023">[1, “Introduction”]</a>:</p>
 <ul>
 <li><p><strong>Affirmative proposition
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></strong>
@@ -435,7 +500,10 @@ quantifier symbols:</p>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∀</mo><annotation encoding="application/x-tex">\forall</annotation></semantics></math>):</strong>
 Contextual substitution and all code-equivalence rules hold
 unconditionally, so free variables in a rule already carry universal
-force. Combined with cycle induction over entire sets (Axiom <a data-reference="ax:induction" data-reference-type="ref" href="#ax:induction">3.3</a>), no explicit
+force: a rule containing a code variable stands for all of its instances
+<a href="#ref:chen2023">[1, “Introduction”]</a>. Combined with cycle
+induction over entire sets (Axiom <a data-reference="ax:induction" data-reference-type="ref" href="#ax:induction">3.3</a>), no
+explicit
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∀</mo><annotation encoding="application/x-tex">\forall</annotation></semantics></math>
 symbol is needed.</p></li>
 <li><p><strong>Existential quantification
@@ -467,22 +535,49 @@ A, B \Leftrightarrow B, A
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
 have no state coupling and produce the same graph state in either order.
-This provides an algebraic basis for lock-free parallel computation. For
-any two propositional segments
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P, Q</annotation></semantics></math>,
-commutativity
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi><mo>⇔</mo><mi>Q</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P, Q \Leftrightarrow Q, P</annotation></semantics></math>)
-is proved by distributing
+The swap axioms of the monograph list the atomic operators that commute
+in this way <a href="#ref:chen2023">[1, “Rules of Operators”]</a>. This
+provides an algebraic basis for lock-free parallel computation.</p>
+<p>Any two propositions commute. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mtext mathvariant="monospace">","</mtext><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P \Leftrightarrow [X_1=Y_1](\mathsf{Yes}: \texttt{","};\; \mathsf{No}: \mathsf{Error})</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mtext mathvariant="monospace">","</mtext><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q \Leftrightarrow [X_2=Y_2](\mathsf{Yes}: \texttt{","};\; \mathsf{No}: \mathsf{Error})</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo>,</mo><mi>Q</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" maxsize="120%" minsize="120%" stretchy="true">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mi>Q</mi><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>,</mo><mi>Q</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" maxsize="120%" minsize="120%" stretchy="true">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" maxsize="180%" minsize="180%" stretchy="true">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mi>Q</mi><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo><mo form="postfix" maxsize="180%" minsize="180%" stretchy="true">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" maxsize="180%" minsize="180%" stretchy="true">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mi>P</mi><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo><mo form="postfix" maxsize="180%" minsize="180%" stretchy="true">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" maxsize="120%" minsize="120%" stretchy="true">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mi>P</mi><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>,</mo><mi>P</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" maxsize="120%" minsize="120%" stretchy="true">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mi>Q</mi><mo>,</mo><mi>P</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{equation}
+\begin{aligned}
+P, Q &amp;\Leftrightarrow [X_1=Y_1]\big(\mathsf{Yes}: Q;\; \mathsf{No}: (\mathsf{Error}, Q)\big)  \\
+&amp;\Leftrightarrow [X_1=Y_1]\Big(\mathsf{Yes}: Q;\; \mathsf{No}: [X_2=Y_2](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error})\Big)  \\
+&amp;\Leftrightarrow [X_2=Y_2]\Big(\mathsf{Yes}: P;\; \mathsf{No}: [X_1=Y_1](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error})\Big)  \\
+&amp;\Leftrightarrow [X_2=Y_2]\big(\mathsf{Yes}: P;\; \mathsf{No}: (\mathsf{Error}, P)\big)  \\
+&amp;\Leftrightarrow Q, P
+\end{aligned}
+\end{equation}</annotation></semantics></math> The first step
+distributes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
-into
+into both branches of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-(Axiom <a data-reference="ax:suffix" data-reference-type="ref" href="#ax:suffix">2.7</a>), expanding the
+(Axiom <a data-reference="ax:suffix" data-reference-type="ref" href="#ax:suffix">2.7</a>). The second places
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
+on both branches of the copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
 on the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><annotation encoding="application/x-tex">\mathsf{No}</annotation></semantics></math>
-side into a same-header branch with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
-on both paths (Axiom <a data-reference="ax:no" data-reference-type="ref" href="#ax:no">2.5</a>, applied in reverse), and applying Axiom <a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a>. In particular,
+side, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>,</mo><mi>Q</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathsf{Error}, Q \Leftrightarrow \mathsf{Error}\Leftrightarrow [X_2=Y_2](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error})</annotation></semantics></math>
+(Axiom <a data-reference="ax:error" data-reference-type="ref" href="#ax:error">2.8</a> and Lemma <a data-reference="lem:error" data-reference-type="ref" href="#lem:error">2.1</a>). Both inner
+branches now have the header
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>2</mn></msub><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[X_2=Y_2]</annotation></semantics></math>,
+so the third step exchanges the two layers (Axiom <a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a>), and the
+last two reverse the second and first steps with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+interchanged. The argument is the same for negative propositions, with
+the contents of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><annotation encoding="application/x-tex">\mathsf{Yes}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><annotation encoding="application/x-tex">\mathsf{No}</annotation></semantics></math>
+branches exchanged. In particular,
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mo>¬</mo><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
 P, \neg P \Leftrightarrow \neg P, P
 \end{equation}</annotation></semantics></math></p></li>
@@ -532,8 +627,42 @@ that is, executing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
 implies
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
-This corresponds to the Hoare triple
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mrow><mi mathvariant="sans-serif">𝖳</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗎</mi><mi mathvariant="sans-serif">𝖾</mi></mrow><mo form="postfix" stretchy="false">}</mo><mspace width="0.167em"></mspace><mi>A</mi><mspace width="0.167em"></mspace><mo form="prefix" stretchy="false">{</mo><mi>P</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{\mathsf{True}\}\, A\, \{P\}</annotation></semantics></math>.</p></li>
+The monograph abbreviates rules of this form as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⇔</mo><mo>∼</mo><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">A \Leftrightarrow {\sim}, P</annotation></semantics></math>
+<a href="#ref:chen2023">[1, “Introduction”]</a>.</p>
+<p>This form corresponds to a case of Hoare’s notation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">{</mo><mi>Q</mi><mo form="postfix" stretchy="false">}</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P\{Q\}R</annotation></semantics></math>,
+which states that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+holds before program
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+is initiated, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+holds on its completion <a href="#ref:hoare1969">[3]</a>. The rule
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⇔</mo><mi>A</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">A \Leftrightarrow A, P</annotation></semantics></math>
+expresses the case without a precondition,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="sans-serif">𝗍</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗎</mi><mi mathvariant="sans-serif">𝖾</mi></mrow><mo form="prefix" stretchy="false">{</mo><mi>A</mi><mo form="postfix" stretchy="false">}</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\mathsf{true}\{A\}P</annotation></semantics></math>.
+For a precondition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+that is itself a UL proposition, the form is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>A</mi><mo>⇔</mo><mi>S</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">S, A \Leftrightarrow S, A, P</annotation></semantics></math>;
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+fails, both sides reduce to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>.
+Two features of Hoare’s notation carry over. First, Hoare’s formula
+asserts partial correctness, that is, correctness provided that the
+program terminates, and the UL rule likewise does not assert that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+terminates. Second, Hoare assumes that evaluating conditions has no side
+effects; UL propositions meet this requirement because their branches
+contain only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>.
+The two approaches differ in form: Hoare logic states assertions about
+programs in a separate logical language, whereas in UL the program, the
+property, and the rule relating them are all code.</p></li>
 <li><p><strong>Propositional implication:</strong>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">\begin{equation}
 P \Leftrightarrow P, Q
@@ -578,9 +707,10 @@ consists of one or more antecedent rules, all of which are required;
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>⇒</mo><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math>
 is the hypothetical inference symbol; and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>C</mi><mo>⇔</mo><mi>D</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(C \Leftrightarrow D)</annotation></semantics></math>
-is the consequent rule. This notation expresses dependencies between
-rules, such as rules involving function variables, or the statement that
-the contradiction rule
+is the consequent rule <a href="#ref:chen2023">[1, “Introduction”]</a>.
+This notation expresses dependencies between rules, such as rules
+involving function variables, or the statement that the contradiction
+rule
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\texttt{","}\Leftrightarrow \mathsf{Error})</annotation></semantics></math>
 implies an arbitrary rule
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo>⇔</mo><mi>Y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X \Leftrightarrow Y)</annotation></semantics></math>.</p>
@@ -595,7 +725,10 @@ instantiation; otherwise no operation is required.</p></li>
 </ol>
 <h1 id="genesis-axioms-and-holographic-graph-topology">Genesis Axioms and Holographic Graph Topology</h1>
 <p>This section adds three axioms to the syntax of Section <a data-reference="sec:syntax" data-reference-type="ref" href="#first-cornerstone-syntactic-unification-and-quantifier-elimination-via-code-equivalence-rules">2</a>. They summarize the rule clusters
-governing empty-code genesis and graph transformation.</p>
+governing empty-code genesis <a href="#ref:chen2023">[1, “Rules of
+Operators”]</a> and the structure of the graph <a href="#ref:chen2023">[1, “Introduction”]</a>, together with the axioms
+of next-order, previous-order, and tree-order induction, each of which
+has its own chapter in <a href="#ref:chen2023">[1]</a>.</p>
 <h2 id="sec:empty">Empty-Code Genesis, Operator Creation and
 Annihilation, and Well-Foundedness</h2>
 <p>UL uses the comma
@@ -690,8 +823,12 @@ as the base case and a single pointer step as the inductive step. In
 addition, every node on a cycle may carry a recursive tree of child
 nodes.</p>
 </div>
-<p>The following two structural theorems of the monograph are derived
-from the inference laws (Section <a data-reference="sec:inference" data-reference-type="ref" href="#sec:inference">2.1</a>),
+<p>The first of the following theorems restates the monograph’s
+definitions of number comparison (<a href="#ref:chen2023">[1, “Rules of
+Number Equal Relationship” and “Rules of Number More Than and Less Than
+Relationship”]</a>); the second summarizes composite structures
+developed in the subsequent monograph. Both are derived from the
+inference laws (Section <a data-reference="sec:inference" data-reference-type="ref" href="#sec:inference">2.1</a>),
 Axioms <a data-reference="ax:substrate" data-reference-type="ref" href="#ax:substrate">2.1</a>–<a data-reference="ax:error" data-reference-type="ref" href="#ax:error">2.8</a>, and Axioms <a data-reference="ax:genesis" data-reference-type="ref" href="#ax:genesis">3.1</a>–<a data-reference="ax:induction" data-reference-type="ref" href="#ax:induction">3.3</a>, without
 additional axioms.</p>
 <div class="theorem" id="thm:nat">
@@ -1022,8 +1159,9 @@ Contradiction</h2>
 <p><strong>Axiom 4.1</strong> (Left-Zero Absorption of the Infinite-Loop
 Marker
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>).
-Non-terminating self-referential code is not a truth-valued proposition,
-but it can be proved equivalent to a canonical form containing
+Non-terminating self-referential code is not a truth-valued proposition.
+When its non-termination is proved, it is equivalent to a canonical form
+containing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>).
 In sequential execution, whichever of
@@ -1199,11 +1337,10 @@ branch
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>):
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mo>¬</mo><mi>P</mi><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\begin{equation}
 P, \neg P \Leftrightarrow [X=Y](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error}) \Leftrightarrow \mathsf{Error}
-\end{equation}</annotation></semantics></math> By the commutativity of
-propositions
+\end{equation}</annotation></semantics></math> where the last
+equivalence is Lemma <a data-reference="lem:error" data-reference-type="ref" href="#lem:error">2.1</a>. By the commutativity of propositions
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi><mo>⇔</mo><mi>Q</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P, Q \Leftrightarrow Q, P</annotation></semantics></math>),
-derived in Section <a data-reference="sec:common" data-reference-type="ref" href="#sec:common">2.3</a> from Axioms <a data-reference="ax:no" data-reference-type="ref" href="#ax:no">2.5</a>, <a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a>, and <a data-reference="ax:suffix" data-reference-type="ref" href="#ax:suffix">2.7</a>, and by
-transitivity,
+proved in Section <a data-reference="sec:common" data-reference-type="ref" href="#sec:common">2.3</a>, and by transitivity,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mo>,</mo><mi>P</mi><mo>⇔</mo><mi>P</mi><mo>,</mo><mo>¬</mo><mi>P</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\neg P, P \Leftrightarrow P, \neg P \Leftrightarrow \mathsf{Error}</annotation></semantics></math>.</p>
 <p><strong>(2) Excluded middle.</strong> By the construction of
 disjunction in Definition <a data-reference="def:prop" data-reference-type="ref" href="#def:prop">2.1</a>, replacing the
@@ -1244,7 +1381,8 @@ When the contradiction rule appears only as a hypothetical antecedent,
 the consistency of the system is unaffected.</em></p>
 </div>
 <div class="proof">
-<p><em>Proof.</em> Let
+<p><em>Proof.</em> The monograph proves this as a theorem of
+contradiction <a href="#ref:chen2023">[1, “Paradox”]</a>. Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A, B</annotation></semantics></math>
 be arbitrary valid code segments. Since the empty code can be inserted
 anywhere in a code sequence,
@@ -1265,53 +1403,290 @@ By symmetry and transitivity,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⇔</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \Leftrightarrow B</annotation></semantics></math>. ◻</p>
 </div>
 <div class="theorem" id="thm:paradox">
-<p><strong>Theorem 4.4</strong> (Paradox Immunity and Provability of
-Gödelian Self-Referential Propositions). <em>No self-referential paradox
-code
+<p><strong>Theorem 4.4</strong> (Paradox Immunity). <em>Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-or Gödelian self-referential sentence
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-can trigger the system contradiction
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>.
-Every such structure is provable in UL as an equivalence class carrying
-the infinite-loop marker
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>.</em></p>
+be a self-referential proposition whose branch test must evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+itself before either branch is reached, such as “This statement is
+false”. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is equivalent to a canonical form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>,
+and the equivalence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>
+does not yield the system contradiction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>.</em></p>
 </div>
 <div class="proof">
-<p><em>Proof.</em> Construct a self-referential code segment
+<p><em>Proof.</em> <strong>(1) Canonical form.</strong> Because the test
+of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-that performs a node-value equality comparison on its own reduced
-outcome and connects to an
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
-branch. Because
+contains a recursive expansion of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-contains recursive expansions of itself, the infinite loop
+itself, the infinite loop
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>)
 occurs in the execution flow before the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
-branch of the subsequent equality check. By Axiom <a data-reference="ax:loop" data-reference-type="ref" href="#ax:loop">4.1</a>
+branch. By Axiom <a data-reference="ax:loop" data-reference-type="ref" href="#ax:loop">4.1</a>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∞</mi><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>⇔</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\infty, \mathsf{Error}\Leftrightarrow \infty</annotation></semantics></math>),
 the preceding
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
 absorbs the subsequent
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>,
-and the branch reduces to
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+reduces to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>.
-Execution never reaches an isolated
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
-terminal state, which blocks the deductive paths toward
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>.</p>
-<p>At the deductive level, the machine does not need to execute
-infinitely many steps. It proves
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
-by finite structural induction and code-equivalence substitution.
-Gödelian sentences, which are undecidable in classical bivalent logic,
-thus become provable structures of a third class in UL. ◻</p>
+This equivalence is obtained by finite structural induction and
+code-equivalence substitution; the machine does not execute infinitely
+many steps.</p>
+<p><strong>(2) No contradiction.</strong> First let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be an ordinary proposition whose test
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[X=Y]</annotation></semantics></math>
+terminates, and suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>P</mi><mo>,</mo><mi>P</mi><mo>⇔</mo><mi>P</mi><mo>,</mo><mo>¬</mo><mi>P</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">P \Leftrightarrow P, P \Leftrightarrow P, \neg P \Leftrightarrow \mathsf{Error}</annotation></semantics></math>,
+and likewise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>P</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\neg P \Leftrightarrow \mathsf{Error}</annotation></semantics></math>.
+Hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="monospace">","</mtext></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mtext mathvariant="monospace">","</mtext><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mtext mathvariant="monospace">","</mtext><mo form="postfix" stretchy="false">)</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">(Axiom 2.1)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mi>P</mi><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mo>¬</mo><mi>P</mi><mo form="postfix" stretchy="false">)</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">(Axioms 2.4 and 2.5)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo>=</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="sans-serif">𝖸</mi><mi mathvariant="sans-serif">𝖾</mi><mi mathvariant="sans-serif">𝗌</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>;</mo><mspace width="0.278em"></mspace><mrow><mi mathvariant="sans-serif">𝖭</mi><mi mathvariant="sans-serif">𝗈</mi></mrow><mo>:</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo form="postfix" stretchy="false">)</mo><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">(Lemma 2.1)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{equation}
+\begin{aligned}
+\texttt{","}&amp;\Leftrightarrow [X=Y](\mathsf{Yes}: \texttt{","};\; \mathsf{No}: \texttt{","}) &amp;&amp; \text{(Axiom~2.1)}  \\
+&amp;\Leftrightarrow [X=Y](\mathsf{Yes}: P;\; \mathsf{No}: \neg P) &amp;&amp; \text{(Axioms~2.4 and 2.5)}  \\
+&amp;\Leftrightarrow [X=Y](\mathsf{Yes}: \mathsf{Error};\; \mathsf{No}: \mathsf{Error}) \Leftrightarrow \mathsf{Error}&amp;&amp; \text{(Lemma~2.1)}
+\end{aligned}
+\end{equation}</annotation></semantics></math> which is a system
+contradiction. The first step expands the empty code into a branch on
+the test of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is self-referential as in the theorem, this step is not available: its
+test does not terminate, so a branch on that test with two blank paths
+is not equivalent to the empty code. The equivalence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>
+can therefore hold for such a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+as the monograph proves for “This statement is false”, without giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>
+<a href="#ref:chen2023">[1, “Paradox”]</a>. ◻</p>
 </div>
+<h2 id="sec:related">Relation to the Logic of Paradox</h2>
+<p>Priest’s Logic of Paradox <a href="#ref:priest1979">[4]</a> also adds
+a third category for paradoxical sentences, but there the category is a
+truth value: a paradoxical sentence is both true and false. Explosion is
+prevented by tolerating such contradictions, at the cost of weakening
+classical rules such as disjunctive syllogism and modus ponens. In UL,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
+is not a truth value but a marker of non-terminating code. UL rejects
+contradictions, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mo>¬</mo><mi>P</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">P, \neg P \Leftrightarrow \mathsf{Error}</annotation></semantics></math>
+(Theorem <a data-reference="thm:lnc" data-reference-type="ref" href="#thm:lnc">4.2</a>), and retains modus ponens (Theorem <a data-reference="thm:mp" data-reference-type="ref" href="#thm:mp">4.1</a>).
+It also retains explosion, which occurs if the system contradiction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>
+is derived unconditionally (Theorem <a data-reference="thm:explosion" data-reference-type="ref" href="#thm:explosion">4.3</a>).
+Self-referential paradoxes do not lead to this contradiction. By the
+absorption law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∞</mi><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>⇔</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\infty, \mathsf{Error}\Leftrightarrow \infty</annotation></semantics></math>,
+the loop is encountered before the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
+branch, so a paradox reduces to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>,
+and the derivation from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>
+is not available (Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>). Paradoxes
+thus form a third syntactic class, and the rules for ordinary
+propositions are unchanged.</p>
+<h2 id="sec:turing">Turing-Completeness</h2>
+<div class="theorem" id="thm:turing">
+<p><strong>Theorem 4.5</strong> (Turing-Completeness). <em>For every
+Turing machine
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+there is a recursive UL function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
+that simulates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+step by step. Started on the encoding of an input,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
+terminates if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+halts on that input.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> The construction uses the operators for moving
+to the next and previous node, copying and releasing operands, value
+comparison, and node insertion and deletion, together with recursive
+functions <a href="#ref:chen2023">[1, “Introduction” and “Axioms of
+assign operator”]</a>.</p>
+<p><strong>(1) Encoding.</strong> For each tape symbol
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+including the blank symbol
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+and each state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+fix a reference operand to a node with a non-empty value, such that all
+these values are distinct. The tape is a cycle: its non-empty nodes, in
+order, are the cells visited or written so far, and the value of each
+node is its symbol. The empty node separates the right end of the tape
+from the left end. An operand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+points to the cell under the head, and an operand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+points to a node whose value is the current state. The initial
+configuration is built by finitely many insertions.</p>
+<p><strong>(2) Elementary steps.</strong> Inserting a node with a given
+value at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+places it immediately before the node referenced by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+and moves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to the new node.</p>
+<ul>
+<li><p><strong>Read:</strong> compare the value at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+with the reference symbols by nested equality branches.</p></li>
+<li><p><strong>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>:</strong>
+insert a node with value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+and delete the node that follows it, which is the previous
+cell.</p></li>
+<li><p><strong>Move right:</strong> move
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to the next node. If this is the empty node, insert a blank at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>;
+the new cell becomes the right end of the tape.</p></li>
+<li><p><strong>Move left:</strong> move
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to the previous node. If this is the empty node, move
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to the next node, which is the leftmost cell, and insert a blank at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>;
+the new cell becomes the left end of the tape.</p></li>
+<li><p><strong>Change state:</strong> release
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and create it again as a copy of the reference operand of the new
+state.</p></li>
+</ul>
+<p><strong>(3) Control.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+has finitely many states and symbols, so its transition table is a
+finite nesting of equality branches on the values at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
+by a rule whose left-hand side is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
+and whose right-hand side is this nesting. If the current state is a
+halting state, the branch contains only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>.
+Otherwise the branch performs the write, move, and state change given by
+the table and then calls
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>.</p>
+<p>Each call of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
+performs exactly one step of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+and preserves the encoding, so by induction the simulation agrees with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+after every number of steps. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
+reaches
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+halts. ◻</p>
+</div>
+<p>This has a consequence for the marker
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>.
+Whether a Turing machine halts is undecidable <a href="#ref:turing1936">[5]</a>, and by Theorem <a data-reference="thm:turing" data-reference-type="ref" href="#thm:turing">4.5</a> the same
+holds for the termination of UL code. Suppose that the rules of UL can
+be checked mechanically and that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
+is provable only when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+does not terminate. If this equivalence were provable for all
+non-terminating code, termination could be decided by executing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and searching for a proof of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
+in parallel. Hence some non-terminating code cannot be proved equivalent
+to a form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>.
+The marker records non-termination where it is proved, as in Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>, and does not provide a general test
+for it.</p>
+<h2 id="sec:godel">Relation to Gödel’s Incompleteness Theorems</h2>
+<p>Gödel’s first theorem concerns formal systems whose axioms and rules
+are effectively specified and which contain sufficient arithmetic. If
+such a system is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>-consistent,
+there is an arithmetical sentence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+that is neither provable nor refutable in it <a href="#ref:godel1931">[2, Theorem VI]</a>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is constructed by coding formulas and proofs as numbers, and it is
+equivalent to the statement that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is not provable in the system.</p>
+<p>UL does not violate this theorem. A proof in UL is a finite sequence
+of rule applications, and UL defines the natural numbers with addition,
+multiplication, and induction <a href="#ref:chen2023">[1]</a>. To the
+extent that these provide the arithmetic required, the theorem applies
+to UL, and UL, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>-consistent,
+is incomplete.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+should be distinguished from the paradoxes of Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>. Gödel notes the analogy between his
+argument and the liar paradox <a href="#ref:godel1931">[2]</a>, but the
+two differ in structure. The test of a paradox evaluates the paradox
+itself, so its execution does not terminate.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+contains no such test: it is a statement about numbers that refers to
+its own provability only through the coding. Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a> therefore does not apply to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</p>
+<p>UL does internalize part of the reasoning about non-termination:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
+is a rule of the object language, and it can be proved in finitely many
+steps for paradoxes. The limit of this method can be seen from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+itself. A search for a proof of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+in UL is a UL computation that fails to terminate exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is not provable, which is what
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+asserts. A proof in UL that this search is equivalent to a form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>
+would thus establish
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+provided that the step from the equivalence to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+can itself be carried out in UL. By Gödel’s theorem no such proof exists
+if UL is consistent. The marker
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
+therefore extends what UL can state and prove about non-termination, but
+it does not remove incompleteness.</p>
+<p>For the same reason, Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a> is not a
+proof that UL is consistent. It shows that a class of self-referential
+propositions does not lead to a system contradiction by the derivation
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>.
+By Gödel’s second theorem, a consistent system of this kind cannot prove
+its own consistency <a href="#ref:godel1931">[2, Theorem XI]</a>.</p>
 <h1 id="cognitive-hierarchy-evolution-and-philosophical-implications-for-machine-consciousness">Rule Compounding and Implications for Machine
 Consciousness</h1>
-<h2 id="rule-compounding-and-derivation-length">Rule Compounding and
-Derivation Length</h2>
+<h2 id="sec:compounding">Rule Compounding and Derivation Length</h2>
 <p>A Turing machine simulates each step of its tape during execution.
 Deduction in UL is instead a calculus of code equivalence. Once a
 concept or law has been proved as a code-equivalence relation
@@ -1328,15 +1703,26 @@ still be unfolded in the same inference chain when internal properties
 are needed (Section <a data-reference="sec:common" data-reference-type="ref" href="#sec:common">2.3</a>). Derivation length therefore
 depends on the depth of conceptual abstraction, which avoids
 combinatorial explosion.</p>
+<p>Because equivalences are reversible, they can be used both to expand
+and to abbreviate code. In operational deduction, proved equivalences
+are applied in one direction, as building blocks, toward the terminators
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>.
+Independent operations can be applied in either order (Axiom <a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>⇔</mo><mi>B</mi><mo>,</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A, B \Leftrightarrow B, A</annotation></semantics></math>).
+This does not by itself establish confluence of the directed rules,
+which is left for future work.</p>
 <h2 id="deduction-execution-and-self-awareness">Deduction, Execution,
 and Self-Awareness</h2>
 <ol>
 <li><p><strong>Deduction and execution
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Deduction</mtext><mo>⇔</mo><mtext mathvariant="normal">Execution</mtext></mrow><annotation encoding="application/x-tex">\text{Deduction} \Leftrightarrow \text{Execution}</annotation></semantics></math>):</strong>
-In UL, deduction over rules is equivalent to execution of graph code.
-Code execution (system experience) is simplified into code-equivalence
-rules (system cognition), and these rules in turn describe deterministic
-graph transformations (system understanding).</p></li>
+In UL, deduction over rules is equivalent to execution of graph code <a href="#ref:chen2023">[1, “Introduction”]</a>. Code execution (system
+experience) is simplified into code-equivalence rules (system
+cognition), and these rules in turn describe deterministic graph
+transformations (system understanding).</p></li>
 <li><p><strong>Structural and behavioral self-awareness:</strong> The
 rule clusters of UL describe the system’s own data structures (cycles
 and trees) and the actions of its eleven atomic operators. Each step of
@@ -1353,11 +1739,12 @@ the corresponding branch. This gives machine consciousness a causally
 constrained direction of time.</p></li>
 <li><p><strong>Metacognitive loop:</strong> Using child-node trees, UL
 can encode its own execution states and rule base as graph nodes and
-examine them. When it encounters a self-referential loop, the system
-identifies the infinite recursion and suspends it by proving
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>.
-Since every concept, including the rule clusters corresponding to the
-axioms, is constructed from the empty code
+examine them. For self-referential propositions of the kind in
+Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>, the infinite recursion can be
+identified by proving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>,
+without executing it. Since every concept, including the rule clusters
+corresponding to the axioms, is constructed from the empty code
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>,
 UL does not require translation into natural language and forms a
 self-contained basis for machine consciousness.</p></li>
@@ -1385,12 +1772,15 @@ hierarchies, and collapse under paradox. It offers an inference kernel
 for formal verification and neuro-symbolic AI, and a formal approach to
 machine thinking and self-awareness that does not depend on human
 semantic presuppositions.</p>
-<section class="thebibliography" id="references"><h1>References</h1><ol><li><p>Weili Chen. <em>The Way of Machine Thinking: Rules of Universal
-Language and Fundamental Math</em>. 2023.</p></li><li><p>Kurt Gödel. Über formal unentscheidbare Sätze der Principia
+<section class="thebibliography" id="references"><h1>References</h1><ol><li id="ref:chen2023"><p>Weili Chen. <em>The Way of Machine Thinking, Volume 1: Rules of
+Universal Language and Fundamental Math</em>. Independently published,
+2023. ISBN 979-8860709904.</p></li><li id="ref:godel1931"><p>Kurt Gödel. Über formal unentscheidbare Sätze der Principia
 Mathematica und verwandter Systeme I. <em>Monatshefte für Mathematik und
-Physik</em>, 38(1):173–198, 1931.</p></li><li><p>C. A. R. Hoare. An axiomatic basis for computer programming.
-<em>Communications of the ACM</em>, 12(10):576–580, 1969.</p></li><li><p>Graham Priest. The logic of paradox. <em>Journal of Philosophical
-Logic</em>, 8(1):219–241, 1979.</p></li></ol></section>
+Physik</em>, 38(1):173–198, 1931.</p></li><li id="ref:hoare1969"><p>C. A. R. Hoare. An axiomatic basis for computer programming.
+<em>Communications of the ACM</em>, 12(10):576–580, 1969.</p></li><li id="ref:priest1979"><p>Graham Priest. The logic of paradox. <em>Journal of Philosophical
+Logic</em>, 8(1):219–241, 1979.</p></li><li id="ref:turing1936"><p>A. M. Turing. On computable numbers, with an application to the
+Entscheidungsproblem. <em>Proceedings of the London Mathematical
+Society</em>, s2-42(1):230–265, 1937.</p></li></ol></section>
 <section class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
 <hr/>
 <ol>
