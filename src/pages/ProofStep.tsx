@@ -8,7 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { ExpressionRenderer } from '@/components/operators/ExpressionRenderer';
 import { EquivalenceSymbol } from '@/components/operators/OperatorSymbols';
-import { checkInferenceRules, MatchPosition } from '@engine/inferenceRules';
+import { checkOneRule as checkInferenceRules, MatchPosition } from '@engine/inferenceRules';
+import { rulePosition } from '@/data/rulePosition';
 import { checkGrammar } from '@engine/grammarChecker';
 import { axioms, Rule } from '@/data/axioms';
 import { definitions } from '@/data/definitions';
@@ -254,7 +255,11 @@ const ProofStep: React.FC = () => {
     let stepNumber = 1;
     let foundMatch = false;
 
-    for (let i = 0; i < allRules.length; i += PARALLEL_BATCH_SIZE) {
+    // A chosen theorem may only be proved from rules stated before it.
+    const limit = selectedRuleId ? rulePosition(selectedRuleId) : Infinity;
+    const usable = allRules.filter((r) => !selectedRuleId || rulePosition(r.id) < limit);
+
+    for (let i = 0; i < usable.length; i += PARALLEL_BATCH_SIZE) {
       // Check if cancelled
       if (cancelRef.current) {
         const endTime = performance.now();
@@ -265,7 +270,7 @@ const ProofStep: React.FC = () => {
       }
 
       // Get batch of rules to process
-      const batch = allRules.slice(i, i + PARALLEL_BATCH_SIZE);
+      const batch = usable.slice(i, i + PARALLEL_BATCH_SIZE);
       
       // Process batch in parallel - each rule produces 2 steps (L2R and R2L)
       const batchResults = await Promise.all(

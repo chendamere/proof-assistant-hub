@@ -17,7 +17,7 @@ import { MatchPosition } from './types';
 import { ensureCommaWrapped, normalizeSpacing } from './utils';
 import { tcBindings, type TcBindingEntry } from './tcBindings';
 import { expandSim } from './sim';
-import { isFlagOperand, parseOperatorFirstFlat, popExpressionParse, pushExpressionParse } from './operatorFirst';
+import { isFlagOperand, parseOperatorFirstFlat, showDeclaredResult, popExpressionParse, pushExpressionParse } from './operatorFirst';
 
 const NULLARY = new Set(['\\Or', '\\Ri', '\\Rq']);
 const OPERAND_FIRST = new Set(['\\Os', '\\Oc', '\\Od', '\\Ob', '\\Og', '\\Oa', '\\Pu', '\\nPu']);
@@ -120,7 +120,12 @@ function parseAtom(item: string, tcAsHole: boolean): Item | null {
   if (plus) return { type: 'atom', op: '\\+', operands: [plus[1]!, plus[2]!, plus[3]!], ground: false };
   const times = s.match(/^([A-Za-z0-9_]+)\s*(?:\\times|×)\s*([A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_]+)$/);
   if (times) return { type: 'atom', op: '\\times', operands: [times[1]!, times[2]!, times[3]!], ground: false };
-  const fn = s.match(/^([A-Z][A-Za-z0-9_]*)\(([^)]*)\)$/);
+  const fnRes = s.match(/^([A-Z][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*:\s*([A-Za-z0-9_]+)$/);
+  if (fnRes) {
+    const args = fnRes[2]!.split(';').map((x) => x.trim()).filter(Boolean);
+    return { type: 'atom', op: fnRes[1]! + ':', operands: [...args, fnRes[3]!], ground: false };
+  }
+  const fn = s.match(/^&?([A-Z][A-Za-z0-9_]*)\s*\(([^)]*)\)$/);
   if (fn) {
     const args = fn[2]!.split(';').map((x) => x.trim()).filter(Boolean);
     return { type: 'atom', op: fn[1]!, operands: args, ground: false };
@@ -630,6 +635,9 @@ function showAtom(atom: Atom): string {
   const ops = atom.operands;
   if (atom.op === '\\+' && ops.length === 3) return `${ops[0]}+${ops[1]}:${ops[2]}`;
   if (atom.op === '\\times' && ops.length === 3) return `${ops[0]} \\times ${ops[1]} : ${ops[2]}`;
+  const declared = showDeclaredResult(atom.op, ops);
+  if (declared) return declared;
+  if (!atom.op.startsWith('\\') && atom.op.endsWith(':')) return `${atom.op.slice(0, -1)}(${ops.slice(0, -1).join(';')}):${ops[ops.length - 1]}`;
   if (!atom.op.startsWith('\\')) return `${atom.op}(${ops.join(';')})`;
   if (ops.length === 0) return atom.op;
   if (ops.length === 1 && OPERAND_FIRST.has(atom.op)) return `${ops[0]} ${atom.op}`;
@@ -659,6 +667,108 @@ function tcRecord(holes: Map<string, Seq>): Record<string, string[]> {
   return record;
 }
 
+function patternNames(seq: Seq, into = new Set<string>()): Set<string> {
+  for (const item of seq) {
+    const atoms = item.type === 'atom' ? [item] : item.type === 'branch' && item.cond ? [item.cond] : [];
+    for (const a of atoms) if (!a.ground) for (const o of a.operands) if (!isFlagOperand(o)) into.add(o);
+    if (item.type === 'branch') {
+      patternNames(item.top, into);
+      patternNames(item.bottom, into);
+    }
+  }
+  return into;
+}
+
+/**
+ * A \\Tc rule may introduce an operand that only one side names, as in
+ * `\\Bb{i \\Pb j}{\\Tc c_1}{\\Tc c_2}` ⟺ `..., i \\Ob t, ...`. The new name is read
+ * from the other side of the step and must not occur anywhere on the first side.
+ */
+function freshSubstitutionHolds(from: Seq, to: Seq, pattern: Seq, replacement: Seq): boolean {
+  const known = patternNames(pattern);
+  const fresh = [...patternNames(replacement)].filter((n) => !known.has(n));
+  if (fresh.length === 0 || fresh.length > 3 || pattern.length === 0) return false;
+  // Compare only the innermost arm that changed, so sibling arms may reuse a name.
+  let [fa, ta] = [from, to];
+  for (;;) {
+    const inner = changedArm(fa, ta);
+    if (!inner) break;
+    [fa, ta] = inner;
+  }
+  const before = new Set<string>();
+  collectOperandNames(fa, before);
+  const after = new Set<string>();
+  collectOperandNames(ta, after);
+  const added = [...after].filter((n) => !before.has(n) && !isFlagOperand(n));
+  if (added.length !== fresh.length) return false;
+  // The new name must not be in scope from outside that arm either.
+  const outside = new Set<string>();
+  collectOutside(from, fa, outside);
+  if (added.some((n) => outside.has(n))) return false;
+
+  const assignments: string[][] = [];
+  const permute = (acc: string[]) => {
+    if (acc.length === fresh.length) assignments.push(acc);
+    else for (const n of added) if (!acc.includes(n)) permute([...acc, n]);
+  };
+  permute([]);
+
+  const walk = (seq: Seq, rebuild: (next: Seq) => Seq): boolean => {
+    for (let i = 0; i + pattern.length <= seq.length; i++) {
+      const m = tryMatchWindow(pattern, seq.slice(i, i + pattern.length));
+      if (!m || m.overlay) continue;
+      for (const names of assignments) {
+        const bind = new Map(m.bind);
+        fresh.forEach((v, k) => bind.set(v, names[k]!));
+        const repl = applySeq(replacement, bind);
+        if (repl && equalSeq(rebuild([...seq.slice(0, i), ...repl, ...seq.slice(i + pattern.length)]), to)) return true;
+      }
+    }
+    for (let i = 0; i < seq.length; i++) {
+      const item = seq[i]!;
+      if (item.type !== 'branch') continue;
+      const put = (b: Branch) => {
+        const copy = seq.slice();
+        copy[i] = b;
+        return rebuild(copy);
+      };
+      if (walk(item.top, (top) => put({ ...item, top }))) return true;
+      if (walk(item.bottom, (bottom) => put({ ...item, bottom }))) return true;
+    }
+    return false;
+  };
+  return walk(from, (s) => s);
+}
+
+/** The single branch arm holding every difference between two sequences, if there is one. */
+function changedArm(a: Seq, b: Seq): [Seq, Seq] | null {
+  if (a.length !== b.length) return null;
+  let at = -1;
+  for (let i = 0; i < a.length; i++) {
+    if (equalItem(a[i]!, b[i]!)) continue;
+    if (at >= 0) return null;
+    at = i;
+  }
+  if (at < 0) return null;
+  const x = a[at]!, y = b[at]!;
+  if (x.type !== 'branch' || y.type !== 'branch' || x.kind !== y.kind) return null;
+  if (!x.cond !== !y.cond || (x.cond && y.cond && !equalAtom(x.cond, y.cond))) return null;
+  const top = !equalSeq(x.top, y.top), bottom = !equalSeq(x.bottom, y.bottom);
+  if (top === bottom) return null;
+  return top ? [x.top, y.top] : [x.bottom, y.bottom];
+}
+
+function collectOutside(seq: Seq, arm: Seq, into: Set<string>): void {
+  if (seq === arm) return;
+  const holds = (s: Seq): boolean => s === arm || s.some((it) => it.type === 'branch' && (holds(it.top) || holds(it.bottom)));
+  for (const item of seq) {
+    if (item.type === 'branch' && (holds(item.top) || holds(item.bottom))) {
+      if (item.cond) for (const o of item.cond.operands) into.add(o);
+      collectOutside(holds(item.top) ? item.top : item.bottom, arm, into);
+    } else collectOperandNames([item], into);
+  }
+}
+
 function matchedInstance(
   stepL: Seq,
   stepR: Seq,
@@ -671,10 +781,10 @@ function matchedInstance(
   if (!instL || !instR) return null;
   const shownL = ensureCommaWrapped(showSeq(instL));
   const shownR = ensureCommaWrapped(showSeq(instR));
-  if (substitutionHolds(stepL, stepR, instL, instR)) {
+  if (substitutionHolds(stepL, stepR, instL, instR) || freshSubstitutionHolds(stepL, stepR, instL, instR)) {
     return { patternLeft: shownL, patternRight: shownR, direction: 'instantiated rule left → right' };
   }
-  if (substitutionHolds(stepL, stepR, instR, instL)) {
+  if (substitutionHolds(stepL, stepR, instR, instL) || freshSubstitutionHolds(stepR, stepL, instL, instR) || freshSubstitutionHolds(stepL, stepR, instR, instL) || freshSubstitutionHolds(stepR, stepL, instR, instL)) {
     return { patternLeft: shownR, patternRight: shownL, direction: 'instantiated rule right → left' };
   }
   return null;
@@ -981,6 +1091,16 @@ export function tryTcSubexpressionSubstitution(
   if (holeNames.size === 0) return null;
   const names = [...holeNames].sort();
 
+  // A change confined to one arm is checked on that arm alone.
+  const arms: Array<[Seq, Seq]> = [];
+  for (let inner = changedArm(stepL, stepR); inner; inner = changedArm(inner[0], inner[1])) arms.push(inner);
+  for (const [armL, armR] of arms.reverse()) {
+    if (!armL.length || !armR.length) continue;
+    const hit = alignHoleBindings(armL, armR, ruleL, ruleR);
+    const found = hit && matchedInstance(armL, armR, ruleL, ruleR, hit);
+    if (found) return resultFor(hit!, targetRight, found);
+  }
+
   const manual = manualHoleMap(ruleLeft, ruleRight, targetLeft, targetRight);
   if (manual && names.every((n) => manual.has(n))) {
     const hit = matchedInstance(stepL, stepR, ruleL, ruleR, manual);
@@ -1153,7 +1273,7 @@ function applyFresh(seq: Seq, bind: Map<string, string>, usedNames: Set<string>)
   const walkAtom = (atom: Atom): Atom | null => {
     if (atom.ground) return { type: 'atom', op: atom.op, operands: [...atom.operands], ground: true };
     const operands: string[] = [];
-    for (const pv of atom.operands) operands.push(local.get(pv) ?? fresh(pv));
+    for (const pv of atom.operands) operands.push(isFlagOperand(pv) ? pv : local.get(pv) ?? fresh(pv));
     return { type: 'atom', op: atom.op, operands, ground: true };
   };
   const walk = (items: Seq): Seq | null => {
@@ -1306,6 +1426,16 @@ function keptArmRewrites(seq: Seq, pattern: Seq, replacement: Seq): Seq[] {
       const introduced = [...usedNames].filter((name) => !before.has(name));
       const reused = reusedOdVariant(withKeep, seq, introduced);
       write([...target.slice(0, i), ...withKeep, ...target.slice(i + n)]);
+      // When the filled hole holds a branch, the kept tail belongs on the rule's own \Blb.
+      const hostAt = applied.findIndex((it) => it.type === 'branch' && it.kind === 'Blb');
+      if (hostAt >= 0 && applied.filter((it) => it.type === 'branch' && it.kind === 'Blb').length === 1) {
+        const host = applied[hostAt] as Branch;
+        if (seqHasBranch(host.top) || seqHasBranch(host.bottom)) {
+          const outer = applied.slice();
+          outer[hostAt] = { ...host, kind: keep.hostKind, top: [...host.top, ...keep.top], bottom: [...host.bottom, ...keep.bottom] };
+          write([...target.slice(0, i), ...outer, ...target.slice(i + n)]);
+        }
+      }
       if (reused) write([...target.slice(0, i), ...reused, ...target.slice(i + n)]);
       if (out.length > 12) return;
     }

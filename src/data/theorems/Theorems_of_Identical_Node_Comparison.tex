@@ -1,6 +1,6 @@
 
 \chapter{Theorems of Relationship of Identical Node Comparison}
-\section{Identical node comparison propositions to Node value  comparison propositions}
+\section{ Identical node comparison propositions to Node value  comparison propositions}
 \[,i \Ps j, \Rq , i \Od m, j \Od n, m \Pe n, m \Os, n \Os, \]
 
 \bigskip
@@ -12,9 +12,7 @@ proof:\\
 ,i \Ps j,\\\\
 \Rq, \Bb{if(i \Ps j)}{, }{, \Or,}, \\\\\\
 \Rq, i \Od m, j \Od n, \Bb{if(m \Pe n)}{,m \Os, n \Os, }{,m \Os, n \Os, \Or,}, \\\\\\
-\Rq, i \Od m,j \Od n,\Bb{m \Pe n}{,m \Os,n \Os,}{,m \Os,\Or,},\\\\\\
 \Rq, i \Od m, j \Od n, \Bb{if(m \Pe n)}{,m \Os, n \Os, }{, \Or,}, \\\\\\
-\Rq, i \Od m,j \Od n,m \Pe n,m \Os,n \Os,\\\\\\
 \Rq, i \Od m, j \Od n, \Bb{if(m \Pe n)}{, }{, \Or,},m \Os, n \Os, \\\\\\
 \Rq, i \Od m, j \Od n, m \Pe n, m \Os, n \Os,
 \end{math}
@@ -37,7 +35,7 @@ proof:\\
 \bigskip
 
 \section{ Unity}
-\[, \Rq , \Bs{if(i \Ps j)}{,}{,},\]
+\[, \Rq , \Bb{if(i \Ps j)}{,}{,},\]
 
 \bigskip
 \bigskip
@@ -65,8 +63,8 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\section{Symmetry}
-\[, \Bls{if(i \Ps j)}{,}{,} \Rq , \Bls{if(j \Ps i)}{,}{,} \]
+\section{ Symmetry}
+\[, \Blb{if(i \Ps j)}{,}{,} \Rq , \Blb{if(j \Ps i)}{,}{,} \]
 
 \bigskip
 \bigskip
@@ -78,7 +76,6 @@ proof:\\
 \Rq, i \Od t_1, j \Od t_2, \Blb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,}{,t_1 \Os, t_2 \Os,}\\\\\\
 \Rq, j \Od t_2, i \Od t_1, \Blb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,}{,t_1 \Os, t_2 \Os,}\\\\\\
 \Rq, j \Od t_2, i \Od t_1, \Blb{if(t_2 \Pe t_1)}{,t_1 \Os, t_2 \Os,}{,t_1 \Os, t_2 \Os,}\\\\\\
-\Rq, j \Od t_2,i \Od t_1,\Blb{t_2 \Pe t_1}{,t_2 \Os,t_1 \Os,}{,t_1 \Os,t_2 \Os,},\\\\\\
 \Rq, j \Od t_2, i \Od t_1, \Blb{if(t_2 \Pe t_1)}{, t_2 \Os,t_1 \Os,}{, t_2 \Os,t_1 \Os,}\\\\\\
 \Rq,  \Blb{if(j \Ps i)}{,}{,}
 \end{math}
@@ -92,7 +89,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\section{Swap}
+\section{ Swap}
 \subsection{Branch function and operator}
 \[,\Ot m, \Blb{if(i \Ps j)}{,}{,} \Rq , \Blb{if(i \Ps j)}{,\Ot m,}{,\Ot m,}\]
 
@@ -107,9 +104,7 @@ proof:\\
 \Rq,i \Od t_1,\Ot m, j \Od t_2, \Blb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,}{,t_1 \Os, t_2 \Os,} \\\\\\
 \Rq,i \Od t_1, j \Od t_2,\Ot m, \Blb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,}{,t_1 \Os, t_2 \Os,} \\\\\\
 \Rq,i \Od t_1, j \Od t_2, \Blb{if(t_1 \Pe t_2)}{,\Ot m,t_1 \Os, t_2 \Os,}{,\Ot m,t_1 \Os, t_2 \Os,} \\\\\\
-\Rq, i \Od t_1,j \Od t_2,\Blb{t_1 \Pe t_2}{,t_1 \Os,\Ot m,t_2 \Os,}{,\Ot m,t_1 \Os,t_2 \Os,},\\\\\\
 \Rq,i \Od t_1, j \Od t_2, \Blb{if(t_1 \Pe t_2)}{,t_1 \Os,\Ot m, t_2 \Os,}{,t_1 \Os,\Ot m, t_2 \Os,} \\\\\\
-\Rq, i \Od t_1,j \Od t_2,\Blb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Ot m,}{,t_1 \Os,\Ot m,t_2 \Os,},\\\\\\
 \Rq,i \Od t_1, j \Od t_2, \Blb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Ot m,}{,t_1 \Os, t_2 \Os,\Ot m,} \\\\\\
 \Rq, \Blb{if(i \Ps j)}{,\Ot m,}{,\Ot m,}
 \end{math}
@@ -135,73 +130,6 @@ proof:\\
 \bigskip
 \bigskip
 \subsection{Branch function and Branch function}
-\[, \Bb{if(i \Ps j)}{,\Bb{if(m \Ps n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Ps n)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Ps n)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},\]
-
-\bigskip
-\bigskip
-\bigskip
-\bigskip
-proof:\\
-\begin{math} 
-, \Bb{if(i \Ps j)}{,\Bb{if(m \Ps n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Ps n)}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\
-\Rq, i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Bb{if(m \Ps n)}{,\Tc c_1,}{,\Tc c_2,},}{,t_1 \Os, t_2 \Os,\Bb{if(m \Ps n)}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\\\
-\Rq, i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,t_2 \Os,\Bb{m \Ps n}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\\\
-\Rq, i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os, m \Od t_3, n \Od t_4, \Bb{if(t_3 \Pe t_4)}{,t_3 \Os, t_4 \Os,\Tc c_1,}{,t_3 \Os, t_4 \Os,\Tc c_2,},}{,t_1 \Os, t_2 \Os, m \Od t_3, n \Od t_4, \Bb{if(t_3 \Pe t_4)}{,t_3 \Os, t_4 \Os,\Tc c_3,}{,t_3 \Os, t_4 \Os,\Tc c_4,},},\\\\\\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,m \Od t_3,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,t_2 \Os,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,m \Od t_3,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,m \Od t_3,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,m \Od t_3,t_1 \Os,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,m \Od t_3,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,m \Od t_3,t_1 \Os,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,m \Od t_3,t_1 \Os,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,m \Od t_3,t_1 \Os,n \Od t_4,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,m \Od t_3,t_1 \Os,t_2 \Os,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,m \Od t_3,t_1 \Os,n \Od t_4,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,m \Od t_3,t_1 \Os,n \Od t_4,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,m \Od t_3,n \Od t_4,t_1 \Os,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,m \Od t_3,t_1 \Os,n \Od t_4,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,m \Od t_3,n \Od t_4,t_1 \Os,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,m \Od t_3,n \Od t_4,t_1 \Os,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,m \Od t_3,\Bb{t_1 \Pe t_2}{,n \Od t_4,t_1 \Os,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_4 \Os,\Tc c_2,},}{,n \Od t_4,t_1 \Os,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq, i \Od t_1, j \Od t_2, m \Od t_3, n \Od t_4, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os, \Bb{if(t_3 \Pe t_4)}{,t_3 \Os, t_4 \Os,\Tc c_1,}{,t_3 \Os, t_4 \Os,\Tc c_2,},}{,t_1 \Os, t_2 \Os, \Bb{if(t_3 \Pe t_4)}{,t_3 \Os, t_4 \Os,\Tc c_3,}{,t_3 \Os, t_4 \Os,\Tc c_4,},},\\\\\\\\\\
-\Rq,i \Od t_1,j \Od t_2,m \Od t_3,n \Od t_4,\Bb{t_1 \Pe t_2}{,t_1 \Os,\Bb{t_3 \Pe t_4}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,t_2 \Os,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,m \Od t_3,n \Od t_4,\Bb{t_1 \Pe t_2}{,t_1 \Os,\Bb{t_3 \Pe t_4}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,\Bb{t_3 \Pe t_4}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,j \Od t_2,m \Od t_3,n \Od t_4,\Bb{t_1 \Pe t_2}{,\Bb{t_3 \Pe t_4}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,},}{,t_1 \Os,\Bb{t_3 \Pe t_4}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,}{,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq, i \Od t_1, j \Od t_2, m \Od t_3, n \Od t_4, \Bb{if(t_1 \Pe t_2)}{, \Bb{if(t_3 \Pe t_4)}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_2,},}{, \Bb{if(t_3 \Pe t_4)}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_3,}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_4,},},\\\\\\\\\\
-\Rq, i \Od t_1, j \Od t_2, m \Od t_3, n \Od t_4, \Bb{if(t_3 \Pe t_4)}{, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_3,},}{, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_4,},},\\\\\\\\\\
-\Rq,i \Od t_1,m \Od t_3,j \Od t_2,n \Od t_4,\Bb{t_3 \Pe t_4}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,i \Od t_1,m \Od t_3,n \Od t_4,j \Od t_2,\Bb{t_3 \Pe t_4}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,i \Od t_1,n \Od t_4,j \Od t_2,\Bb{t_3 \Pe t_4}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,i \Od t_1,j \Od t_2,\Bb{t_3 \Pe t_4}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,i \Od t_1,\Bb{t_3 \Pe t_4}{,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,  m \Od t_3, n \Od t_4, \Bb{if(t_3 \Pe t_4)}{,i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_3,},}{, i \Od t_1, j \Od t_2,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,t_3 \Os, t_4 \Os,\Tc c_4,},},\\\\\\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_3 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_3 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_3 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_3 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_3 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_3 \Os,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_4 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_4 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_4 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,t_4 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_4 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,\Bb{t_1 \Pe t_2}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_4 \Os,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,i \Od t_1,t_3 \Os,j \Od t_2,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,i \Od t_1,j \Od t_2,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,i \Od t_1,t_4 \Os,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,t_3 \Os,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,t_3 \Os,j \Od t_2,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,t_3 \Os,i \Od t_1,j \Od t_2,t_4 \Os,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,m \Od t_3,n \Od t_4,\Bb{t_3 \Pe t_4}{,t_3 \Os,t_4 \Os,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,t_3 \Os,i \Od t_1,t_4 \Os,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\\\\
-\Rq,  m \Od t_3, n \Od t_4, \Bb{if(t_3 \Pe t_4)}{,t_3 \Os, t_4 \Os,i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_3,},}{,t_3 \Os, t_4 \Os, i \Od t_1, j \Od t_2,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\\\\\\\\\
-\Rq, \Bb{m \Ps n}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_1,}{,t_1 \Os,t_2 \Os,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\
-\Rq, \Bb{m \Ps n}{,\Bb{i \Ps j}{,\Tc c_1,}{,\Tc c_3,},}{,i \Od t_1,j \Od t_2,\Bb{t_1 \Pe t_2}{,t_1 \Os,t_2 \Os,\Tc c_2,}{,t_1 \Os,t_2 \Os,\Tc c_4,},},\\
-\Rq, \Bb{if(m \Ps n)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},
-\end{math}
-
-
 
 \bigskip
 \bigskip
@@ -209,12 +137,94 @@ proof:\\
 \bigskip
 \[, \Bb{if(i \Ps j)}{,\Bb{if(m \Pe n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pe n)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Pe n)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},\]
 
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+, \Bb{if(i \Ps j)}{,\Bb{if(m \Pe n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pe n)}{,\Tc c_3,}{,\Tc c_4,},},\\
+\\
+\\
+\\
+\Rq, i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Bb{if(m \Pe n)}{,\Tc c_1,}{,\Tc c_2,},}{,t_1 \Os, t_2 \Os,\Bb{if(m \Pe n)}{,\Tc c_3,}{,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,\Bb{if(m \Pe n)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_2,},}{,\Bb{if(m \Pe n)}{,t_1 \Os, t_2 \Os,\Tc c_3,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, i \Od t_1, j \Od t_2, \Bb{if(m \Pe n)}{,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_3,},}{,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, \Bb{if(m \Pe n)}{, i \Od t_1, j \Od t_2,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_3,},}{, i \Od t_1, j \Od t_2,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, \Bb{if(m \Pe n)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},
+\end{math}
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
 
 \bigskip
 \bigskip
 \bigskip
 \bigskip
 \[, \Bb{if(i \Ps j)}{,\Bb{if(m \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pu)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Pu)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},\]
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+
+
+
+\[, \Bb{if(i \Ps j)}{,\Bb{if(m \Ps n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Ps n)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Ps n)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},\]
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+, \Bb{if(i \Ps j)}{,\Bb{if(m \Ps n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Ps n)}{,\Tc c_3,}{,\Tc c_4,},},\\
+\\
+\\
+\\
+\Rq, i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Bb{if(m \Ps n)}{,\Tc c_1,}{,\Tc c_2,},}{,t_1 \Os, t_2 \Os,\Bb{if(m \Ps n)}{,\Tc c_3,}{,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, i \Od t_1, j \Od t_2, \Bb{if(t_1 \Pe t_2)}{,\Bb{if(m \Ps n)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_2,},}{,\Bb{if(m \Ps n)}{,t_1 \Os, t_2 \Os,\Tc c_3,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, i \Od t_1, j \Od t_2, \Bb{if(m \Ps n)}{,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_3,},}{,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, \Bb{if(m \Ps n)}{, i \Od t_1, j \Od t_2,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_1,}{,t_1 \Os, t_2 \Os,\Tc c_3,},}{, i \Od t_1, j \Od t_2,\Bb{if(t_1 \Pe t_2)}{,t_1 \Os, t_2 \Os,\Tc c_2,}{,t_1 \Os, t_2 \Os,\Tc c_4,},},\\
+\\
+\\
+\\
+\\
+\Rq, \Bb{if(m \Ps n)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Ps j)}{,\Tc c_2,}{,\Tc c_4,},},
+\end{math}
+\bigskip
+\bigskip
+\bigskip
+\bigskip
 
 
 \bigskip
@@ -268,7 +278,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\subsection{Propositions and operator}
+\subsection{ Propositions and operator}
 \[, i \Ps j, \Ot m, \Rq , \Ot m, i \Ps j,\]
 \[, i \Ps j, \Og m, \Rq , \Og m, i \Ps j,\]
 
@@ -300,6 +310,7 @@ proof:\\
 \subsection{ Propositions and Propositions}
 \[,i \Ps j, m \Ps n, \Rq , m \Ps n, i \Ps j,\]
 \[,i \Ps j, m \nPs n, \Rq , m \nPs n, i \Ps j,\]
+%\[,i \nPs j, m \Ps n, \Rq , m \Ps n, i \nPs j,\]
 \[,i \nPs j, m \nPs n, \Rq , m \nPs n, i \nPs j,\]
 
 
@@ -356,34 +367,42 @@ proof:\\
 proof:\\
 \begin{math} 
 , \Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, \Bb{if(m_1 \Pe n_1)}{, m_1 \Os, n_1 \Os, \Tc c_1,}{, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, \Bb{if(m_1 \Pe n_1)}{,  \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, j \Od n_2, n_2 \Os,\Bb{if(m_1 \Pe n_1)}{,  \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, j \Od n_2, \Bb{if(m_1 \Pe n_1)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, j \Od n_2, n_1 \Pe n_2, \Bb{if(m_1 \Pe n_1)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, j \Od n_2, n_1 \Pe n_2, \Bb{if(m_1 \Pe n_2)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_1, j \Od n_2,  \Bb{if(m_1 \Pe n_2)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq,i \Od m_1,j \Od n_2,j \Od n_1,\Bb{m_1 \Pe n_2}{,n_2 \Os,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,n_2 \Os,m_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od m_1,j \Od n_2,\Bb{m_1 \Pe n_2}{,j \Od n_1,n_2 \Os,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,j \Od n_1,n_2 \Os,m_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od m_1,j \Od n_2,\Bb{m_1 \Pe n_2}{,n_2 \Os,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,j \Od n_1,n_2 \Os,m_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od m_1,j \Od n_2,\Bb{m_1 \Pe n_2}{,n_2 \Os,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,n_2 \Os,j \Od n_1,m_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq, i \Od m_1, j \Od n_2,  \Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,  j \Od n_1, n_1 \Os, \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_1, j \Od n_2,  \Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_1,  \Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_1, i \Od m_2, m_2 \Os,  \Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_1, i \Od m_2,  \Bb{if(m_1 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_1, i \Od m_2,  m_1 \Pe m_2, \Bb{if(m_1 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_1, i \Od m_2,  m_1 \Pe m_2, \Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_1, i \Od m_2, \Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq,j \Od n_2,i \Od m_2,i \Od m_1,\Bb{m_2 \Pe n_2}{,m_2 \Os,n_2 \Os,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,m_2 \Os,n_2 \Os,m_1 \Os,\Tc c_2,},\\\\\
-\Rq,j \Od n_2,i \Od m_2,\Bb{m_2 \Pe n_2}{,i \Od m_1,m_2 \Os,n_2 \Os,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,i \Od m_1,m_2 \Os,n_2 \Os,m_1 \Os,\Tc c_2,},\\\\\
-\Rq,j \Od n_2,i \Od m_2,\Bb{m_2 \Pe n_2}{,m_2 \Os,i \Od m_1,n_2 \Os,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,i \Od m_1,m_2 \Os,n_2 \Os,m_1 \Os,\Tc c_2,},\\\\\
-\Rq,j \Od n_2,i \Od m_2,\Bb{m_2 \Pe n_2}{,m_2 \Os,i \Od m_1,n_2 \Os,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,m_2 \Os,i \Od m_1,n_2 \Os,m_1 \Os,\Tc c_2,},\\\\\
-\Rq,j \Od n_2,i \Od m_2,\Bb{m_2 \Pe n_2}{,m_2 \Os,n_2 \Os,i \Od m_1,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,m_2 \Os,i \Od m_1,n_2 \Os,m_1 \Os,\Tc c_2,},\\\\\
-\Rq, j \Od n_2, i \Od m_2, \Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  i \Od m_1, j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os,  i \Od m_1, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
-\Rq, j \Od n_2, i \Od m_2, \Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  i \Od m_1, j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os,  \Tc c_2,},\\\\\\\\\\
-\Rq, i \Od m_2, j \Od n_2, \Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  i \Od m_1, j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os,  \Tc c_2,},\\\\\\\\\\
-\Rq, \Bb{i \Ps j}{,i \Od m_1,j \Od n_1,\Bb{m_1 \Pe n_1}{,m_1 \Os,n_1 \Os,\Tc c_1,}{,m_1 \Os,n_1 \Os,\Tc c_3,},}{,\Tc c_2,},\\
+\Rq, i \Od m_1, j \Od n_1,\\\\\\
+\Bb{if(m_1 \Pe n_1)}{, m_1 \Os, n_1 \Os, \Tc c_1,}{, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_1, \\\\\\
+\Bb{if(m_1 \Pe n_1)}{,  \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_1, j \Od n_2, n_2 \Os,\\\\\\
+\Bb{if(m_1 \Pe n_1)}{,  \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_1, j \Od n_2, \\\\\\
+\Bb{if(m_1 \Pe n_1)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_1, j \Od n_2, n_1 \Pe n_2, \\\\\\
+\Bb{if(m_1 \Pe n_1)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_1, j \Od n_2, n_1 \Pe n_2, \\\\\\
+\Bb{if(m_1 \Pe n_2)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_1, j \Od n_2, \\\\\\
+\Bb{if(m_1 \Pe n_2)}{,n_2 \Os, \Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_2,  \\\\\\
+\Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,  j \Od n_1, n_1 \Os, \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_1, j \Od n_2, \\\\\\
+\Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_1,  \\\\\\
+\Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_1, i \Od m_2, m_2 \Os,  \\\\\\
+\Bb{if(m_1 \Pe n_2)}{,n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{,n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_1, i \Od m_2, \\\\\\
+\Bb{if(m_1 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_1, i \Od m_2,  m_1 \Pe m_2, \\\\\\
+\Bb{if(m_1 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_1, i \Od m_2,  m_1 \Pe m_2, \\\\\\
+\Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_1, i \Od m_2, \\\\\\
+\Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_2, \\\\\\
+\Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  i \Od m_1, j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os,  i \Od m_1, m_1 \Os,   \Tc c_2,},\\\\\\\\\\
+\Rq, j \Od n_2, i \Od m_2, \\\\\\
+\Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  i \Od m_1, j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os,  \Tc c_2,},\\\\\\\\\\
+\Rq, i \Od m_2, j \Od n_2, \\\\\\
+\Bb{if(m_2 \Pe n_2)}{, m_2 \Os, n_2 \Os,  i \Od m_1, j \Od n_1,\Bb{if(m_1 \Pe n_1)}{,m_1 \Os, n_1 \Os, \Tc c_1,}{,m_1 \Os, n_1 \Os, \Tc c_3,},}{, m_2 \Os, n_2 \Os,  \Tc c_2,},\\\\\\\\\\
 \Rq, \Bb{if(i \Ps j)}{,\Bb{if(i \Ps j)}{,\Tc c_1,}{,\Tc c_3,},}{,\Tc c_2,},
 \end{math}
 
@@ -425,7 +444,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\section{Substitution}
+\section{ Substitution}
 \subsection{Propositions with branch function}
 \[,i \Ps j, \Bb{if(j \Ps m)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,i \Ps j, \Bb{if(i \Ps m)}{,\Tc c_1,}{,\Tc c_2,}, \]
 
@@ -437,50 +456,52 @@ proof:\\
 \begin{math} 
 ,i \Ps j, \Bb{if(j \Ps m)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\
 \Rq, i \Od p_1, j \Od n_1, p_1 \Pe n_1 , p_1 \Os, n_1 \Os, \Bb{if(j \Ps m)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_1,j \Od n_1,p_1 \Pe n_1,p_1 \Os,\Bb{j \Ps m}{,n_1 \Os,\Tc c_1,}{,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_1, j \Od n_1, p_1 \Pe n_1 ,  \Bb{if(j \Ps m)}{,p_1 \Os, n_1 \Os,\Tc c_1,}{,p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1, p_1 \Pe n_1 ,  j \Od n_2, m \Od t, \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2, p_1 \Pe n_1 , m \Od t, \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2, n_1 \Pe n_2, p_1 \Pe n_1 , m \Od t, \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1,j \Od n_1,j \Od n_2,n_1 \Pe n_2,n_1 \Pe p_1,m \Od t,\Bb{n_2 \Pe t}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_1,j \Od n_1,j \Od n_2,n_1 \Pe n_2,n_2 \Pe p_1,m \Od t,\Bb{n_2 \Pe t}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2, n_1 \Pe n_2, p_1 \Pe n_2 , m \Od t, \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  p_1 \Pe n_2 , m \Od t, \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  m \Od t,  p_1 \Pe n_2 ,\Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  m \Od t,  p_1 \Pe n_2 ,\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,   p_1 \Pe n_2 , m \Od t,\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  n_1 \Pe n_2,  p_1 \Pe n_2 , m \Od t,\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1,j \Od n_1,j \Od n_2,n_1 \Pe n_2,n_2 \Pe p_1,m \Od t,\Bb{p_1 \Pe t}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_1,j \Od n_1,j \Od n_2,n_1 \Pe n_2,n_1 \Pe p_1,m \Od t,\Bb{p_1 \Pe t}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  n_1 \Pe n_2,  p_1 \Pe n_1 , m \Od t,\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  p_1 \Pe n_1 , m \Od t,\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq,i \Od p_1,j \Od n_1,p_1 \Pe n_1,j \Od n_2,m \Od t,\Bb{p_1 \Pe t}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od p_1,j \Od n_1,p_1 \Pe n_1,m \Od t,j \Od n_2,\Bb{p_1 \Pe t}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , m \Od t,\Bb{if(p_1 \Pe t)}{, j \Od n_2,n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, j \Od n_2,n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq,i \Od p_1,j \Od n_1,p_1 \Pe n_1,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,j \Od n_2,n_2 \Os,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2, p_2 \Os, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2,i \Od p_1,p_2 \Os,j \Od n_1,p_1 \Pe n_1,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_2,i \Od p_1,j \Od n_1,p_2 \Os,p_1 \Pe n_1,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_2, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , p_2 \Os, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2, i \Od p_1, p_2 \Pe p_1, j \Od n_1,    p_1 \Pe n_1 , p_2 \Os, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2, i \Od p_1, j \Od n_1,   p_2 \Pe p_1,  p_1 \Pe n_1 , p_2 \Os, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2, i \Od p_1, j \Od n_1,   p_2 \Pe p_1,  p_2 \Pe n_1 , p_2 \Os, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2, i \Od p_1,   p_2 \Pe p_1, j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2, i \Od p_1,  j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Od p_2,j \Od n_1,i \Od p_1,p_2 \Pe n_1,p_2 \Os,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_2,j \Od n_1,p_2 \Pe n_1,i \Od p_1,p_2 \Os,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Od p_2,   j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, i \Od p_1, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq,i \Od p_2,j \Od n_1,p_2 \Pe n_1,p_2 \Os,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,t \Os,n_1 \Os,p_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od p_2,j \Od n_1,p_2 \Pe n_1,p_2 \Os,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,n_1 \Os,t \Os,p_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,n_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od p_2,j \Od n_1,p_2 \Pe n_1,p_2 \Os,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,n_1 \Os,t \Os,p_1 \Os,\Tc c_1,}{,t \Os,n_1 \Os,p_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od p_2,j \Od n_1,p_2 \Pe n_1,p_2 \Os,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,n_1 \Os,t \Os,p_1 \Os,\Tc c_1,}{,n_1 \Os,t \Os,p_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od p_2,j \Od n_1,p_2 \Pe n_1,p_2 \Os,i \Od p_1,m \Od t,n_1 \Os,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,\Tc c_2,},\\\\\
-\Rq,i \Od p_2,j \Od n_1,p_2 \Pe n_1,p_2 \Os,i \Od p_1,n_1 \Os,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,\Tc c_2,},\\\\\
-\Rq, i \Od p_2,   j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, n_1 \Os,i \Od p_1, m \Od t,\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, \Tc c_1,}{, t \Os, p_1 \Os,\Tc c_2,}, \\\\\\\\
-\Rq, i \Ps j,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,t \Os,p_1 \Os,\Tc c_1,}{,t \Os,p_1 \Os,\Tc c_2,},\\
-\Rq, i \Ps j,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,p_1 \Os,t \Os,\Tc c_1,}{,t \Os,p_1 \Os,\Tc c_2,},\\
-\Rq, i \Ps j,i \Od p_1,m \Od t,\Bb{p_1 \Pe t}{,p_1 \Os,t \Os,\Tc c_1,}{,p_1 \Os,t \Os,\Tc c_2,},\\
+\Rq, i \Od p_1, j \Od n_1, p_1 \Pe n_1 , \\\\\\
+\Bb{if(j \Ps m)}{,p_1 \Os, n_1 \Os,\Tc c_1,}{,p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1, p_1 \Pe n_1 ,  j \Od n_2, m \Od t, \\\\\\
+ \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2, p_1 \Pe n_1 , m \Od t,  \\\\\\
+\Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2, n_1 \Pe n_2, p_1 \Pe n_1 , m \Od t, \\\\\\
+ \Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2, n_1 \Pe n_2, p_1 \Pe n_2 , m \Od t,  \\\\\\
+\Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  p_1 \Pe n_2 , m \Od t,  \\\\\\
+\Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  m \Od t,  p_1 \Pe n_2 , \\\\\\
+\Bb{if(n_2 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  m \Od t,  p_1 \Pe n_2 , \\\\\\
+\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,   p_1 \Pe n_2 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  n_1 \Pe n_2,  p_1 \Pe n_2 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  n_1 \Pe n_2,  p_1 \Pe n_1 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,  j \Od n_2,  p_1 \Pe n_1 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, j \Od n_2,n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, j \Od n_2,n_2 \Os, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, p_2 \Os, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, i \Od p_1, j \Od n_1,    p_1 \Pe n_1 , p_2 \Os, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, i \Od p_1, p_2 \Pe p_1, j \Od n_1,    p_1 \Pe n_1 , p_2 \Os, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, i \Od p_1, j \Od n_1,   p_2 \Pe p_1,  p_1 \Pe n_1 , p_2 \Os, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, i \Od p_1, j \Od n_1,   p_2 \Pe p_1,  p_2 \Pe n_1 , p_2 \Os, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, i \Od p_1,   p_2 \Pe p_1, j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2, i \Od p_1,  j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2,   j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, i \Od p_1, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_1,}{, t \Os, p_1 \Os, n_1 \Os,\Tc c_2,}, \\\\\\\\
+\Rq, i \Od p_2,   j \Od n_1,  p_2 \Pe n_1 , p_2 \Os, n_1 \Os,i \Od p_1, m \Od t, \\\\\\
+\Bb{if(p_1 \Pe t)}{, t \Os, p_1 \Os, \Tc c_1,}{, t \Os, p_1 \Os,\Tc c_2,}, \\\\\\\\
 \Rq ,i \Ps j, \Bb{if(i \Ps m)}{,\Tc c_1,}{,\Tc c_2,},
 \end{math}
 
@@ -604,4 +625,4 @@ proof:\\
 
 \[,i \nPs j, i \Ps j, \Rq , \Or,\]
 
-\newpage
+

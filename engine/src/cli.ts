@@ -10,7 +10,7 @@
 
 import { dagToExpr, exprToDAG } from './dag/index';
 import { checkGrammar } from './grammarChecker';
-import { checkInferenceRules } from './inferenceRules/index';
+import { checkOneRule as checkInferenceRules } from './strict/chain';
 
 function args(): string[] {
   return process.argv.slice(2);
@@ -55,7 +55,6 @@ function cmdCheck(targetLeft: string, targetRight: string, ruleLeft: string, rul
     process.exit(0);
   }
   console.log('no match');
-  if (result.grammarError) console.log(result.grammarError);
   process.exit(1);
 }
 

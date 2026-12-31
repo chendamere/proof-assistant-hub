@@ -126,13 +126,15 @@ function extractOperands(expression: string): Array<{ value: string; index: numb
   // 4. Numbers: 1, 2, 42, etc. (but not as part of functions or subscripts)
   const numberPattern = /\b(\d+)\b/g;
   variablePattern.lastIndex = 0;
+  const hasNamedOperands = matches.some((m) => m.type === 'variable');
   while ((match = numberPattern.exec(expression)) !== null) {
     const isInFunction = matches.some(m => 
       match.index >= m.index && match.index < m.endIndex
     );
     // Skip if it's part of a subscript
     const isSubscript = expression.substring(Math.max(0, match.index - 2), match.index).endsWith('_');
-    if (!isInFunction && !isSubscript) {
+    // Numerals beside named operands are the constants 0 and 1, not variables.
+    if (!isInFunction && !isSubscript && !hasNamedOperands) {
       matches.push({ 
         value: match[1], 
         index: match.index, 

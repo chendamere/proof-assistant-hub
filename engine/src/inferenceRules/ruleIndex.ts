@@ -37,6 +37,8 @@ export interface RuleIndex {
   tcRules: IndexedRule[];
   /** Operator set per rule id (union of left and right). Includes non-\Tc ops for Tc rules. */
   ruleOpSets: Map<string, Set<string>>;
+  /** Rules with an empty side; their operators need not occur on both sides of a step. */
+  generative?: Set<string>;
   /** Op count of pattern side (min of left, right) for ordering - smaller first */
   rulePatternSize: Map<string, number>;
   /** Per-\Tc-rule skeleton for candidate filtering */
@@ -96,6 +98,7 @@ export function buildRuleIndex(
   const ruleOpSets = new Map<string, Set<string>>();
   const rulePatternSize = new Map<string, number>();
   const tcMeta = new Map<string, TcRuleMeta>();
+  const generative = new Set<string>();
   const dagCache = sharedDagCache ?? new Map<string, DAGStructure<ExprNodeData>>();
 
   const cachedDag = (expr: string): { norm: string; dag: DAGStructure<ExprNodeData> } => {
@@ -149,6 +152,7 @@ export function buildRuleIndex(
       const opsRight = extractOperators(rightDAG);
       const opsUnion = new Set<string>([...opsLeft, ...opsRight]);
       ruleOpSets.set(rule.id, opsUnion);
+      if (opLeft === 0 || opRight === 0) generative.add(rule.id);
       rulePatternSize.set(rule.id, Math.min(opLeft, opRight));
 
       const bucket = byDelta.get(delta) ?? [];
@@ -159,7 +163,7 @@ export function buildRuleIndex(
     }
   }
 
-  return { byDelta, tcRules, ruleOpSets, rulePatternSize, tcMeta, dagCache };
+  return { byDelta, tcRules, ruleOpSets, generative, rulePatternSize, tcMeta, dagCache };
 }
 
 function setIntersects(a: Set<string>, b: Set<string>): boolean {
@@ -228,7 +232,7 @@ export function getRulesForTransition(
     for (const r of [...bucketPos, ...bucketNeg]) {
       if (seen.has(r.id)) continue;
       const ruleOps = index.ruleOpSets?.get(r.id);
-      if (ruleOps && transitionOps.size > 0 && !setIntersects(ruleOps, transitionOps)) continue;
+      if (ruleOps && transitionOps.size > 0 && !index.generative?.has(r.id) && !setIntersects(ruleOps, transitionOps)) continue;
       seen.add(r.id);
       result.push(r);
     }

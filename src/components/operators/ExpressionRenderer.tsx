@@ -96,6 +96,12 @@ interface ExpressionRendererProps {
 export function formatExpressionForDisplay(expr: string): string {
   return expr
     .replace(/\\sim\b/g, '~')
+    .replace(/\\(n?)Pnme\b/g, (_, n) => `${n ? '!' : ''}≥`)
+    .replace(/\\(n?)Pnle\b/g, (_, n) => `${n ? '!' : ''}≤`)
+    .replace(/\\(n?)Nul\b/g, (_, n) => `${n ? '!' : ''}∅`)
+    .replace(/\\varnothing\b/g, '∅')
+    .replace(/\\Ri\b/g, '⇒')
+    .replace(/\\Rq\b/g, '⇔')
     .replace(/R\\_/g, 'R_');
 }
 

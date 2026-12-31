@@ -16,6 +16,10 @@ export {
 } from './inferenceRules/index';
 export type { CheckInferenceRulesOptions, MatchPosition, InferenceRule } from './inferenceRules/index';
 
+export { justify, checkOneRule } from './strict/chain';
+export type { ChainStep, Justification } from './strict/chain';
+export { checkProof, obligations } from './strict/proof';
+
 export { normalizeSpacing, ensureCommaWrapped } from './inferenceRules/utils';
 export { trySubstitutionByMatchPairs } from './inferenceRules/substitution';
 export { buildRuleIndex, getRulesForTransition } from './inferenceRules/ruleIndex';

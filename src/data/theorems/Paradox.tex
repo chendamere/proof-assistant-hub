@@ -20,7 +20,10 @@ proof:\\
 \bigskip
 \bigskip
 
+\[, \Rq , \Or , \Ri , \Rq , \Tc c,\]
 
+\bigskip
+\bigskip
 
 \[, i \Pe j, \Rq ,i \nPe j, \Ri , \Rq , \Or ,\]
 proof:\\
@@ -67,7 +70,7 @@ proof:\\
 \bigskip
 \section{Definition of paradox}
   paradox:  " This statement is false." 
-\[,\Blb{if(Pdx)}{,}{,} \Rq , \Bb{if(Pdx)}{, \Ot m, m \Od n, m \Os,}{, \Ot n,}, \Blb{if(n \Pu)}{, n \Os, }{, n \Os, }\]
+\[,\Blb{if(Pdx)}{,}{,} \Rq , \Bb{if(Pdx)}{, \nNul:n,}{, \Nul:n,}, \Blb{if(n \Pu)}{, n \Os, }{, n \Os, }\]
 
 
 \[, Pdx, \Rq , \Bb{if(Pdx)}{, }{, \Or,}, \]
@@ -86,17 +89,17 @@ proof:\\
 , Pdx, \\\\
 \Rq, \Bb{if(Pdx)}{,}{, \Or,},  \\\\
 \\
-\Rq, \Bb{if(Pdx)}{, \Ot m, m \Od n, m \Os,}{, \Ot n,}, \Bb{if(n \Pu)}{, n \Os, }{, n \Os, \Or, },  \\\\
+\Rq, \Bb{if(Pdx)}{,\nNul:n,}{,\Nul:n,}, \Bb{if(n \Pu)}{, n \Os, }{, n \Os, \Or, },  \\\\
 \\
-\Rq, \Bb{if(Pdx)}{, \Ot m, m \Od n, m \Os,}{, \Ot n,}, n \Pu, n \Os,  \\\\
+\Rq, \Bb{if(Pdx)}{,\nNul:n,}{,\Nul:n,}, n \Pu, n \Os,  \\\\
 \\
-\Rq, \Bb{if(Pdx)}{, \Ot m, m \Od n, n \Pu, n \Os, m \Os,}{, \Ot n, n \Pu, n \Os,},  \\\\
+\Rq, \Bb{if(Pdx)}{, \nNul:n, n \Pu, n \Os, }{,\Nul:n, n \Pu, n \Os,},  \\\\
 \\
-\Rq, \Bb{if(Pdx)}{, \Ot m, m \Od n, n \nPu, n \Pu, n \Os, m \Os,}{, \Ot n, n \Os,},  \\\\
+\Rq, \Bb{if(Pdx)}{, \nNul:n ,n \nPu, n \Pu, n \Os, }{,\Nul:n ,n \Os,},  \\\\
 \\
-\Rq, \Bb{if(Pdx)}{, \Ot m, m \Od n, \Or, n \Os, m \Os,}{, \Ot n, n \Os,},  \\\\
+\Rq, \Bb{if(Pdx)}{, \nNul:n ,  \Or, n \Os, }{,},  \\\\
 \\
-\Rq, \Bb{if(Pdx)}{, \Ot m, m \Od n, \Or,}{,},  \\\\
+\Rq, \Bb{if(Pdx)}{, \nNul:n, \Or,}{,},  \\\\
 \\
 \Rq, \Bb{if(Pdx)}{, \Or,}{,},  \\\\
 \\
@@ -116,7 +119,5 @@ Because  the recursive function if(pdx) is infinite,rule
 %\[,\Bb{if(Pdx)}{, \Tc c_1,}{, \Tc c_2,},  \Rq ,\Bb{if(Pdx)}{, Pdx, \Tc c_1,}{, \Tc c_2,}, \]
 %\[,\Bb{if(Pdx)}{, \Tc c_1,}{, \Tc c_2,},  \Rq ,\Bb{if(Pdx)}{, \Tc c_1,}{, !Pdx, \Tc c_2,}, \]
 does not exist.
-So we can't get rule of contradiction:
+So we can't get the rule of contradiction:
 \[, \Rq , \Or,\]
-
-\newpage

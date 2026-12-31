@@ -38,7 +38,9 @@ export function MatchInfoDisplay({
         className="flex items-center gap-2 w-full text-left hover:bg-green-500/10 rounded px-1 py-0.5 -mx-1 -my-0.5"
       >
         <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400 shrink-0" />
-        <span className="font-medium text-green-700 dark:text-green-300">Check passed</span>
+        <span className="font-medium text-green-700 dark:text-green-300 shrink-0">
+          Check passed{matchInfo.chain && matchInfo.chain.length > 1 ? ` (${matchInfo.chain.length} steps)` : ''}
+        </span>
         {(matchInfo.ruleLeft != null || matchInfo.ruleRight != null) && (
           <span className="text-muted-foreground font-mono text-[11px] truncate flex-1 min-w-0 inline-flex items-center gap-0.5">
             <ExpressionRenderer expression={matchInfo.ruleLeft ?? ','} size={EXPR_SIZE_SM} />
@@ -82,6 +84,23 @@ export function MatchInfoDisplay({
                 <ExpressionRenderer expression={instantiatedRight ?? matchInfo.ruleRight ?? ','} size={EXPR_SIZE_SM} />
               </div>
             </div>
+          )}
+          {matchInfo.chain && matchInfo.chain.length > 1 && (
+            <ol className="space-y-2 max-h-80 overflow-y-auto">
+              {matchInfo.chain.map((step, i) => (
+                <li key={i} className="border-l-2 border-green-500/30 pl-2">
+                  <div className="text-muted-foreground inline-flex items-center gap-0.5 flex-wrap">
+                    <span className="mr-1">{i + 1}.</span>
+                    <ExpressionRenderer expression={step.ruleLeft} size={14} />
+                    <EquivalenceSymbol size={14} className="shrink-0" />
+                    <ExpressionRenderer expression={step.ruleRight} size={14} />
+                  </div>
+                  <div className="mt-0.5">
+                    <ExpressionRenderer expression={step.result} size={EXPR_SIZE_SM} />
+                  </div>
+                </li>
+              ))}
+            </ol>
           )}
           {startNodeDesc && (
             <div>

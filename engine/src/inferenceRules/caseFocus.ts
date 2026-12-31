@@ -2562,11 +2562,60 @@ export function matchesNpcAlongOc(left: string, right: string): boolean {
   return go(topItems(left), topItems(right));
 }
 
-/** Combined derived Bb helpers for chapter-14/16 shell/arm redistributes. */
-export function matchesDerivedBbTransition(left: string, right: string): boolean {
+/**
+ * IsCpo(i;r) is defined as `i \nPc r, r \Pu` and IsCpm(i;j;r) as
+ * `i \nPc r, j \nPc r, r \Pu`. Any exchange between such a condition and a
+ * proposition (or another such condition) is realizable by unfolding the
+ * condition, exchanging the propositions, and folding it again.
+ */
+export function matchesIsConditionReorder(left: string, right: string): boolean {
+  const isCond = (x: string) => /^IsCp[om]\(/.test(x);
+  if (!/IsCp[om]\(/.test(left)) return false;
+  const k = (x: string) => x.replace(/\s+/g, '');
+  const L = topItems(left).map(k);
+  const R = topItems(right).map(k);
+  if (L.length !== R.length || L.length < 2) return false;
+  const isFact = (x: string) =>
+    /^[A-Za-z][A-Za-z0-9_]*\\n?P[a-z]+([A-Za-z][A-Za-z0-9_]*)?$/.test(x) || /^\\In\\P[sn][A-Za-z][A-Za-z0-9_]*$/.test(x);
+  const ids = (x: string) => new Set(x.replace(/\\[A-Z][a-z]*|\\nP[a-z]+/g, ' ').match(/[A-Za-z][A-Za-z0-9_]*/g) ?? []);
+  const commute = (x: string, y: string) => {
+    if (/\\Or|^\\B/.test(x) || /^\\B/.test(y) || /\\Or/.test(y)) return false;
+    if ((isCond(x) || isFact(x)) && (isCond(y) || isFact(y))) return true;
+    const a = ids(x);
+    for (const v of ids(y)) if (a.has(v)) return false;
+    return true;
+  };
+  const used = new Array(R.length).fill(false);
+  const pos: number[] = [];
+  for (const x of L) {
+    const j = R.findIndex((y, q) => !used[q] && y === x);
+    if (j < 0) return false;
+    used[j] = true;
+    pos.push(j);
+  }
+  let touched = false;
+  for (let a = 0; a < L.length; a++)
+    for (let b = a + 1; b < L.length; b++)
+      if (pos[a]! > pos[b]!) {
+        if (!commute(L[a]!, L[b]!)) return false;
+        if (isCond(L[a]!) || isCond(L[b]!)) touched = true;
+      }
+  return touched;
+}
+
+/**
+ * Retired. These pattern checks accepted steps without a chain of library rules,
+ * so nothing is accepted through them any more. Use justify() in ../strict/chain.
+ */
+export function matchesDerivedBbTransition(_left: string, _right: string): boolean {
+  return false;
+}
+
+export function retiredPatternChecks(left: string, right: string): boolean {
   return (
     matchesFamClearAfterCreate(left, right) ||
     matchesIndependentItemReorder(left, right) ||
+    matchesIsConditionReorder(left, right) ||
     matchesCaseFocusOrMerge(left, right) ||
     matchesBbPsOsRedistribute(left, right) ||
     matchesObBbOsUnzip(left, right) ||

@@ -26,9 +26,7 @@
 
 \[, m \Oc n, t \Oa j, \Rq , t \Oa j, m \Oc n, \]
 
-\[, m \nPs j, n \nPs j, \Blb{m \Oe n}{, t \Oa j, }{, t \Oa j,} \Rq , m \nPs j, n \nPs j, t \Oa j, \Blb{m \Oe n}{,}{,} \]
-
-
+\[ , m \nPs j, n \nPs j, t \Oa j, \Blb{m \Oe n}{,}{,} \Rq  , m \nPs j, n \nPs j, \Blb{m \Oe n}{, t \Oa j, }{, t \Oa j,}\]
 
 
 
@@ -53,6 +51,7 @@
 \bigskip
 \section{Axioms of Del(j)}
 \subsection{Mutation}
+%\[, j \Pn k, Del(j), \Rq \sim, j \Ps k,\]
 \[, m \Ps j, m \On, Del(j), \Rq , m \Ps j, Del(j), \]
 
 
@@ -119,6 +118,8 @@
 \[, m \Ps j, m \On, Ins(t;j), \Rq , m \Ps j, Ins(t;j), m \On, m \On, \]
 
 \subsubsection{Global space operator}
+%\[, \Og g, \Blb{if(g \Ps j)}{, Ins(t;j),}{, Ins(t;j),} \Rq , Ins(t;j), \Og g, \Blb{if( j \Pn g)}{,g \Op,}{, }   \]
+
 \[, \Og g, g \nPs j, Ins(t;j), \Rq , Ins(t;j), \Og g, j \nPn g,  \]
 
 \[, \Og g, g \Ps j, Ins(t;j), \Rq , Ins(t;j), \Og g, g \Op, g \Ps j,  \]
@@ -126,9 +127,11 @@
 \subsubsection{Subnode operator}
 \[, j \nPu, j \Ob n, Ins(t;j), \Rq , j \nPu, Ins(t;j), j \Oc j_0, j_0 \On, j_0 \Ob n, j_0 \Os, \]
 
-\[, m \nPs j, m \Ob n, n \nPs j, Ins(t;j), \Rq , m \nPs j, Ins(t;j), m \Ob n, j \nPn n,  \]
+\[, m \nPs j, m \nPu, m \Ob n, n \nPs j, Ins(t;j), \Rq \]
+\[, m \nPs j,  m \nPu, Ins(t;j), m \Ob n, j \nPn n,  \]
 
-\[, m \nPs j, m \Ob n, n \Ps j, Ins(t;j), \Rq , m \nPs j, Ins(t;j), m \Ob n, n \Op, n \Ps j, \]
+\[, m \nPs j, m \nPu, m \Ob n, n \Ps j, Ins(t;j), \Rq \]
+\[, m \nPs j,m \nPu, Ins(t;j), m \Ob n, n \Op, n \Ps j, \]
 
 
 
@@ -142,52 +145,29 @@
 \bigskip
 \bigskip
 \bigskip
-\section{Swap definition of SHi}
+\section{Swap definition of \&SHi}
 \subsection{Ins(t;j)}
 \[, i \nPc j, \In \Ps i, Ins(t;j), \Rq , i \nPc j, Ins(t;j), \In \Ps i, \]
 
-\[, i \Pc j, j \Pnm i, \In \Ps i, Ins(t;j), \Rq , i \Pc j, j \Pnm i, Ins(t;j), \In \Ps i,\]
+%\[, i \Pc j, j \Pnm i, \In \Ps i, Ins(t;j), \Rq , i \Pc j, j \Pnm i, Ins(t;j), \In \Ps i,\]
 
-\[, i \Ps j, \In \Ps i, Ins(t;j), \Rq , i \Ps j, Ins(t;j), \In \Pp i,\]
+%\[, i \Ps j, \In \Ps i, Ins(t;j), \Rq , i \Ps j, Ins(t;j), \In \Pp i,\]
 
-\[, i \Pc j, j \Pnl i, \In \Ps i, Ins(t;j), \Rq , i \Pc j, j \Pnl i, Ins(t;j), \In \Pp i,\]
+%\[, i \Pc j, j \Pnl i, \In \Ps i, Ins(t;j), \Rq , i \Pc j, j \Pnl i, Ins(t;j), \In \Pp i,\]
 
 \bigskip
 \bigskip
 \subsection{Del(j)}
 \[, i \nPc j, \In \Ps i, Del(j), \Rq , i \nPc j, Del(j), \In \Ps i, \]
 
-\[, i \Pc j, j \Pnm i, \In \Ps i, Del(j), \Rq , i \Pc j, j \Pnm i, Del(j), \In \Ps i,\]
+%\[, i \Pc j, j \Pnm i, \In \Ps i, Del(j), \Rq , i \Pc j, j \Pnm i, Del(j), \In \Ps i,\]
 
-\[, i \Ps j, \In \Ps i, Del(j), \Rq , i \Ps j, Del(j), \In \Pn i,\]
+%\[, i \Ps j, \In \Ps i, Del(j), \Rq , i \Ps j, Del(j), \In \Pn i,\]
 
-\[, i \Pc j, j \Pnl i, \In \Ps i, Del(j), \Rq , i \Pc j, j \Pnl i, Del(j), \In \Pn i,\]
-
-
+%\[, i \Pc j, j \Pnl i, \In \Ps i, Del(j), \Rq , i \Pc j, j \Pnl i, Del(j), \In \Pn i,\]
 
 
-\bigskip
-\bigskip
-\section{Swap definition of SHj}
-\subsection{Ins(t;j)}
-\[, i \nPc j, \Ip \Ps i, Ins(t;j), \Rq , i \nPc j, Ins(t;j), \Ip \Ps i, \]
 
-\[, i \Pc j, j \Pnl i, \Ip \Ps i, Ins(t;j), \Rq , i \Pc j, j \Pnl i, Ins(t;j), \Ip \Ps i,\]
-
-\[, i \Ps j, \Ip \Ps i, Ins(t;j), \Rq , i \Ps j, Ins(t;j), \Ip \Ps i,\]
-
-\[, i \Pc j, j \Pnm i, \Ip \Ps i, Ins(t;j), \Rq , i \Pc j, j \Pnm i, Ins(t;j), \Ip \Pn i,\]
-
-\bigskip
-\bigskip
-\subsection{Del(j)}
-\[, i \nPc j, \Ip \Ps i, Del(j), \Rq , i \nPc j, Del(j), \Ip \Ps i, \]
-
-\[, i \Pc j, j \Pnl i, \Ip \Ps i, Del(j), \Rq , i \Pc j, j \Pnl i, Del(j), \Ip \Ps i,\]
-
-\[, i \Ps j, \Ip \Ps i, Del(j), \Rq , i \Ps j, Del(j), \Ip \Ps i,\]
-
-\[, i \Pc j, j \Pnm i, \Ip \Ps i, Del(j), \Rq , i \Pc j, j \Pnm i, Del(j), \Ip \Pp i,\]
 
 
 
@@ -201,8 +181,8 @@
 \begin{math} 
 i_1 \nPu, i_2 \nPu:\\
 i_1 \Pe i_2:\\\\
-, i_1 \nPu, i_2 \nPu, i_1 \Pe i_2, i_1 \Oa j_1, i_2 \Oa j_2, \Rq \\\\
-, i_1 \nPu, i_2 \nPu, i_1 \Pe i_2, i_2 \Oa j_2, i_1 \Oa j_1,\\\\\\
+, i_1 \nPu, i_2 \nPu, i_1 \Pe i_2, j_1 \nPs j_2, i_1 \Oa j_1, i_2 \Oa j_2, \Rq \\\\
+, i_1 \nPu, i_2 \nPu, i_1 \Pe i_2, j_1 \nPs j_2, i_2 \Oa j_2, i_1 \Oa j_1,\\\\\\
 i_1 \nPe i_2:\\\\
 , i_1 \nPu, i_2 \nPu, i_1 \nPe i_2, j_1 \nPs j_2, i_1 \nPs j_2, i_2 \nPs j_1, i_1 \Oa j_1, i_2 \Oa j_2,\Rq \\\\
 , i_1 \nPu, i_2 \nPu, i_1 \nPe i_2, j_1 \nPs j_2, i_1 \nPs j_2, i_2 \nPs j_1, i_2 \Oa j_2, i_1 \Oa j_1, 
@@ -236,5 +216,3 @@ j_1 \nPs j_2:\\
 \end{math}
 
 
-
-\newpage

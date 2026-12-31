@@ -1,6 +1,6 @@
 
 \chapter{Next Order Induction}
-\section{Definition of flag object SHi with identical node}
+\section{Definition of flag object \&SHi with identical node.}
 
 
 \subsection{Swap definition:}
@@ -20,9 +20,9 @@
 
 \[,\In \Ps i, \Or, \Rq , \Or, \In \Ps i,\]
 \bigskip
-\[,\In \Ps i, \Bls{m \Oe n}{,}{,} \Rq , \Bls{m \Oe n}{,\In \Ps i,}{,\In \Ps i,}\]
+\[,\In \Ps i, \Blb{m \Oe n}{,}{,} \Rq , \Blb{m \Oe n}{,\In \Ps i,}{,\In \Ps i,}\]
 \bigskip
-\[,\In \Ps i, \Bls{}{,}{,} \Rq , \Bls{}{,\In \Ps i,}{,\In \Ps i,}\]
+\[,\In \Ps i, \Blb{}{,}{,} \Rq , \Blb{}{,\In \Ps i,}{,\In \Ps i,}\]
 \bigskip
 \[ \Brs{,}{,},\In \Ps i, \Rq \Brs{,\In \Ps i,}{,\In \Ps i,},\]
 
@@ -40,14 +40,14 @@
 \bigskip
 \bigskip
 \bigskip
-\section{Definition of flag object SHi with next node.}
+\section{Definition of flag object \&SHi with next node.}
 \[, \In \Pn i, \Rq , i \Oc i_0, i_0 \Op, \In \Ps i_0, i_0 \Os,\]
 
 \bigskip
 \bigskip
 \bigskip
 \bigskip
-\section{Definition of flag object SHi with prev node.}
+\section{Definition of flag object \&SHi with prev node.}
 \[, \In \Pp i, \Rq , i \Oc i_0, i_0 \On, \In \Ps i_0, i_0 \Os,\]
 
 
@@ -55,7 +55,7 @@
 \bigskip
 \bigskip
 \bigskip
-\section{Theorems of flag object SHi with identical node.}
+\section{Theorems of flag object \&SHi with identical node.}
 \subsection{Swap with previous node operator:}
 \[,\In \Ps i, j \Op, \Rq ,j \Op, \In \Ps i,\]
 
@@ -108,24 +108,14 @@ proof:\\
 \begin{math} 
 ,\In \Ps i, \Bb{if(i \Pe j)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\
 \Rq, i \Oc i_0, i_0 \Os, \In \Ps i, \Bb{if(i \Pe j)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \In \Ps i, i_0 \Os, \Bb{if(i \Pe j)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0, \In \Ps i, \Bb{if(i \Pe j)}{, i_0 \Os,\Tc c_1,}{, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0, i \Ps i_0, \In \Ps i, \Bb{if(i \Pe j)}{, i_0 \Os,\Tc c_1,}{, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0, i \Ps i_0, \In \Ps i_0, \Bb{if(i \Pe j)}{, i_0 \Os,\Tc c_1,}{, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0, i \Ps i_0, \Bb{if(i \Pe j)}{, \In \Ps i_0, i_0 \Os,\Tc c_1,}{, \In \Ps i_0, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, i_0 \Ps i, \Bb{if(i \Pe j)}{, \In \Ps i_0, i_0 \Os,\Tc c_1,}{, \In \Ps i_0, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \Bb{if(i \Pe j)}{, i_0 \Ps i, \In \Ps i_0, i_0 \Os,\Tc c_1,}{, i_0 \Ps i, \In \Ps i_0, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \Bb{if(i \Pe j)}{, i \Ps i_0, \In \Ps i_0, i_0 \Os,\Tc c_1,}{, i_0 \Ps i, \In \Ps i_0, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0,  \Bb{if(i \Pe j)}{,i \Ps i_0, \In \Ps i_0, i_0 \Os,\Tc c_1,}{,i \Ps i_0, \In \Ps i_0, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0,  \Bb{if(i \Pe j)}{,i \Ps i_0, \In \Ps i, i_0 \Os,\Tc c_1,}{,i \Ps i_0, \In \Ps i_0, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0,  \Bb{if(i \Pe j)}{,i \Ps i_0, \In \Ps i, i_0 \Os,\Tc c_1,}{,i \Ps i_0, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \Bb{if(i \Pe j)}{,i \Ps i_0, \In \Ps i, i_0 \Os,\Tc c_1,}{,i_0 \Ps i, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \Bb{if(i \Pe j)}{,i_0 \Ps i, \In \Ps i, i_0 \Os,\Tc c_1,}{,i_0 \Ps i, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, i_0 \Ps i, \Bb{if(i \Pe j)}{, \In \Ps i, i_0 \Os,\Tc c_1,}{, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0, i \Ps i_0, \Bb{if(i \Pe j)}{, \In \Ps i, i_0 \Os,\Tc c_1,}{, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0, \Bb{if(i \Pe j)}{, \In \Ps i, i_0 \Os,\Tc c_1,}{, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \Bb{if(i \Pe j)}{, i_0 \Os, \In \Ps i, \Tc c_1,}{, \In \Ps i, i_0 \Os,\Tc c_2,},\\\\\\\\
-\Rq, i \Oc i_0, \Bb{if(i \Pe j)}{, i_0 \Os, \In \Ps i, \Tc c_1,}{, i_0 \Os, \In \Ps i, \Tc c_2,},\\\\\\\\
 \Rq, i \Oc i_0,  i_0 \Os,\Bb{if(i \Pe j)}{, \In \Ps i,\Tc c_1,}{, \In \Ps i,\Tc c_2,},\\\\\\\\
 \Rq,\Bb{if(i \Pe j)}{, \In \Ps i,\Tc c_1,}{, \In \Ps i,\Tc c_2,},
 \end{math}
@@ -163,7 +153,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\section{Theorems of flag object SHi with next node.}
+\section{Theorems of flag object \&SHi with next node.}
 \subsection{Swap with the same operand's next node operator:}
 \[,\In \Ps i, i \On, \Rq , i \On, \In \Pn i,\]
 \bigskip
@@ -174,16 +164,12 @@ proof:\\
 \Rq, i \On, i \Op, \In \Ps i, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i_0 \Os, i \Op, \In \Ps i, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i_0 \Op, i_0 \Os, i \Op, \In \Ps i, i \On,\\\\\\
-\Rq, i \On,  i \Oc i_0, i_0 \Op, i \Op, i_0 \Os, \In \Ps i, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i \Op, i_0 \Op, i_0 \Os, \In \Ps i, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i \Op, i_0 \Op, \In \Ps i, i_0 \Os, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i \Ps i_0, i \Op, i_0 \Op, \In \Ps i, i_0 \Os, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i \Op, i_0 \Op, i \Ps i_0, \In \Ps i, i_0 \Os, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i \Op, i_0 \Op, i \Ps i_0, \In \Ps i_0, i_0 \Os, i \On,\\\\\\
-\Rq, i \On,  i \Oc i_0, i \Ps i_0, i \Op, i_0 \Op, \In \Ps i_0, i_0 \Os, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i \Op, i_0 \Op, \In \Ps i_0, i_0 \Os, i \On,\\\\\\
-\Rq, i \On,  i \Oc i_0, i_0 \Op, i \Op, \In \Ps i_0, i_0 \Os, i \On,\\\\\\
-\Rq, i \On,  i \Oc i_0, i_0 \Op, \In \Ps i_0, i \Op, i_0 \Os, i \On,\\\\\\
 \Rq, i \On,  i \Oc i_0, i_0 \Op, \In \Ps i_0, i_0 \Os, i \Op, i \On,\\\\\\
 \Rq, i \On, \In \Pn i,  i \Op, i \On,\\\\\\
 \Rq, i \On, \In \Pn i, i \On,  i \Op,\\\\\\
@@ -195,7 +181,7 @@ proof:\\
 
 \bigskip
 \bigskip
-\subsection{Swap with operator:}
+\subsection{Swap with  operator:}
 \[,\In \Pn i, \Ot m, \Rq , \Ot m, \In \Pn i,\]
 
 \[,\In \Pn i, \Og m, \Rq , \Og m, \In \Pn i,\]
@@ -214,9 +200,9 @@ proof:\\
 
 \[,\In \Pn i, \Or, \Rq , \Or, \In \Pn i,\]
 \bigskip
-\[,\In \Pn i, \Bls{m \Oe n}{,}{,} \Rq , \Bls{m \Oe n}{,\In \Pn i,}{,\In \Pn i,}\]
+\[,\In \Pn i, \Blb{m \Oe n}{,}{,} \Rq , \Blb{m \Oe n}{,\In \Pn i,}{,\In \Pn i,}\]
 \bigskip
-\[,\In \Pn i, \Bls{}{,}{,} \Rq , \Bls{}{,\In \Pn i,}{,\In \Pn i,}\]
+\[,\In \Pn i, \Blb{}{,}{,} \Rq , \Blb{}{,\In \Pn i,}{,\In \Pn i,}\]
 \bigskip
 \[ \Brs{,}{,},\In \Pn i, \Rq \Brs{,\In \Pn i,}{,\In \Pn i,},\]
 
@@ -273,7 +259,7 @@ proof:\\
 
 \bigskip
 \bigskip
-\subsection{Swap with the same operand's propositions}
+\subsection{Swap with the same operand's propositions:}
 \[,\In \Pn i, i \Pe j, \Rq , i \Pe j, \In \Pn i,\]
 
 \[,\In \Pn i, i \Pu, \Rq , i \Pu, \In \Pn i,\]
@@ -317,5 +303,3 @@ proof:\\
 \end{math}
 
 
-
-\newpage

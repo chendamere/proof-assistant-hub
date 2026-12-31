@@ -1,21 +1,19 @@
 /**
  * Web Worker for transition verification in ProofSteps.
- * Offloads checkInferenceRules (VF2/DAG work) from the main thread to keep the page responsive.
- * Rules are filtered by op-count delta before checking for faster verification.
+ * A step passes only when a chain of the given rules justifies it.
  */
 
-import { checkInferenceRules } from '@engine/inferenceRules';
-import { matchesDerivedBbTransition } from '@engine/inferenceRules/caseFocus';
-import { buildRuleIndex, getRulesForTransition } from '@engine/inferenceRules/ruleIndex';
-import { normalizeSpacing } from '@engine/inferenceRules/utils';
+import { justify, setCertificates, type Certificates, type ChainStep } from '@engine/strict/chain';
+
+type Rule = { id: string; leftSide: string; rightSide: string };
 
 export type TransitionVerificationRequest = {
   id: string;
   targetLeft: string;
   targetRight: string;
-  rules: Array<{ id: string; leftSide: string; rightSide: string }>;
-  /** Optional pre-filtered rules to try (chunk for parallel verification). When set, skips getRulesForTransition. */
-  rulesToTry?: Array<{ id: string; leftSide: string; rightSide: string }>;
+  /** Omitted when the worker already holds this rule list. */
+  rules?: Rule[];
+  certs?: Certificates;
 };
 
 /** Serializable match details for UI (pattern used, where match started, node map). */
@@ -39,121 +37,45 @@ export type MatchInfo = {
   unmatchedTargetNodeSignatures?: string[];
   /** When rule has \Tc: operand → target expression(s) it mapped to. */
   tcMapping?: Record<string, string[]>;
+  /** Every rule application that justifies the step, in order. */
+  chain?: ChainStep[];
 };
 
 export type TransitionVerificationResponse = {
   id: string;
   matched: boolean;
-  matchedRuleId?: string; // ID of the rule that matched (if any)
-  matchInfo?: MatchInfo; // When matched: which rule and where it matched (for collapsible success details)
-  rulesTried?: Array<{ ruleId: string; matched: boolean; matchTime: number }>; // All rules tried in this chunk with timing
+  matchedRuleId?: string;
+  matchInfo?: MatchInfo;
+  reason?: string;
   error?: string;
 };
 
+let rules: Rule[] = [];
+
 self.onmessage = (e: MessageEvent<TransitionVerificationRequest>) => {
-  const { id, targetLeft, targetRight, rules, rulesToTry } = e.data;
+  const { id, targetLeft, targetRight } = e.data;
+  if (e.data.rules) rules = e.data.rules;
+  if (e.data.certs) setCertificates(e.data.certs);
   try {
-    if (normalizeSpacing(targetLeft) === normalizeSpacing(targetRight)) {
-      const response: TransitionVerificationResponse = {
-        id,
-        matched: true,
-        matchedRuleId: 'spacing',
-        matchInfo: {
-          matchedRuleId: 'spacing',
-          description: 'Same expression after spacing is normalized',
-          ruleLeft: targetLeft,
-          ruleRight: targetRight,
-          inferenceRuleName: 'Spacing',
-        },
-      };
-      self.postMessage(response);
-      return;
-    }
-
-    const rulesForIndex = rulesToTry ?? rules;
-    const index = buildRuleIndex(rulesForIndex);
-    const toTry = rulesToTry ?? getRulesForTransition(index, targetLeft, targetRight);
-
-    const rulesTried: Array<{ ruleId: string; matched: boolean; matchTime: number }> = [];
-    
-    for (const rule of toTry) {
-      const ruleStartTime = performance.now();
-      const result = checkInferenceRules(
-        targetLeft,
-        targetRight,
-        rule.leftSide,
-        rule.rightSide,
-        { dagCache: index.dagCache }
-      );
-      const ruleMatchTime = performance.now() - ruleStartTime;
-      
-      rulesTried.push({
-        ruleId: rule.id,
-        matched: result.match,
-        matchTime: ruleMatchTime,
-      });
-      
-      if (result.match) {
-        const pos = result.matchPosition;
-        const nodeMapping = pos?.nodeMapping;
-        const matchInfo: MatchInfo = {
-          matchedRuleId: rule.id,
-          description: pos?.description,
-          startPosition: pos?.position,
-          side: pos?.side,
-          ruleLeft: rule.leftSide,
-          ruleRight: rule.rightSide,
-          instantiatedPatternLeft: pos?.instantiatedPatternLeft,
-          instantiatedPatternRight: pos?.instantiatedPatternRight,
-          inferenceRuleName: result.inferenceRule,
-          nodeMap: nodeMapping ? Object.fromEntries(nodeMapping) : undefined,
-          unmatchedTargetNodeSignatures: pos?.unmatchedTargetNodeSignatures,
-          tcMapping: pos?.tcMapping,
-        };
-        const response: TransitionVerificationResponse = {
+    const r = justify(targetLeft, targetRight, rules);
+    const first = r.steps[0];
+    const response: TransitionVerificationResponse = r.ok
+      ? {
           id,
           matched: true,
-          matchedRuleId: rule.id,
-          matchInfo,
-          rulesTried,
-        };
-        self.postMessage(response);
-        return;
-      }
-    }
-    
-    // Same fallback as verify-all-chapters: compound Bb shell/arm hops
-    // (case focus/merge, Ps/Os redistribute, etc.) that are not a single library rule.
-    if (matchesDerivedBbTransition(targetLeft, targetRight)) {
-      const response: TransitionVerificationResponse = {
-        id,
-        matched: true,
-        matchedRuleId: 'derived-bb',
-        matchInfo: {
-          matchedRuleId: 'derived-bb',
-          description: 'Derived Bb transition (case focus/merge or shell redistribute)',
-          ruleLeft: targetLeft,
-          ruleRight: targetRight,
-          inferenceRuleName: 'Derived Bb',
-        },
-        rulesTried,
-      };
-      self.postMessage(response);
-      return;
-    }
-
-    const response: TransitionVerificationResponse = {
-      id,
-      matched: false,
-      rulesTried,
-    };
+          matchedRuleId: first?.ruleId ?? 'spacing',
+          matchInfo: {
+            matchedRuleId: first?.ruleId ?? 'spacing',
+            description: first ? undefined : 'Both sides are the same expression',
+            ruleLeft: first?.ruleLeft ?? targetLeft,
+            ruleRight: first?.ruleRight ?? targetRight,
+            inferenceRuleName: r.steps.length > 1 ? `Chain of ${r.steps.length} rule applications` : first ? 'Equivalent Substitution' : 'Spacing',
+            chain: r.steps,
+          },
+        }
+      : { id, matched: false, reason: r.reason };
     self.postMessage(response);
   } catch (err) {
-    const response: TransitionVerificationResponse = {
-      id,
-      matched: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
-    self.postMessage(response);
+    self.postMessage({ id, matched: false, error: err instanceof Error ? err.message : String(err) });
   }
 };

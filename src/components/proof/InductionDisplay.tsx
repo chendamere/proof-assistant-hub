@@ -11,6 +11,7 @@ export interface InductionEq {
 
 export interface InductionSchema {
   filename: string;
+  after?: number;
   title: string;
   base: InductionEq | null;
   stepIf: InductionEq | null;

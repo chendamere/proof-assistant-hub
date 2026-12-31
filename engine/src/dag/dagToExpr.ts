@@ -6,6 +6,7 @@
 import type { DAGStructure, ExprNodeData, BranchKind } from './types';
 import { buildAdjacency } from './utils';
 import { ensureCommaWrapped } from '../inferenceRules/utils';
+import { showDeclaredResult } from '../inferenceRules/operatorFirst';
 
 /** Unary ops written "operand op" in axioms/theorems (e.g. m \Os). \Ot stays "op operand" (\Ot m). */
 const OPERAND_FIRST_UNARY_OPS = new Set(['\\Os', '\\Oc', '\\Od', '\\Ob', '\\Og', '\\Oa', '\\Pu', '\\nPu']);
@@ -21,6 +22,8 @@ function formatOp(data: ExprNodeData, subst?: Map<string, string>, literalTc?: b
   if (op === '\\+' && ops.length === 3) return `${ops[0]}+${ops[1]}:${ops[2]}`;
   // \times: "a \times b : c" form (3 operands: left, right, result)
   if (op === '\\times' && ops.length === 3) return `${ops[0]} \\times ${ops[1]} : ${ops[2]}`;
+  const declared = showDeclaredResult(op, ops);
+  if (declared) return declared;
   // Function-like: Ins(t;j), Del(j), In(t;j), R(m), Rc(m;n)
   if (['Ins', 'Del', 'In', 'R', 'Rc'].includes(op) && ops.length >= 1) return `${op}(${ops.join(';')})`;
   if (ops.length >= 2) return `${ops[0]} ${op} ${ops[1]}`;

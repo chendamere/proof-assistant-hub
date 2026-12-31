@@ -20,6 +20,8 @@ const KNOWN_OPERATORS = new Set([
   '\\Pu', '\\nPu',
   '\\Ps', '\\Pe', '\\Pc', '\\Pn', '\\Pb', '\\Pp', '\\Pne', '\\Pnl', '\\Pnm',
   '\\nPs', '\\nPe', '\\nPc', '\\nPn', '\\nPb', '\\nPp', '\\nPne', '\\nPnl', '\\nPnm',
+  '\\Pnme', '\\Pnle', '\\nPnme', '\\nPnle',
+  '\\Nul', '\\nNul',
   '\\Tc', '\\Tt',
   '\\Bb', '\\Bs', '\\Blb', '\\Bls', '\\Brb', '\\Brs', '\\Br',
 ]);
@@ -35,8 +37,17 @@ export function currentParseMode(): ExpressionParseMode {
   return modeStack[modeStack.length - 1] ?? 'normal';
 }
 
+/** Fixed operands: flags (\In), the empty node (\varnothing), and the numerals 0 and 1. */
 export function isFlagOperand(value: string): boolean {
-  return value.startsWith('\\');
+  return value.startsWith('\\') || /^\d+$/.test(value);
+}
+
+/** Book spelling of a result-declaring call (`\Nul:n`, `0:r`), or null for other operators. */
+export function showDeclaredResult(op: string, operands: string[]): string | null {
+  if (operands.length !== 1) return null;
+  if (op === '\\Nul' || op === '\\nNul') return `${op}:${operands[0]}`;
+  const lit = op.match(/^\\lit(\d+)$/);
+  return lit ? `${lit[1]}:${operands[0]}` : null;
 }
 
 export function markOperatorFirst(expr: string): string {
@@ -102,6 +113,11 @@ export function parseOperatorFirstFlat(
   item: string,
   mode: ExpressionParseMode = currentParseMode()
 ): { op: string; operands: string[] } | null {
+  // `\Nul:n`, `\nNul:n` and `0:r` declare one result operand.
+  if (item.includes(':')) {
+    const decl = /^(\\n?Nul|\d+)\s*:\s*([A-Za-z][A-Za-z0-9_]*)$/.exec(item.trim());
+    if (decl) return { op: decl[1]!.startsWith('\\') ? decl[1]! : `\\lit${decl[1]}`, operands: [decl[2]!] };
+  }
   const tokens = tokenizeFlat(item.trim());
   if (!tokens || tokens.length === 0) return null;
   const commands = tokens.filter((t) => t.startsWith('\\'));
@@ -126,6 +142,8 @@ export function parseOperatorFirstFlat(
 
 function showFlat(op: string, operands: string[]): string {
   if (operands.length === 0) return op;
+  const declared = showDeclaredResult(op, operands);
+  if (declared) return declared;
   if (operands.length === 1 && POSTFIX_UNARY.has(op)) return `${operands[0]} ${op}`;
   if (operands.length === 1) return `${op} ${operands[0]}`;
   if (op === '\\+' && operands.length === 3) return `${operands[0]}+${operands[1]}:${operands[2]}`;
@@ -141,6 +159,7 @@ function rewriteItem(item: string, mode: ExpressionParseMode, toBook: boolean): 
   }
   const parsed = parseOperatorFirstFlat(trimmed, mode);
   if (!parsed) return item;
+  if (!toBook && parsed.op.startsWith('\\lit')) return item;
   const body = toBook ? showFlat(parsed.op, parsed.operands) : [parsed.op, ...parsed.operands].join(' ');
   const lead = item.match(/^\s*/)?.[0] ?? '';
   return lead + body;

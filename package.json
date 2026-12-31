@@ -14,6 +14,8 @@
     "preview": "vite preview",
     "prove": "npx tsx engine/src/cli.ts",
     "extract-theorems": "node scripts/extract-theorems.js",
+    "verify": "npx tsx engine/scripts/verify-all-chapters.ts",
+    "test-strict": "npx tsx engine/scripts/test-strict.ts",
     "test-substitution": "npx tsx engine/scripts/test-substitution.ts",
     "debug-convert-rule": "npx tsx engine/scripts/debug-convert-rule-blb-bb.ts"
   },

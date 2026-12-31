@@ -1,10 +1,443 @@
-\chapter{Addition} 
+\chapter{Addition}
+
 
 \bigskip
 \bigskip
-\section{Definition}
+\section{Definition of empty node order }
+\[,\Blb{if(i \Pn \varnothing)}{,}{,} \Rq ,i \Oc i_0, i_0 \On ,\Blb{if(i_0 \Pu )}{,i_0 \Os,}{,i_0 \Os,} \]
+
+\[, i \Pn \varnothing, \Rq, \Bb{if(i \Pn \varnothing)}{,}{, \Or,} \]
+
+\[, i \nPn \varnothing, \Rq, \Bb{if(i \Pn \varnothing)}{, \Or,}{,} \]
+
+\bigskip
+\bigskip
+\[,\Blb{if(i \Pp \varnothing)}{,}{,} \Rq ,i \Oc i_0, i_0 \Op ,\Blb{if(i_0 \Pu )}{,i_0 \Os,}{,i_0 \Os,} \]
+
+\[, i \Pp \varnothing, \Rq, \Bb{if(i \Pp \varnothing)}{,}{, \Or,} \]
+
+\[, i \nPp \varnothing, \Rq, \Bb{if(i \Pp \varnothing)}{, \Or,}{,} \]
+
+\bigskip
+\bigskip
+\section{Property of empty node order }
+
+\[, i \Pn \varnothing, \Rq , i \Oc i_0, i_0 \On , i _0 \Pu, i_0 \Os,\]
+
+\[, i \nPn \varnothing, \Rq , i \Oc i_0, i_0 \On , i _0 \nPu, i_0 \Os,\]
+
+\[, i \Pp \varnothing, \Rq , i \Oc i_0, i_0 \Op , i _0 \Pu, i_0 \Os,\]
+
+\[, i \nPp \varnothing, \Rq , i \Oc i_0, i_0 \Op , i _0 \nPu, i_0 \Os,\]
 
 
+\[, i \Pn \varnothing, i \On, \Rq ,i \On, i \Pu,\]
+
+\[, i \Pn \varnothing, i \On, \Rq \sim, i \Pu,\]
+
+\[, i \Pp \varnothing, i \Op, \Rq ,i \Op, i \Pu,\]
+
+\[, i \Pp \varnothing, i \Op, \Rq \sim, i \Pu,\]
+
+\[, i \On, i \Pu, \Rq , i \Pn \varnothing, \sim,\]
+
+\[, i \Op, i \Pu, \Rq , i \Pp \varnothing, \sim,\]
+\bigskip
+\bigskip
+\section{Definition of Addition}
+\[, i+j:r, \Rq , \Ot r, i \Oc i_0, j \Oc j_0, r \Oc r_0, Rcpo(i_0;r_0), Rcpo(j_0;r_0), i_0 \Os, j_0 \Os, r_0 \Os, \]
+
+bigskip
+\bigskip
+\section{Definition of 0 }
+\[,0:r, \Rq ,\Ot r,  \]
+
+\bigskip
+\bigskip
+
+\[,\Blb{if(i \Pne 0)}{,}{,} \Rq , 0:n, \Blb{if(i \Pne n)}{, n \Os,}{, n \Os,} \]
+
+\[, i \Pne 0, \Rq ,\Bb{if(i \Pne 0)}{,}{, \Or,},\]
+\[, i \nPne 0, \Rq ,\Bb{if(i \Pne 0)}{,\Or,}{, },\]
+\bigskip
+\bigskip
+
+
+\[,\Blb{if(i \Pnm 0)}{,}{,} \Rq , 0:n, \Blb{if(i \Pnm n)}{, n \Os,}{, n \Os,} \]
+
+\[, i \Pnm 0, \Rq ,\Bb{if(i \Pnm 0)}{,}{, \Or,},\]
+\[, i \nPnm 0, \Rq ,\Bb{if(i \Pnm 0)}{,\Or,}{, },\]
+\bigskip
+\bigskip
+
+
+\[, i+0:r, \Rq ,0:n, i+n:r, n \Os, \]
+
+\bigskip
+\bigskip
+\section{Property of 0 }
+\[, 0:r, r \Os, \Rq ,  \]
+
+%\[, i+0:r,r \Os,  \Rq ,\]
+
+\[, 0:r,  \Rq \sim, r \nPc i,  \]
+
+
+\[, 0:r,  \Rq \sim, r \Pu,  \]
+
+\[, 0:r_1, 0:r_2,  \Rq \sim, r_1 \Pne r_2,  \]
+
+\[, 0:r,  \Rq \sim, r \Pne 0,  \]
+
+
+\[, i \Pne 0, \Rq , i \Pu,\]
+
+\[, i \nPne 0, \Rq , i \nPu,\]
+
+\[, i \Pnm 0, \Rq , i \nPu,\]
+
+\[, i \nPnm 0, \Rq , i \Pu,\]
+
+\[, i \Pnm 0, \Rq , i \nPne 0,\]
+
+\[, i \Pne j, i \Pne 0, \Rq , i \Pne j, j \Pne 0, \]
+
+\[, i \Pne 0, j \Pne 0, \Rq \sim, i \Pne j, \]
+
+\[, i \Pne j, i \Pne 0, \Rq , i \Pne 0, j \Pne 0, \]
+
+
+\[, k \Pu, i+k:r, \Rq \sim, i \Pne r, \]
+proof:\\
+\begin{math} 
+, k \Pu, i+k:r,\\\\
+\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, Rcpo(i_0;r_0), Rcpo(k_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
+      IsCpo(i_0;r_0),k_0 \nPc r_0, k_0 \Pu, Rcpo(i_0;r_0), Rcpo(k_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
+      IsCpo(i_0;r_0),k_0 \nPc r_0, Rcpo(i_0;r_0), k_0 \Pu, Rcpo(k_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
+      IsCpo(i_0;r_0),  Rcpo(i_0;r_0),  r_0 \Os, i_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
+      IsCpo(i_0;r_0), i \Ps i_0, r \Ps r_0, Rcpo(i_0;r_0),  r_0 \Os, i_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
+      IsCpo(i_0;r_0), i \Ps i_0, r \Ps r_0, Rcpo(i_0;r_0), i \Pne r, r_0 \Os, i_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
+      IsCpo(i_0;r_0), Rcpo(i_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, i \Pne r, \\
+\\
+\\\Rq, k \Pu, i+k:r, i \Pne r, \\
+\\
+\end{math}
+\bigskip
+\bigskip
+
+\[, i+0:r, \Rq \sim, r \Pne i, \]
+
+
+\bigskip
+\bigskip
+\section{Definition of 1 }
+\[,1:r, \Rq ,\Ot r, Cpo(r),   \]
+\bigskip
+\bigskip
+
+
+\[,\Blb{if(i \Pne 1)}{,}{,} \Rq , 1:n, \Blb{if(i \Pne n)}{, n \Os,}{, n \Os,} \]
+
+\[, i \Pne 1, \Rq ,\Bb{if(i \Pne 1)}{,}{, \Or,},\]
+\[, i \nPne 1, \Rq ,\Bb{if(i \Pne 1)}{,\Or,}{, },\]
+\bigskip
+\bigskip
+
+
+\[,\Blb{if(i \Pnm 1)}{,}{,} \Rq , 1:n, \Blb{if(i \Pnm n)}{, n \Os,}{, n \Os,} \]
+
+\[, i \Pnm 1, \Rq ,\Bb{if(i \Pnm 1)}{,}{, \Or,},\]
+\[, i \nPnm 1, \Rq ,\Bb{if(i \Pnm 1)}{,\Or,}{, },\]
+
+\bigskip
+\bigskip
+
+
+\[, i+1:r, \Rq ,1:n, i+n:r, n \Os, \]
+\bigskip
+\bigskip
+\section{Property of 1 }
+\[, 1:r, r \Os, \Rq ,  \]
+
+%\[, i+1:r,r \Os,  \Rq ,\]
+
+\[, 1:r,  \Rq \sim, r \nPc i,  \]
+
+\[, 1:r,  \Rq \sim, r \nPu,  \]
+
+\[, 1:r_1, 1:r_2,  \Rq \sim, r_1 \Pne r_2,  \]
+proof:\\
+\begin{math} 
+, 1:r_1, 1:r_2, \\\\
+\Rq,\Ot r_1, Cpo(r_1),\Ot r_2, Cpo(r_2),   \\\\\\
+\Rq,\Ot r_1, r_1 \Pu, Cpo(r_1), \\\\
+\Ot r_2, r_2 \Pu, Cpo(r_2),  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1),r_1 \Oc r_3, r_3 \On, r_3 \Pu, r_3 \Os, \\\\
+\Ot r_2, Cpo(r_2), r_2 \Oc r_4, r_4 \On, r_4 \Pu, r_4 \Os,  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1),r_1 \Oc r_3, r_3 \On, r_3 \Pu, \\\\
+\Ot r_2, r_2 \nPc r_3, Cpo(r_2), r_2 \Oc r_4, r_4 \On, r_4 \Pu, r_3 \Os, r_4 \Os,  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1),r_1 \Oc r_3, r_3 \On,\Ot r_2,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4, r_4 \On, r_3 \Pu,  r_4 \Pu,  r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1),r_1 \Oc r_3, r_3 \On,\Ot r_2,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4, r_4 \On, r_3 \Pu,  r_4 \Pu, r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1),r_1 \Oc r_3, r_3 \On,\Ot r_2,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4, r_4 \On, r_3 \Pu,  r_4 \Pu, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1),r_1 \Oc r_3, r_3 \On, r_3 \Pu, \Ot r_2,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4, r_4 \On, r_4 \Pu, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1,  \Ot r_2,Cpo(r_1),r_1 \nPu, r_1 \Oc r_3, r_3 \On,r_2 \nPc r_3,\\\\
+  Cpo(r_2),r_2 \nPu, r_2 \Oc r_4, r_4 \On, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1,  \Ot r_2,Cpo(r_1), r_1 \Oc r_3,r_2 \nPc r_3,r_3 \nPu, r_3 \On,\\\\
+  Cpo(r_2), r_2 \Oc r_4,r_4 \nPu, r_4 \On, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1,  \Ot r_2,Cpo(r_1), r_1 \Oc r_3,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4,r_3 \nPu,r_4 \nPu, r_3 \On, r_4 \On, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1,  \Ot r_2,Cpo(r_1), r_1 \Oc r_3,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4,r_3 \nPu,r_4 \nPu, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1,  \Ot r_2,Cpo(r_1), r_1 \Oc r_3,r_2 \nPc r_3,\\\\
+  Cpo(r_2), r_2 \Oc r_4, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq,\Ot r_1, Cpo(r_1), \Ot r_2, Cpo(r_2),\\\\
+  r_1 \Oc r_3, r_2 \Oc r_4, Rc(r_3;r_4), r_3 \Pe r_4, r_3 \Os,r_4 \Os,  \\\\\\
+\Rq, 1:r_1, 1:r_2,  r_1 \Pne r_2,
+\end{math}
+\bigskip
+\bigskip
+
+\[, 1:r,  \Rq \sim, r \Pne 1,  \]
+proof:\\
+\begin{math} 
+, 1:r, \\\\
+\Rq, 1:r, 1:r_1, r_1 \Os,\\\\
+\Rq, 1:r, 1:r_1, r \Pne r_1, r_1 \Os,\\\\
+\Rq, 1:r, r \Pne 1, 
+\end{math}
+\bigskip
+\bigskip
+
+\[, 1:r, r \Oc r_0,  r_0 \On,  \Rq \sim, r_0 \Pu,  \]
+
+\[, 1:r,  \Rq \sim, r \Pn \varnothing,  \]
+
+
+\[, i \Pne 1, \Rq , i \nPu, i \Pn \varnothing, \]
+proof:\\
+\begin{math} 
+,  i \Pne 1,  \\\\
+\Rq, 1:r, i \Pne r, r \Os,\\\\
+\Rq, 1:r, i \Oc i_0, r \Oc r_0, Rc(i_0;r_0),,r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \nPu,  Rc(i_0;r_0),r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \nPu,i_0 \nPu,   Rc(i_0;r_0),r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \nPu,i_0 \nPu, r_0 \On, i_0 \On,  Rc(i_0;r_0),r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \On, i_0 \nPu, i_0 \On,  Rc(i_0;r_0),r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \On,  r_0 \Pu, i_0 \nPu, i_0 \On,  Rc(i_0;r_0),r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \On, i_0 \nPu, i_0 \On,   r_0 \Pu, Rc(i_0;r_0),r_0 \Pu, i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, i \Oc i_0, 1:r, r \Oc r_0, r_0 \On, i_0 \nPu, i_0 \On,   r_0 \Pu,  i_0 \Pu, i_0 \Os, r_0 \Os, r \Os,\\\\
+\Rq, 1:r, r \Oc r_0, r_0 \On,  r_0 \Pu, r_0 \Os, r \Os,  i \Oc i_0, i_0 \nPu, i_0 \On,  i_0 \Pu, i_0 \Os,\\\\
+\Rq,  i \nPu, i \Pn \varnothing,
+\end{math}
+\bigskip
+\bigskip
+
+
+
+\[, i \Pne 1, \Rq \sim, i \nPu, \]
+
+\[,i \nPu, i \On, i \Pu, \Rq , i \Pne 1,  i \On,\]
+proof:\\
+\begin{math} 
+, i \nPu, i \On, i \Pu, \\\\
+\Rq, i \nPu, i \Pn \varnothing, i \On,\\\\
+\Rq, i \Pne 1,  i \On,
+\end{math}
+\bigskip
+\bigskip
+
+
+\[,i \nPu, i \On, i \Pu, \Rq , i \Pne 1, \sim,\]
+
+\[, i \Pne 1, i \On, \Rq \sim , i \Pu, \]
+
+
+\[, i \Pne j, i \Pne 1, \Rq , i \Pne j, j \Pne 1, \]
+
+\[, i \Pne 1, j \Pne 1, \Rq \sim, i \Pne j, \]
+
+\[, i \Pne j, i \Pne 1, \Rq , i \Pne 1, j \Pne 1, \]
+
+\[, i \Pne 1, i \Oc j, \Rq , i \Oc j, j \Pne 1, \]
+
+\bigskip
+\bigskip
+
+\[,i \nPu, i \Pn j, j+1:r, \Rq \sim, r \Pne i,\]
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,i \nPu, i \Pn j, j+1:r,\\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+Rcpo(j_0;r_0), Rcpo(n_0;r_0), \\\\
+j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+IsCpo(j_0;r_0), IsCpo(n_0;r_0), Rcpo(j_0;r_0), Rcpo(n_0;r_0), \\\\
+j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+IsCpo(j_0;r_0), IsCpo(n_0;r_0), Rcpo(n_0;r_0), Rcpo(j_0;r_0), \\\\
+j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \nPu, n \Oc n_0,\\\\
+ IsCpo(n_0;r_0), Rcpo(n_0;r_0),IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ n_0 \nPu, Cpo(r_0), r_0 \On, n_0 \On, Rcpo(n_0;r_0),IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, n_0 \On, Rcpo(n_0;r_0),IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, Rcpo(n_0;r_0),IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On, n_0 \Pu,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, Rcpo(n_0;r_0),IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, n_0 \Pu, Rcpo(n_0;r_0),IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, n_0 \Pu, IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, i \Oc i_0, i_0 \On, i_0 \Ps j_0, i_0 \Os, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+  Cpo(r_0), r_0 \On, IsCpo(j_0;r_0), Rcpo(j_0;r_0), \\\\
+ j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, i \Oc i_0, i_0 \On, i_0 \Ps j_0,  \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+  Cpo(r_0), r_0 \On,\\\\
+  IsCpo(j_0;r_0), IsCpo(i_0;r_0), i_0 \Ps j_0, i_0 \Pne j_0, Rcpo(j_0;r_0), \\\\
+i_0 \Os, j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, i \Oc i_0, i_0 \On, i_0 \Ps j_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+  Cpo(r_0), r_0 \On,\\\\
+  IsCpo(j_0;r_0), IsCpo(i_0;r_0), i_0 \Ps j_0, i_0 \Pne j_0, Rcpo(i_0;r_0), \\\\
+i_0 \Os,  j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+  IsCpo(i_0;r_0), i_0 \nPu, Cpo(r_0), r_0 \On, i_0 \On, Rcpo(i_0;r_0), \\\\
+i_0 \Os,  j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+  IsCpo(i_0;r_0), i \Ps i_0, r \Ps r_0, Rcpo(i_0;r_0), \\\\
+i_0 \Os,  j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j \Oc j_0, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+  IsCpo(i_0;r_0), i \Ps i_0, r \Ps r_0, Rcpo(i_0;r_0),  i \Pne r,\\\\
+i_0 \Os,  j_0 \Os, r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \nPu, i \Pn j, j+1:r, r \Pne i,
+\end{math}
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+ 
+
+
+
+\[,i+1:r, \Rq \sim, r \Pnm i,\]
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,i+1:r,\\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ Rcpo(i_0;r_0), Rcpo(n_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ IsCpo(i_0;r_0), IsCpo(n_0;r_0),Rcpo(i_0;r_0), Rcpo(n_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ IsCpo(i_0;r_0), IsCpo(n_0;r_0),Rcpo(n_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ n_0 \nPu, Cpo(r_0), r_0 \On, n_0 \On,Rcpo(n_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, n_0 \On,Rcpo(n_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On,Rcpo(n_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On, n_0 \Pu,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On,Rcpo(n_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, n_0 \Pu,Rcpo(n_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ n_0 \nPc r_0, Cpo(r_0), r_0 \On, n_0 \Pu, Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1, r_1 \Os, Cpo(r_0), r_0 \On, Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1, Cpo(r_0), r_0 \On, r_1 \Os, Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1, Cpo(r_0), r_0 \On, r_1 \On, r_1 \Os,IsCpo(i_0;r_0), Rcpo(i_0;r_0),\\\\
+i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  r_1 \Ps r_0, Cpo(r_0), r_0 \On, r_1 \On,IsCpo(i_0;r_0),Rcpo(i_0;r_0),\\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On, r_1 \On,\\\\
+ IsCpo(i_0;r_0), i \Ps i_0, r_1 \Ps r_0, Rcpo(i_0;r_0),\\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On, r_1 \On,\\\\
+ IsCpo(i_0;r_0), i \Ps i_0, r_1 \Ps r_0, Rcpo(i_0;r_0), i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,r_0 \Ps r_1,  Cpo(r_0),r_0 \On, r_1 \nPs r_0,\\\\
+ IsCpo(i_0;r_0),  r_1 \On, Rcpo(i_0;r_0), i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,r_0 \Ps r_1,  Cpo(r_0),r_0 \nPu, r_0 \On, r_1 \nPs r_0,\\\\
+ IsCpo(i_0;r_0),  r_1 \On, Rcpo(i_0;r_0), i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  r \Ps r_1, Cpo(r_0),r_0 \Ps r_1, r_0 \nPu, r_0 \On, r_1 \nPs r_0,\\\\
+ IsCpo(i_0;r_0),  r_1 \On, Rcpo(i_0;r_0), i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On,\\\\
+ IsCpo(i_0;r_0),   r \Ps r_1, r_1 \nPs r_0, r_1 \nPu, r_1 \On, Rcpo(i_0;r_0), i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On,\\\\
+ IsCpo(i_0;r_0),  r_1 \nPs r_0, Rcpo(i_0;r_0),  r \Ps r_1, r_1 \nPu, r_1 \On, i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On,\\\\
+ IsCpo(i_0;r_0),  r_1 \nPs r_0, Rcpo(i_0;r_0),  r \Ps r_1, r_1 \Pnm i, r_1 \nPu, r_1 \On, i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On,\\\\
+ IsCpo(i_0;r_0),  r_1 \nPs r_0, Rcpo(i_0;r_0),  r \Ps r_1, r \Pnm i, r_1 \nPu, r_1 \On, i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os, \\\\\\
+\Rq, i \Oc i_0, \Ot r, r \Oc r_0, 1:n, n \Oc n_0, n_0 \On,\\\\
+ r \Oc r_1,  Cpo(r_0), r_0 \On,\\\\
+ IsCpo(i_0;r_0),  r_1 \nPs r_0, Rcpo(i_0;r_0),  r \Ps r_1, r_1 \nPu, r_1 \On, i \Pne r_1, \\\\
+ r_1 \Os, i_0 \Os,  r_0 \Os, n \Os, n_0 \Os,  r \Pnm i,\\\\\\
+\Rq,i+1:r, r \Pnm i,
+\end{math}
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+ 
+\[,i+1:r, \Rq \sim, r \nPu,\]
 
 \bigskip
 \bigskip
@@ -26,9 +459,7 @@
 
 \[, i+j:r, m \Op, \Rq , m \Op, i+j:r,\]
 
-
-% forgot comma here
-\[, i+j:r, \Bls{m \Oe n}{,}{,}, \Rq , \Bls{m \Oe n}{, i+j:r,}{, i+j:r,},\]
+\[, i+j:r, \Blb{m \Oe n}{,}{,} \Rq , \Blb{m \Oe n}{, i+j:r,}{, i+j:r,}\]
 
 
 \bigskip
@@ -89,7 +520,8 @@
 \bigskip
 \bigskip
 \subsection{Rcpo}
-\[, IsCpo(m;n), i \nPc n, j \nPc n, i+j:r, Rcpo(m;n), \Rq , IsCpo(m;n), i \nPc n, j \nPc n, Rcpo(m;n), i+j:r,\]
+\[, IsCpo(m;n), i \nPc n, j \nPc n, i+j:r, Rcpo(m;n), \]
+\[\Rq , IsCpo(m;n), i \nPc n, j \nPc n, Rcpo(m;n), i+j:r,\]
 
 
 \bigskip
@@ -101,7 +533,7 @@ Skip ......
 \bigskip
 \bigskip
 \section{General property}
-\[,\Rq , i+j:r, r \Os, \]
+\[, \Rq , i+j:r, r \Os, \]
 proof:\\
 \begin{math} 
 ,\\\\
@@ -127,6 +559,9 @@ proof:\\
 \bigskip
 \bigskip
 
+\[, \Rq , i+0:r, r \Os, \]
+
+\[, \Rq , i+1:r, r \Os, \]
 
 
 
@@ -135,7 +570,7 @@ proof:\\
 
 \[, i+j:r, \Or, \Rq , \Or,\]
 
-\[, i+j:r_1, i+j:r_2, \Rq , \sim, r_1 \Pne r_2,\]
+\[, i+j:r_1, i+j:r_2, \Rq \sim, r_1 \Pne r_2,\]
 proof:\\
 \begin{math} 
 , i+j:r_1, i+j:r_2,\\\\
@@ -230,40 +665,23 @@ proof:\\
 \bigskip
 
 
-
-
-
-
-
-\[, k \Pu, i+k:r, \Rq ,\sim, i \Pne r, \]
+\[, i_1 \Pne i_2, i_1+1:r, \Rq , i_1 \Pne i_2, i_2+1:r,\]
 proof:\\
 \begin{math} 
-, k \Pu, i+k:r,\\\\
-\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, Rcpo(i_0;r_0), Rcpo(k_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, \\
-\\
-\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
-      IsCpo(i_0;r_0),k_0 \nPc r_0, k_0 \Pu, Rcpo(i_0;r_0), Rcpo(k_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, \\
-\\
-\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
-      IsCpo(i_0;r_0),k_0 \nPc r_0, Rcpo(i_0;r_0), k_0 \Pu, Rcpo(k_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, \\
-\\
-\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
-      IsCpo(i_0;r_0),  Rcpo(i_0;r_0),  r_0 \Os, i_0 \Os, k_0 \Os, \\
-\\
-\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
-      IsCpo(i_0;r_0), i \Ps i_0, r \Ps r_0, Rcpo(i_0;r_0),  r_0 \Os, i_0 \Os, k_0 \Os, \\
-\\
-\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
-      IsCpo(i_0;r_0), i \Ps i_0, r \Ps r_0, Rcpo(i_0;r_0), i \Pne r, r_0 \Os, i_0 \Os, k_0 \Os, \\
-\\
-\\\Rq, k \Pu, \Ot r, r \Oc r_0, i \Oc i_0, k \Oc k_0, \\\\
-      IsCpo(i_0;r_0), Rcpo(i_0;r_0), r_0 \Os, i_0 \Os, k_0 \Os, i \Pne r, \\
-\\
-\\\Rq, k \Pu, i+k:r, i \Pne r, \\
-\\
+, i_1 \Pne i_2, i_1+1:r,\\\\
+\Rq, i_1 \Pne i_2, 1:r_1,  i_1+r_1:r, r_1 \Os, \\\\
+\Rq, 1:r_1, i_1 \Pne i_2,  i_1+r_1:r, r_1 \Os, \\\\
+\Rq, 1:r_1, i_1 \Pne i_2,  i_2+r_1:r, r_1 \Os, \\\\
+\Rq, i_1 \Pne i_2, i_2+1:r,
 \end{math}
 \bigskip
 \bigskip
+
+
+
+\[, i_1 \Pne i_2, i_1+j:r_1,i_2+j:r_2, \Rq \sim, r_1 \Pne r_2,\]
+
+
 
 
 \[, i+j:r, i \Os, j \Os, \Rq , \Ot r, r \Oc r_0, Rcpo(i;r_0), Rcpo(j;r_0), i \Os, j \Os, r_0 \Os, \]
@@ -298,8 +716,52 @@ proof:\\
 \bigskip
 
 
-% forgot comma after sim
-\[, i+j:r_1, j+i:r_2, \Rq ,\sim, r_1 \Pne r_2, \]
+
+
+\[, i_1 \Pne i_2, j+i_1:r, \Rq , i_1 \Pne i_2, j+i_2:r,\]
+
+\[, j \Pne 0, i+0:r, \Rq , j \Pne 0, i+j:r, \]
+proof:\\
+\begin{math} 
+, j \Pne 0, i+0:r,\\\\
+\Rq,0:r_1, j \Pne r_1, r_1 \Os, 0:r_2, i+r_2:r, r_2 \Os, \\\\
+\Rq,0:r_1, 0:r_2, j \Pne r_1, i+r_2:r, r_1 \Os, r_2 \Os, \\\\
+\Rq,0:r_1, 0:r_2, r_1 \Pne r_2, j \Pne r_1, i+r_2:r, r_1 \Os, r_2 \Os, \\\\
+\Rq,0:r_1, 0:r_2, r_1 \Pne r_2, j \Pne r_2, i+r_2:r, r_1 \Os, r_2 \Os, \\\\
+\Rq,0:r_1, 0:r_2, r_1 \Pne r_2, j \Pne r_2, i+j:r, r_1 \Os, r_2 \Os, \\\\
+\Rq, j \Pne 0, i+j:r,
+\end{math}
+\bigskip
+\bigskip
+
+
+\[, j \Pne 1, i+1:r, \Rq , j \Pne 1, i+j:r, \]
+
+
+
+\[, i_1 \Pne i_2, j+i_1:r_1,j+i_2:r_2, \Rq \sim, r_1 \Pne r_2,\]
+
+\[, i_1 \Pne i_2, j_1 \Pne j_2, i_1+j_1:r_1,i_2+j_2:r_2, \Rq \sim, r_1 \Pne r_2,\]
+
+
+\[, i+1:r_1, i+1:r_2, \Rq \sim, r_1 \Pne r_2,\]
+proof:\\
+\begin{math} 
+,  i+1:r_1, i+1:r_2,\\\\
+\Rq,1:r_3, i+r_3:r_1, r_3 \Os, 1:r_4, i+r_4:r_2, r_4 \Os, \\\\
+\Rq,1:r_3, 1:r_4, i+r_3:r_1, i+r_4:r_2,  r_3 \Os,r_4 \Os, \\\\
+\Rq,1:r_3, 1:r_4, r_3 \Pne r_4, i+r_3:r_1, i+r_4:r_2,  r_3 \Os,r_4 \Os, \\\\
+\Rq,1:r_3, 1:r_4, r_3 \Pne r_4, i+r_3:r_1, i+r_4:r_2,r_1 \Pne r_2,  r_3 \Os,r_4 \Os, \\\\
+\Rq, i+1:r_1, i+1:r_2,r_1 \Pne r_2,
+\end{math}
+\bigskip
+\bigskip
+
+
+\[, i_1 \Pne i_2, i_1+1:r_1, i_2+1:r_2, \Rq \sim, r_1 \Pne r_2,\]
+
+
+\[, i+j:r_1, j+i:r_2, \Rq \sim, r_1 \Pne r_2, \]
 proof:\\
 \begin{math} 
 , i+j:r_1, j+i:r_2,\\\\
@@ -341,69 +803,71 @@ proof:\\
     IsCpo(j_0;r_{10}), r_0 \nPc r_{10}, Rcpo(j_0;r_{10}),\\\\
     IsCpo(r_1;r_0), Rcpo(r_1;r_0),\\\\
     IsCpo(k_0;r_0), Rcpo(k_0;r_0), r_1 \Os, r_{10} \Os, i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
-\\\Rq <1>
 \\
-\\
-\\\, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
-    IsCpo(i_0;r_{10}), r_0 \nPc r_{10}, Rcpo(i_0;r_{10}),\\\\
-    IsCpo(j_0;r_{10}), r_0 \nPc r_{10}, Rcpo(j_0;r_{10}),\\\\
-    IsCpo(r_1;r_0), Rcpo(r_1;r_0),\\\\
-    IsCpo(k_0;r_0), Rcpo(k_0;r_0), r_1 \Os, r_{10} \Os, \\
-    \\
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(i_0;r_{10}), r_0 \nPc r_{10}, Rcpo(i_0;r_{10}),\\\\
     IsCpo(j_0;r_{10}), r_0 \nPc r_{10}, Rcpo(j_0;r_{10}),\\\\
     IsCpo(r_1;r_0), Rcpo(r_1;r_0),\\\\
-    IsCpo(k_0;r_0), Rcpo(k_0;r_0), r_1 \Os, \&Tm(r_{10}), \\
+    IsCpo(k_0;r_0), Rcpo(k_0;r_0), r_1 \Os, \&Tm(r_{10}), i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
 \\
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
     IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
     Rcpo(i_0;r_{10}), Rcpo(j_0;r_{10}), Rcpo(r_1;r_0), Rcpo(k_0;r_0), \\\\
-     r_1 \Os, \&Tm(r_{10}),  \\
+     r_1 \Os, \&Tm(r_{10}),  i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
 \\
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
     IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
     Rcpo(i_0;r_0), Rcpo(j_0;r_0), Rcpo(k_0;r_0), \\\\
-     r_1 \Os, \&Tm(r_{10}), \\
+     r_1 \Os, \&Tm(r_{10}), i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
+    IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
+    IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
+    Rcpo(j_0;r_0), Rcpo(i_0;r_0), Rcpo(k_0;r_0), \\\\
+     r_1 \Os, \&Tm(r_{10}), i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
+    IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
+    IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
+    Rcpo(j_0;r_0),\\\\
+    IsCpo(i_0;r_0), IsCpo(k_0;r_0), Rcpo(i_0;r_0), Rcpo(k_0;r_0), \\\\
+     r_1 \Os, \&Tm(r_{10}), i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
+\\
+\\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
+    IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
+    IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
+    Rcpo(j_0;r_0),\\\\
+    IsCpo(i_0;r_0), IsCpo(k_0;r_0), Rcpo(k_0;r_0), Rcpo(i_0;r_0), \\\\
+     r_1 \Os, \&Tm(r_{10}), i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
 \\
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
     IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
     Rcpo(j_0;r_0), Rcpo(k_0;r_0), Rcpo(i_0;r_0), \\\\
-     r_1 \Os, \&Tm(r_{10}), \\
+     r_1 \Os, \&Tm(r_{10}),  i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os,\\
 \\
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_0;r_{10}),\\\\
     IsCpo(i_0;r_0),IsCpo(j_0;r_0),IsCpo(k_0;r_0), IsCpo(r_1;r_0), r_1 \Ps r_{10},\\\\ 
     Rcpo(j_0;r_{10}), Rcpo(k_0;r_{10}), Rcpo(r_1;r_0), Rcpo(i_0;r_0), \\\\
-     r_1 \Os, \&Tm(r_{10}), \\
+     r_1 \Os, \&Tm(r_{10}),  i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os,\\
 \\
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(j_0;r_{10}), r_0 \nPc r_{10},Rcpo(j_0;r_{10}),\\\\
     IsCpo(k_0;r_{10}), r_0 \nPc r_{10}, Rcpo(k_0;r_{10}),\\\\
      IsCpo(r_1;r_0),Rcpo(r_1;r_0),\\\\
      IsCpo(i_0;r_0),Rcpo(i_0;r_0), \\\\
-     r_1 \Os, \&Tm(r_{10}), \\
+     r_1 \Os, \&Tm(r_{10}),  i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os,\\
 \\
-\\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
-    IsCpo(j_0;r_{10}), r_0 \nPc r_{10},Rcpo(j_0;r_{10}),\\\\
-    IsCpo(k_0;r_{10}), r_0 \nPc r_{10}, Rcpo(k_0;r_{10}),\\\\
-     IsCpo(r_1;r_0),Rcpo(r_1;r_0),\\\\
-     IsCpo(i_0;r_0),Rcpo(i_0;r_0), \\\\
-     r_1 \Os, r_{10} \Os, \\
-\\
-\\
-\\
-\\<1>
 \\\Rq, \Ot r_1, i \Oc i_0, j \Oc j_0, r_1 \Oc r_{10},\Ot r, k \Oc k_0, r \Oc r_0,\\\\
     IsCpo(j_0;r_{10}), r_0 \nPc r_{10},Rcpo(j_0;r_{10}),\\\\
     IsCpo(k_0;r_{10}), r_0 \nPc r_{10}, Rcpo(k_0;r_{10}),\\\\
      IsCpo(r_1;r_0),Rcpo(r_1;r_0),\\\\
      IsCpo(i_0;r_0),Rcpo(i_0;r_0), \\\\
      r_1 \Os, r_{10} \Os, i_0 \Os, j_0 \Os, r_0 \Os, k_0 \Os, \\
-     \\
+\\
 \\\Rq, \Ot r_1, j \Oc j_0, r_1 \Oc r_{10}, k \Oc k_0,\\\\
     IsCpo(j_0;r_{10}), Rcpo(j_0;r_{10}),\\\\
     IsCpo(k_0;r_{10}), Rcpo(k_0;r_{10}), j_0 \Os, k_0 \Os, r_{10} \Os, \Ot r, r \Oc r_0, i \Oc i_0,\\\\
@@ -412,7 +876,7 @@ proof:\\
      r_1 \Os, i_0 \Os, r_0 \Os, \\
 \\
 \\\Rq, \Ot r_1, j \Oc j_0, r_1 \Oc r_{10}, k \Oc k_0, Rcpo(j_0;r_{10}), Rcpo(k_0;r_{10}),j_0 \Os, k_0 \Os, r_{10} \Os,\\\\
-      \Ot r, r \Oc r_0, i \Oc i_0,Rcpo(r_1;r_0),Rcpo(i_0;r_0), r_1 \Os, i_0 \Os, r_0 \Os, \\
+      \Ot r, r \Oc r_0, i \Oc i_0,,Rcpo(r_1;r_0),Rcpo(i_0;r_0), r_1 \Os, i_0 \Os, r_0 \Os, \\
 \\
 \\\Rq, j+k:r_1, r_1+i:r, r_1 \Os,\\
 \\
@@ -421,11 +885,16 @@ proof:\\
 \bigskip
 
 
+\[, i+j:r_1, r_1+k:r, r_1 \Os, \Rq , i+k:r_1, r_1+j:r, r_1 \Os, \]
+
+
+\[, i+1:r_1, r_1+k:r, r_1 \Os, \Rq , i+k:r_1, r_1+1:r, r_1 \Os, \]
 
 
 
 
-\[, i+j:r, r+k:r_1, r \Os, j+k:r, r+i:r_2, r \Os, \Rq ,\sim, r_1 \Pne r_2, \]
+
+\[, i+j:r, r+k:r_1, r \Os, j+k:r, r+i:r_2, r \Os, \Rq \sim, r_1 \Pne r_2, \]
 proof:\\
 \begin{math} 
 , i+j:r, r+k:r_1, r \Os, j+k:r, r+i:r_2, r \Os,\\\\
@@ -441,77 +910,200 @@ proof:\\
 \bigskip
 \bigskip
 
+\[, i+j:r, r+k:r_1, r \Os, i+k:r, r+j:r_2, r \Os, \Rq \sim, r_1 \Pne r_2, \]
+
+
+\[, i+1:r, r+k:r_1, r \Os, i+k:r, r+1:r_2, r \Os, \Rq \sim, r_1 \Pne r_2, \]
 
 
 \bigskip
 \bigskip
 \section{Additive monotonicity}
-\[, i \Pnm j, i+k:r_1, j+k:r_2, \Rq , \sim, r_1 \Pnm r_2,\]
-proof:\\
+\[, i \Pnm j, i+1:r_1, j+1:r_2, \Rq \sim, r_1 \Pnm r_2,\]
+induction \; proof:\\
 \begin{math} 
-, i \Pnm j, i+k:r_1, j+k:r_2,\\\\
-\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, Rcpo(i_0;r_{10}), Rcpo(k_1;r_{10}), i_0 \Os, r_{10} \Os, k_1 \Os,\\\\
-        \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2, Rcpo(j_0;r_{20}), Rcpo(k_2;r_{20}), j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1,\\\\
-        IsCpo(i_0;r_{10}), Rcpo(i_0;r_{10}),IsCpo(k_1;r_{10}), Rcpo(k_1;r_{10}), i_0 \Os, r_{10} \Os, k_1 \Os,\\\\
-        \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2, \\\\
-        IsCpo(j_0;r_{20}), Rcpo(j_0;r_{20}),IsCpo(k_2;r_{20}), Rcpo(k_2;r_{20}), j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2,\\\\
-        IsCpo(i_0;r_{10}), Rcpo(i_0;r_{10}),IsCpo(k_1;r_{10}), Rcpo(k_1;r_{10}),\\\\
-        IsCpo(j_0;r_{20}), Rcpo(j_0;r_{20}),IsCpo(k_2;r_{20}), Rcpo(k_2;r_{20}),\\\\
-        i_0 \Os, r_{10} \Os, k_1 \Os, j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2,\\\\
-        IsCpo(i_0;r_{10}), r_{10} \nPc r_{20}, Rcpo(i_0;r_{10}),IsCpo(k_1;r_{10}), r_{10} \nPc r_{20}, Rcpo(k_1;r_{10}),\\\\
-        IsCpo(j_0;r_{20}), Rcpo(j_0;r_{20}),IsCpo(k_2;r_{20}), Rcpo(k_2;r_{20}),\\\\
-        i_0 \Os, r_{10} \Os, k_1 \Os, j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2,\\\\
-        IsCpo(i_0;r_{10}),IsCpo(k_1;r_{10}), r_{10} \nPc r_{20},\\\\
-        IsCpo(j_0;r_{20}), IsCpo(k_2;r_{20}),\\\\
-        Rcpo(i_0;r_{10}), Rcpo(k_1;r_{10}), Rcpo(j_0;r_{20}), Rcpo(k_2;r_{20}),\\\\
-        i_0 \Os, r_{10} \Os, k_1 \Os, j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2,\\\\
-        IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_1;r_{10}),\\\\
-        IsCpo(i_0;r_{20}),IsCpo(j_0;r_{20}), IsCpo(k_2;r_{20}),\\\\
-         r_{10} \nPc r_{20}, k_1 \Ps k_2, r_1 \Ps r_{10}, r_2 \Ps r_{20}, i_0 \Pnm j_0,\\\\
-        Rcpo(i_0;r_{10}), Rcpo(k_1;r_{10}), Rcpo(j_0;r_{20}), Rcpo(k_2;r_{20}),\\\\
-        i_0 \Os, r_{10} \Os, k_1 \Os, j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2,\\\\
-        IsCpo(i_0;r_{10}),IsCpo(j_0;r_{10}),IsCpo(k_1;r_{10}),\\\\
-        IsCpo(i_0;r_{20}),IsCpo(j_0;r_{20}), IsCpo(k_2;r_{20}),\\\\
-         r_{10} \nPc r_{20}, k_1 \Ps k_2, r_1 \Ps r_{10}, r_2 \Ps r_{20}, i_0 \Pnm j_0,\\\\
-        Rcpo(i_0;r_{10}), Rcpo(k_1;r_{10}), Rcpo(j_0;r_{20}), Rcpo(k_2;r_{20}), r_1 \Pnm r_2, \\\\
-        i_0 \Os, r_{10} \Os, k_1 \Os, j_0 \Os, r_{20} \Os, k_2 \Os,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2,\\\\
-         IsCpo(i_0;r_{10}), r_{10} \nPc r_{20}, Rcpo(i_0;r_{10}), IsCpo(k_1;r_{10}), r_{10} \nPc r_{20}, Rcpo(k_1;r_{10}),\\\\
-        IsCpo(j_0;r_{20}), Rcpo(j_0;r_{20}), IsCpo(k_2;r_{20}), Rcpo(k_2;r_{20}), \\\\
-        i_0 \Os, r_{10} \Os, k_1 \Os, j_0 \Os, r_{20} \Os, k_2 \Os, r_1 \Pnm r_2,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1,\\\\
-         IsCpo(i_0;r_{10}), Rcpo(i_0;r_{10}), IsCpo(k_1;r_{10}), Rcpo(k_1;r_{10}),i_0 \Os, r_{10} \Os, k_1 \Os,\\\\
-        \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2, IsCpo(j_0;r_{20}), Rcpo(j_0;r_{20}), IsCpo(k_2;r_{20}), Rcpo(k_2;r_{20}), \\\\
-         j_0 \Os, r_{20} \Os, k_2 \Os, r_1 \Pnm r_2,\\
-        \\
-\\\Rq, i \Pnm j, \Ot r_1, r_1 \Oc r_{10}, i \Oc i_0, k \Oc k_1, Rcpo(i_0;r_{10}), Rcpo(k_1;r_{10}),i_0 \Os, r_{10} \Os, k_1 \Os, \\\\
-        \Ot r_2, r_2 \Oc r_{20}, j \Oc j_0, k \Oc k_2 , Rcpo(j_0;r_{20}), Rcpo(k_2;r_{20}), j_0 \Os, r_{20} \Os, k_2 \Os, r_1 \Pnm r_2,\\
-        \\
-\\\Rq, i \Pnm j, i+k:r_1, j+k:r_2, r_1 \Pnm r_2,\\
+premise \; 1:\\
+, i \Pu,  i \Pnm j, i+1:r_1, j+1:r_2,\\\\
+\Rq, i \Pu, i \nPu, i \Pnm j, i+1:r_1, j+1:r_2, \\\\
+\Rq, \Or, \\\\
+\Rq, \Or, i \Pnm j, i+1:r_1, j+1:r_2, r_1 \Pnm r_2, \\\\
+\Rq,i \Pu, i \nPu, i \Pnm j, i+1:r_1, j+1:r_2, r_1 \Pnm r_2, \\\\
+\Rq, i \Pu,  i \Pnm j, i+1:r_1, j+1:r_2, r_1 \Pnm r_2,\\\\\\
+premise \; 2:\\
+,\In \Pn i,  i \Pnm j, i+1:r_1, j+1:r_2, \Rq , \\\\
+\In \Pn i, i \Pnm j, i+1:r_1, j+1:r_2, r_1 \Pnm r_2,\Ri \\\\
+,i \nPu, \In \Ps i,  i \Pnm j, i+1:r_1, j+1:r_2, \\\\
+\Rq, i \nPu, \In \Ps i,  i \Pnm j, i+1:r_1, j+1:r_2 , i \On, i \Op, \\\\
+\Rq, \In \Ps i, i+1:r_1, j+1:r_2,  i \Pnm j,  i \nPu,i \On, i \Op, \\\\\\
+\Rq, \In \Ps i, i+1:r_1, j+1:r_2,   i \nPu,i \On, \Bb{if(i \Pnm j)}{,}{, i \Pne j,}, i \Op, \\\\\\
+\Rq, \In \Ps i, i+1:r_1, j+1:r_2 ,    i \nPu,i \On, \Bb{}{,i \Pnm j,}{,i \nPnm j, i \Pne j,}, i \Op, \\\\\\
+\Rq, \Bb{}{, \In \Ps i, i+1:r_1, j+1:r_2,  i \nPu,i \On,i \Pnm j,}{, \In \Ps i, i+1:r_1, j+1:r_2,   i \nPu,i \On, i \Pne j,}, i \Op, \\\\\\
+\Rq , <1>, \\
 \\
+\\
+\\
+\\
+\\
+ ,i+1:r_1, j+1:r_2,    i \nPu,i \On,i \Pne j,\\\\\\
+\Rq ,i+1:r_1, j+1:r_2,    i \nPu, i \Oc i_0, i_0 \On, i \On, i \Ps i_0, i \Pne j, i_0 \Os,\\\\\\
+\Rq ,i+1:r_1, j+1:r_2,    i \nPu, i \Oc i_0, i_0 \On, i \On, i \Ps i_0, i_0 \Pne j, i_0 \Os,\\\\\\
+\Rq , i \Oc i_0, i_0 \On,  i \nPu, i+1:r_1, j+1:r_2,   i \On,  i_0 \Pne j, i_0 \Os,\\\\\\
+\Rq ,   i \Oc i_0, i_0 \On, i \nPu, i \Pn i_0, i_0+1:r_3, r_3 \Pne i, r_3 \Os, \\\\
+i+1:r_1, j+1:r_2, i \On,  i_0 \Pne j, i_0 \Os,\\\\\\
+\Rq ,   i \Oc i_0, i_0 \On, i \nPu,  i_0 \Pne j, i_0+1:r_3, j+1:r_2,  r_3 \Pne i, \\\\
+i+1:r_1,i \On, r_3 \Os, i_0 \Os,\\\\\\
+\Rq ,   i \Oc i_0, i_0 \On, i \nPu,  i_0 \Pne j, i_0+1:r_3, j+1:r_2, r_3 \Pne r_2,  r_3 \Pne i, \\\\
+i+1:r_1,i \On, r_3 \Os, i_0 \Os,\\\\\\
+\Rq ,   i \Oc i_0, i_0 \On, i \nPu,  i_0 \Pne j, i_0+1:r_3, j+1:r_2, r_3 \Pne r_2,   r_2 \Pne i,\\\\
+i+1:r_1,i \On, r_3 \Os, i_0 \Os,\\\\\\
+\Rq ,   i \Oc i_0, i_0 \On, i \nPu,  i_0 \Pne j, i_0+1:r_3, j+1:r_2, r_3 \Pne r_2,   r_2 \Pne i,\\\\
+i+1:r_1, r_1 \Pnm i, i \On, r_3 \Os, i_0 \Os,\\\\\\
+\Rq ,   i \Oc i_0, i_0 \On, i \nPu,  i_0 \Pne j, i_0+1:r_3, j+1:r_2, r_3 \Pne r_2, \\\\
+i+1:r_1, r_1 \Pnm i, r_2 \Pne i,  r_1 \Pnm r_2, i \On, r_3 \Os, i_0 \Os,\\\\\\
+\Rq , i+1:r_1, j+1:r_2,    i \nPu,i \On,i \Pne j, r_1 \Pnm r_2,\\
+\\
+\\
+\\
+\\
+\\
+, \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On, i \Pnm j,\\\\\\
+\Rq , \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On, i \Pnm j,i+1:r_3, r_3 \Os,\\\\\\
+\Rq ,  i+1:r_1,    i \nPu,i \On, \In \Pn i, i \Pnm j, i+1:r_3, j+1:r_2, r_3 \Os,\\\\\\
+\Rq ,  i+1:r_1,    i \nPu,i \On, \In \Pn i, i \Pnm j, i+1:r_3, j+1:r_2, r_3 \Pnm r_2, r_3 \Os,\\\\\\
+\Rq ,   i \nPu, \In \Ps i,    j+1:r_2,i+1:r_1,\\\\
+i \On, i \Pnm j, i+1:r_3, r_3 \Pnm r_2, r_3 \Os,\\\\\\
+\Rq ,    \In \Ps i,    j+1:r_2,i+1:r_1, r_1 \Pnm i, \\\\
+i \Oc i_1, i_1 \On,i \nPu, i \Pn i_1, i_1+1:r_5, r_5 \Pne i, i_1 \Os, r_5 \Os, \\\\
+i \On, i \Pnm j, i+1:r_3, r_3 \Pnm r_2, r_3 \Os,\\\\\\
+\Rq ,    \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On, i \nPu,i \Pn i_1, i_1+1:r_5, r_5 \Pne i, r_1 \Pnm i,\\\\
+i \On, i \Pnm j, i+1:r_3, r_3 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+\Rq ,    \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On, i \nPu,i \Pn i_1, i_1+1:r_5, r_5 \Pne i, r_1 \Pnm r_5,\\\\
+i \On, i \Pnm j, i+1:r_3, r_3 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+\Rq ,  i \nPu,   \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On, i_1+1:r_5,  r_1 \Pnm r_5,\\\\
+i \On, i \Pnm j, i+1:r_3, r_3 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+\Rq ,   i \nPu, \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On,i \On,i \Pnm j, i+1:r_3,  i_1+1:r_5, \\\\
+r_1 \Pnm r_5, r_3 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+\Rq ,   i \nPu, \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On,i \On, i \Ps i_1, i \Pnm j, i \Pne i_1, i+1:r_3,  i_1+1:r_5, r_3 \Pne r_5,\\\\
+r_1 \Pnm r_5, r_3 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+\Rq ,   i \nPu, \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On,i \On, i \Ps i_1, i \Pnm j, i \Pne i_1, i+1:r_3,  i_1+1:r_5, r_3 \Pne r_5,\\\\
+r_1 \Pnm r_3, r_3 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+\Rq ,   i \nPu, \In \Ps i,    j+1:r_2,i+1:r_1,i \Oc i_1, \\\\
+ i_1 \On,i \On, i \Ps i_1, i \Pnm j, i \Pne i_1, i+1:r_3,  i_1+1:r_5,\\\\
+ r_3 \Pne r_5, r_1 \Pnm r_3, r_3 \Pnm r_2,  r_1 \Pnm r_2, r_3 \Os, i_1 \Os, r_5 \Os, \\\\\\
+ \Rq , \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On, i \Pnm j, r_1 \Pnm r_2, \\\\\\\\
+ ,<1>,\\\\
+ \Rq , \Bb{}{, \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On,i \Pnm j, r_1 \Pnm r_2,}{, \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On, i \Pne j, r_1 \Pnm r_2,}, i \Op,\\\\\\
+ \Rq , \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On, \Bb{}{,i \Pnm j,}{, i \Pne j,}, r_1 \Pnm r_2, i \Op,\\\\\\
+ \Rq , \In \Ps i, i+1:r_1, j+1:r_2,   i \nPu,i \On, \Bb{}{,i \Pnm j,}{,i \nPnm j, i \Pne j,}, r_1 \Pnm r_2, i \Op,\\\\\\
+ \Rq , \In \Ps i, i+1:r_1, j+1:r_2,    i \nPu,i \On, \Bb{if(i \Pnm j)}{,}{, i \Pne j,}, r_1 \Pnm r_2, i \Op,\\\\\\
+ \Rq , \In \Ps i, i+1:r_1, j+1:r_2,  i \Pnm j,  i \nPu,i \On, r_1 \Pnm r_2, i \Op,\\\\\\
+\Rq, i \nPu,\In \Ps i, i \Pnm j, i+1:r_1, j+1:r_2, r_1 \Pnm r_2, \\\\\\
+conclusion:\\
+, i \Pnm j, i+1:r_1, j+1:r_2, \Rq , i \Pnm j, i+1:r_1, j+1:r_2,  r_1 \Pnm r_2,
+\end{math}
+\bigskip
+\bigskip  
+
+\[, i \Pnle j, i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \Rq , \Or, \]
+proof:\\
+\begin{math}
+, i \Pnle j, i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \\\\
+\Rq ,\Bb{if(i \Pne j)}{,}{, i \Pnl j, },i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \\\\\\
+\Rq ,\Bb{if(i \Pne j)}{,i \Pne j,i+1:r_1, j+1:r_2, r_1 \Pne r_2, r_1 \Pnm r_2,}{, j \Pnm i,i+1:r_1, j+1:r_2, r_2 \Pnm r_1, r_1 \Pnm r_2, }, \\\\\\
+\Rq ,\Bb{if(i \Pne j)}{,i \Pne j,i+1:r_1, j+1:r_2, \Or,}{, j \Pnm i,i+1:r_1, j+1:r_2, \Or, }, \\\\\\
+\Rq ,\Or,
+\end{math}
+\bigskip
+\bigskip  
+
+\[, i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \Rq , i \Pnm j,\sim, \]
+proof:\\
+\begin{math}
+, i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \\\\
+\Rq ,\Bb{if(i \Pnm j)}{,}{, },i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \\\\\\
+\Rq ,\Bb{if(i \Pnm j)}{,}{,i \nPnm j ,},i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \\\\\\
+\Rq ,\Bb{if(i \Pnm j)}{,}{,i \Pnle j ,},i+1:r_1, j+1:r_2,r_1 \Pnm r_2, \\\\\\
+\Rq ,\Bb{if(i \Pnm j)}{,i+1:r_1, j+1:r_2,r_1 \Pnm r_2, }{,i \Pnle j ,i+1:r_1, j+1:r_2,r_1 \Pnm r_2, },\\\\\\
+\Rq ,\Bb{if(i \Pnm j)}{,i+1:r_1, j+1:r_2,r_1 \Pnm r_2, }{,\Or, },\\\\\\
+\Rq , i \Pnm j , i+1:r_1, j+1:r_2,r_1 \Pnm r_2,
+\end{math}
+\bigskip
+\bigskip  
+
+\[, i \Pnm j, i+1:r_1, j+1:r_2, \Rq  ,i+1:r_1, j+1:r_2, r_1 \Pnm r_2,\]
+
+
+\bigskip
+\bigskip
+\[, i \Pnm j, k+i:r_1, k+j:r_2, \Rq  ,k+i:r_1, k+j:r_2, r_1 \Pnm r_2,\]
+induction \; proof:\\
+\begin{math} 
+premise \; 1:\\
+, k \Pu,  i \Pnm j, k+i:r_1, k+j:r_2,\\\\
+\Rq  , i \Pnm j, k \Pu, k+i:r_1, r_1 \Pne i, k+j:r_2, r_2 \Pne j,\\\\
+\Rq  , k \Pu, k+i:r_1, k+j:r_2, r_1 \Pne i, r_2 \Pne j, i \Pnm j,\\\\
+\Rq  , k \Pu, k+i:r_1, k+j:r_2, r_1 \Pne i, r_2 \Pne j, r_1 \Pnm r_2,\\\\
+\Rq  ,k \Pu,   k+i:r_1, k+j:r_2,r_1 \Pnm r_2,\\\\\\\
+premise \; 2:\\
+,\In \Pn k,  i \Pnm j, k+i:r_1, k+j:r_2, \Rq ,\\\\
+,\In \Pn k,   k+i:r_1, k+j:r_2, r_1 \Pnm r_2,\Ri \\\\
+\Rq ,k \nPu, \In \Ps k,  i \Pnm j, k+i:r_1, k+j:r_2, k \On, k \Op, \\\\\\
+\Rq ,k \nPu, \In \Ps k,  i \Pnm j, k+i:r_1, k+j:r_2, k \On,\\\\
+ k+i:r_3, k+j:r_4,  r_3 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,k \nPu, k+i:r_1, k+j:r_2, k \On,\\\\
+  \In \Pn k,  i \Pnm j,k+i:r_3, k+j:r_4,  r_3 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,k \nPu, k+i:r_1, k+j:r_2, k \On,\\\\
+  \In \Pn k,  k+i:r_3, k+j:r_4,  r_3 \Pnm r_4, r_3 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,k \nPu,\In \Ps k,   k+i:r_1, k+j:r_2, k \On,\\\\
+  k+i:r_3, k+j:r_4,  r_3 \Pnm r_4, r_3 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,k \nPu,\In \Ps k,   k+i:r_1, k+j:r_2, k \Oc k_1, k_1 \On, k \On, k \Ps k_1, k \Pne k_1,\\\\
+  k+i:r_3, k+j:r_4,  r_3 \Pnm r_4, r_3 \Os, k_1 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,k \nPu,\In \Ps k,   k+i:r_1, k+j:r_2, k \Oc k_1, k_1 \On, k \On, k \Ps k_1, k \Pne k_1,\\\\
+  k_1+i:r_3, k_1+j:r_4,  r_3 \Pnm r_4, r_3 \Os, k_1 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,k \nPu, \In \Ps k, k \Oc k_1, k_1 \On,   ,k+i:r_1, k+j:r_2, \\\\
+  k \On, k_1+i:r_3, k_1+j:r_4,  r_3 \Pnm r_4, r_3 \Os, k_1 \Os, r_4 \Os, k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, \\\\
+k_1+1:r_5, r_5 \Pne k, k_1+1:r_6, r_6 \Pne k,  k+i:r_1, k+j:r_2, \\\\
+  k \On, k_1+i:r_3, k_1+j:r_4,  r_3 \Pnm r_4, r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, \\\\
+k_1+1:r_5, r_5 \Pne k, k_1+1:r_6, r_6 \Pne k,  r_5+i:r_1, r_6+j:r_2, \\\\
+  k \On, k_1+i:r_3, k_1+j:r_4,  r_3 \Pnm r_4, r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, \\\\
+k_1+1:r_5, r_5+i:r_1, k_1+1:r_6,  r_6+j:r_2, \\\\
+  k \On, k_1+i:r_3, k_1+j:r_4,  r_3 \Pnm r_4, r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, \\\\
+k_1+i:r_5, r_5+1:r_1, k_1+j:r_6,  r_6+1:r_2, \\\\
+  k \On, k_1+i:r_3, k_1+j:r_4,  r_3 \Pnm r_4, r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, k \On, \\\\
+k_1+i:r_5,k_1+i:r_3, r_3 \Pne r_5, k_1+j:r_6,k_1+j:r_4, r_4 \Pne r_6, r_3 \Pnm r_4, \\\\
+     r_5+1:r_1, r_6+1:r_2,  r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, k \On, \\\\
+k_1+i:r_5,k_1+i:r_3, r_3 \Pne r_5, k_1+j:r_6,k_1+j:r_4, r_4 \Pne r_6, r_5 \Pnm r_6, \\\\
+     r_5+1:r_1, r_6+1:r_2,  r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,\In \Ps k, k \Oc k_1, k_1 \On,  k \nPu,  k \Pn k_1, k \On, \\\\
+k_1+i:r_5,k_1+i:r_3, r_3 \Pne r_5, k_1+j:r_6,k_1+j:r_4, r_4 \Pne r_6,  \\\\
+     r_5+1:r_1, r_6+1:r_2, r_1 \Pnm r_2,  r_5 \Os, r_6 \Os, r_3 \Os, r_4 \Os,  k_1 \Os,k \Op, \\\\\\
+\Rq ,i \nPu, \In \Ps k,    k+i:r_1, k+j:r_2,r_1 \Pnm r_2, \\\\
+conclusion:\\
+,  i \Pnm j, k+i:r_1, k+j:r_2, \Rq ,   k+i:r_1, k+j:r_2,  r_1 \Pnm r_2,
 \end{math}
 \bigskip
 \bigskip
 
+\[, i \Pnm j, k+i:r_1, k+j:r_2, \Rq  \sim, r_1 \Pnm r_2,\]
+
+\[, i \Pnm j, i+k:r_1, j+k:r_2, \Rq  , i+k:r_1, j+k:r_2,r_1 \Pnm r_2,\]
+
+\[, i \Pnm j, i+k:r_1, j+k:r_2, \Rq  , \sim,r_1 \Pnm r_2,\]
 
 
-
-
-\[, k \nPu, i+k:r, \Rq , \sim, r \Pnm i, \]
+\[, k \nPu, i+k:r, \Rq \sim, r \Pnm i, \]
 proof:\\
 \begin{math} 
 , k \nPu, i+k:r, \\\\
@@ -535,7 +1127,7 @@ proof:\\
 
 
 
-\[, i_1 \Pnm j_1, i_2 \Pnm j_2, i_1+i_2:r_1, j_1+j_2:r_2, \Rq , \sim, r_1 \Pnm r_2, \]
+\[, i_1 \Pnm j_1, i_2 \Pnm j_2, i_1+i_2:r_1, j_1+j_2:r_2, \Rq \sim, r_1 \Pnm r_2, \]
 proof:\\
 \begin{math} 
 , i_1 \Pnm j_1, i_2 \Pnm j_2, i_1+i_2:r_1, j_1+j_2:r_2, \\\\
@@ -551,6 +1143,46 @@ proof:\\
 \bigskip
 \bigskip
 
+\[, i_1 \Pnm j_1, i_2 \Pnme j_2, i_1+i_2:r_1, j_1+j_2:r_2, \Rq \sim, r_1 \Pnm r_2, \]
 
 
-\newpage
+
+\[, i_1 \nPne i_2, i_1+j:r_1,i_2+j:r_2, \Rq  \sim, r_1 \nPne r_2,\]
+proof:\\
+\begin{math} 
+, i_1 \nPne i_2, i_1+j:r_1,i_2+j:r_2, \\\\
+\Rq, \Bb{if(i_1 \Pnm i_2)}{,}{, i_1 \Pnl i_2,}, i_1+j:r_1,i_2+j:r_2, \\\\\\
+\Rq, \Bb{if(i_1 \Pnm i_2)}{,i_1 \Pnm i_2,}{, i_2 \Pnm i_1,}, i_1+j:r_1,i_2+j:r_2, \\\\\\
+\Rq, \Bb{if(i_1 \Pnm i_2)}{,i_1 \Pnm i_2,i_1+j:r_1,i_2+j:r_2,}{, i_2 \Pnm i_1,i_1+j:r_1,i_2+j:r_2,},  \\\\\\
+\Rq, \Bb{if(i_1 \Pnm i_2)}{,i_1 \Pnm i_2,i_1+j:r_1,i_2+j:r_2,r_1 \Pnm r_2,}{, i_2 \Pnm i_1,i_2+j:r_2,i_1+j:r_1,r_2 \Pnm r_1,},  \\\\\\
+\Rq, \Bb{if(i_1 \Pnm i_2)}{,i_1 \Pnm i_2,i_1+j:r_1,i_2+j:r_2,r_1 \Pnm r_2,r_1 \nPne r_2,}{, i_2 \Pnm i_1,i_2+j:r_2,i_1+j:r_1,r_2 \Pnm r_1,r_1 \nPne r_2,},  \\\\\\
+\Rq, i_1 \nPne i_2, i_1+j:r_1,i_2+j:r_2, r_1 \nPne r_2,  \\
+\\
+\end{math}
+\bigskip
+\bigskip
+
+\[, i_1 \Pne i_2, i_1+j:r_1,i_2+j:r_2, \Rq , i_1+j:r_1,i_2+j:r_2, r_1 \Pne r_2,\]
+proof:\\
+\begin{math} 
+,  i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2, \\\\
+\Rq, \Bb{if(i_1 \Pne i_2)}{,}{,},i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,  \\\\\\
+\Rq, \Bb{if(i_1 \Pne i_2)}{,i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,}{,i_1 \nPne i_2,i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,},  \\\\\\
+\Rq, \Bb{if(i_1 \Pne i_2)}{,i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,}{,i_1 \nPne i_2,i_1+j:r_1,i_2+j:r_2,r_1 \nPne r_2,r_1 \Pne r_2,},  \\\\\\
+\Rq, \Bb{if(i_1 \Pne i_2)}{,i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,}{,i_1 \nPne i_2,i_1+j:r_1,i_2+j:r_2, \Or,},  \\\\\\
+\Rq, \Bb{if(i_1 \Pne i_2)}{,i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,}{, \Or,},  \\\\\\
+\Rq, i_1 \Pne i_2,i_1+j:r_1,i_2+j:r_2,r_1 \Pne r_2,,  \\\\\\
+\Rq, i_1 \Pne i_2, i_1+j:r_1,i_2+j:r_2,   \\\\
+\end{math}
+\bigskip
+\bigskip
+
+\[, i_1 \nPne i_2, i_1+1:r_1,i_2+1:r_2, \Rq \sim, r_1 \nPne r_2,\]
+
+\[, i_1 \Pne i_2, i_1+1:r_1,i_2+1:r_2, \Rq , i_1+1:r_1,i_2+1:r_2, r_1 \Pne r_2,\]
+
+\[, i_1 \Pne i_2, j_1 \Pne j_2,i_1+j_1:r_1,i_2+j_2:r_2, \Rq \]
+\[,  j_1 \Pne j_2,i_1+j_1:r_1,i_2+j_2:r_2, r_1 \Pne r_2,\]
+
+
+

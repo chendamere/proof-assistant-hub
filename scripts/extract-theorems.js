@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { loadBook, parseChapter, wrap } from './manuscript.js';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -44,7 +45,7 @@ function generateId(filename, index, leftSide, rightSide) {
     .replace(/^-|-$/g, '');
   
   // Create a short hash from the rule content
-  const contentHash = (leftSide + rightSide).slice(0, 20).replace(/[^a-z0-9]/g, '').slice(0, 8);
+  const contentHash = (leftSide + rightSide).slice(0, 20).replace(/[^a-z0-9]/g, '').slice(0, 8) || 'r';
   
   return `${baseName}-${index}-${contentHash}`;
 }
@@ -111,249 +112,39 @@ function determineRuleType(chapter, section, subsection, hasProof, filename) {
   return 'theorem';
 }
 
-// Parse LaTeX file and extract rules
-function parseLatexFile(filePath) {
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const filename = path.basename(filePath);
-  
-  // Track proof blocks to skip rules inside them
-  // Mark lines that are inside proof blocks
-  const lines = content.split('\n');
-  const isInProofBlock = new Array(lines.length).fill(false);
-  let inProofBlock = false;
-  let proofBlockStart = -1;
-  
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    
-    // Check for start of proof block
-    if (line.includes('proof:\\') || line.includes('\\begin{math}')) {
-      inProofBlock = true;
-      proofBlockStart = i;
-    }
-    
-    // Check for end of proof block
-    if (inProofBlock && line.includes('\\end{math}')) {
-      // Mark all lines from start to end as being in proof block
-      for (let j = proofBlockStart; j <= i; j++) {
-        isInProofBlock[j] = true;
-      }
-      inProofBlock = false;
-      proofBlockStart = -1;
-    } else if (inProofBlock) {
-      isInProofBlock[i] = true;
-    }
-  }
-  
-  const rules = [];
-  let currentChapter = '';
-  let currentSection = '';
-  let currentSubsection = '';
-  let ruleIndex = 0;
-  let emptyLeftRuleCount = 0; // Track consecutive empty left rules (proof steps)
-  let hasProofBlock = false; // Track if current section has a proof block
-  let seenProofBlock = false; // Track if we've seen a proof block in current section
-  
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    
-    // Skip empty lines and comments
-    if (!line || line.startsWith('%')) {
-      continue;
-    }
-    
-    // Check if we're entering/exiting a proof block
-    if (line.includes('proof:\\') || line.includes('\\begin{math}')) {
-      hasProofBlock = true;
-      seenProofBlock = true;
-      // Skip this line and all subsequent lines until \end{math}
-      continue;
-    }
-    if (line.includes('\\end{math}')) {
-      hasProofBlock = false;
-      continue;
-    }
-    
-    // Skip lines inside proof blocks
-    if (isInProofBlock[i]) {
-      continue;
-    }
-    
-    // Extract chapter
-    const chapterMatch = line.match(/\\chapter\{([^}]+)\}/);
-    if (chapterMatch) {
-      currentChapter = chapterMatch[1];
-      currentSection = '';
-      currentSubsection = '';
-      emptyLeftRuleCount = 0;
-      hasProofBlock = false;
-      seenProofBlock = false;
-    }
-    
-    // Extract section
-    const sectionMatch = line.match(/\\section\{([^}]+)\}/);
-    if (sectionMatch) {
-      currentSection = sectionMatch[1];
-      currentSubsection = '';
-      emptyLeftRuleCount = 0;
-      hasProofBlock = false;
-      seenProofBlock = false;
-    }
-    
-    // Extract subsection
-    const subsectionMatch = line.match(/\\subsection\{([^}]+)\}/);
-    if (subsectionMatch) {
-      currentSubsection = subsectionMatch[1];
-      emptyLeftRuleCount = 0;
-      hasProofBlock = false;
-      seenProofBlock = false;
-    }
+const escape = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-    // The axiom of inference is the induction method (two premises, then a
-    // conclusion). It is not a citable equivalence rule.
-    if (/axiom of inference/i.test(currentSubsection)) {
-      continue;
-    }
-    
-    // Extract rules - pattern: \[, leftSide, \Rq , rightSide,\]
-    // Also handle: \[, leftSide, \Rq \sim, rightSide,\]
-    // And: \[, \Rq , rightSide,\] (empty left side)
-    // Need to match the full \[...\] block, handling nested braces in branch operators
-    let ruleMatch = null;
-    
-    // Check if line contains a rule pattern
-    if (line.includes('\\[') && line.includes('\\Rq') && line.includes('\\]')) {
-      // More robust pattern that handles nested structures
-      // Match: \[, ... , \Rq( \sim)? , ... ,\]
-      // Use a more sophisticated approach to handle nested braces
-      
-      // First, try to find the positions of \[ and \]
-      const startIdx = line.indexOf('\\[');
-      const endIdx = line.lastIndexOf('\\]');
-      
-      if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
-        const ruleContent = line.substring(startIdx + 2, endIdx);
-        const rqMatch = ruleContent.match(/,\s*\\Rq(\s*\\sim)?\s*,/)
-          || ruleContent.match(/\s+\\Rq(\s*\\sim)?\s*,/)
-          || ruleContent.match(/\\Rq(\s*\\sim)?\s*,/);
-
-        if (rqMatch) {
-          const rqPos = rqMatch.index;
-          let leftSide = ruleContent.substring(0, rqPos).trim();
-          let rightSide = ruleContent.substring(rqPos + rqMatch[0].length).trim();
-          leftSide = leftSide.replace(/^,\s*|,\s*$/g, '').trim();
-          rightSide = rightSide.replace(/^,\s*|,\s*$/g, '').trim();
-          if (rqMatch[1]) rightSide = rightSide ? `\\sim, ${rightSide}` : '\\sim';
-          ruleMatch = { leftSide, rightSide, hadSim: ruleContent.includes('\\sim') };
-        }
-      }
-    }
-    
-    // If line has incomplete rule markers, skip (might span multiple lines)
-    if (!ruleMatch && (line.includes('\\[') && line.includes('\\Rq') && !line.includes('\\]'))) {
-      continue;
-    }
-    
-    if (ruleMatch) {
-      let leftSide = ruleMatch.leftSide ? ruleMatch.leftSide.trim() : '';
-      let rightSide = ruleMatch.rightSide ? ruleMatch.rightSide.trim() : '';
-      
-      // Check if left side is empty (just comma or whitespace)
-      const isEmptyLeft = !leftSide || leftSide.trim() === '' || leftSide.trim() === ',';
-      
-      // If we have consecutive empty left rules, this is likely a proof step sequence
-      // Skip rules that are part of proof step sequences (more than 1 empty left rule in a row)
-      if (isEmptyLeft) {
-        emptyLeftRuleCount++;
-        if (emptyLeftRuleCount > 1) {
-          // This is a proof step, skip it
-          continue;
-        }
-      } else {
-        emptyLeftRuleCount = 0;
-      }
-
-      leftSide = leftSide.replace(/^,\s*|,\s*$/g, '').replace(/\\+$/, '').trim();
-      rightSide = rightSide.replace(/^,\s*|,\s*$/g, '').replace(/\\+$/, '').trim();
-      if ((!leftSide && !rightSide) || (isEmptyLeft && hasProofBlock && emptyLeftRuleCount === 1)) {
-        continue;
-      }
-      
-      // Add back the commas at the beginning and end for consistency with axioms.ts format
-      // Format: ', expression,'
-      if (leftSide && leftSide.length > 0) {
-        leftSide = ',' + leftSide + ',';
-      } else {
-        leftSide = ',';
-      }
-      
-      if (rightSide && rightSide.length > 0) {
-        rightSide = ',' + rightSide + ',';
-      } else {
-        rightSide = ',';
-      }
-
-      const plainLeft = leftSide;
-      const plainRight = rightSide;
-
-      // Escape backslashes for TypeScript strings
-      leftSide = leftSide.replace(/\\/g, '\\\\');
-      rightSide = rightSide.replace(/\\/g, '\\\\');
-      
-      // Determine rule type (use seenProofBlock to check if section has proofs, not just current state)
-      const ruleType = determineRuleType(currentChapter, currentSection, currentSubsection, seenProofBlock, filename);
-      
-      const category = mapToCategory(currentChapter, currentSection);
-      const id = generateId(filePath, ruleIndex, leftSide, rightSide);
-      const name = generateName(leftSide, rightSide, currentSection || currentChapter, currentSubsection);
-      
-      const rule = {
-        id,
-        name,
-        type: ruleType,
-        category,
-        description: `${currentSection || currentChapter}${currentSubsection ? ' - ' + currentSubsection : ''}`,
-        leftSide,
-        rightSide,
-        plainLeft,
-        plainRight,
-        hadSim: Boolean(ruleMatch.hadSim),
-        section: currentSection || undefined,
-        subsection: currentSubsection || undefined,
-      };
-      
-      rules.push(rule);
-      ruleIndex++;
-    }
-  }
-  
-  return rules;
+/** Citable rules of one chapter. Hypothetical rules (`A \Rq B \Ri C \Rq D`) stay out of the library. */
+function toRules(chapter) {
+  return chapter.rules.filter((r) => !r.hypothetical).map((r) => {
+    const plainLeft = wrap(r.left);
+    const plainRight = wrap(r.right);
+    const leftSide = escape(plainLeft);
+    const rightSide = escape(plainRight);
+    const sub = r.subsection || r.subsubsection;
+    return {
+      id: generateId(`${r.filename}.tex`, r.index - 1, leftSide, rightSide),
+      name: generateName(leftSide, rightSide, r.section || r.chapter, sub),
+      type: determineRuleType(r.chapter, r.section, sub, r.steps.length > 0, r.filename),
+      category: mapToCategory(r.chapter, r.section),
+      description: `${r.section || r.chapter}${sub ? ' - ' + sub : ''}`,
+      leftSide,
+      rightSide,
+      plainLeft,
+      plainRight,
+      section: r.section || undefined,
+      subsection: sub || undefined,
+    };
+  });
 }
 
-export { parseLatexFile };
+export const parseLatexFile = (filePath) => toRules(parseChapter(filePath));
 
 function main() {
-  const theoremsDir = path.join(__dirname, '../src/data/theorems');
   const outputFile = path.join(__dirname, '../src/data/theorems.ts');
-  
-  // Get all .tex files
-  const files = fs.readdirSync(theoremsDir)
-    .filter(file => file.endsWith('.tex'))
-    .map(file => path.join(theoremsDir, file));
-  
-  console.log(`Found ${files.length} theorem files`);
-  
-  const allRules = [];
-  
-  for (const file of files) {
-    console.log(`Processing: ${path.basename(file)}`);
-    const rules = parseLatexFile(file);
-    console.log(`  Extracted ${rules.length} rules`);
-    allRules.push(...rules);
-  }
-  
-  console.log(`\nTotal rules extracted: ${allRules.length}`);
-  
+  const allRules = loadBook({ expand: false }).flatMap(toRules);
+  console.log(`Total rules extracted: ${allRules.length}`);
+
   // Generate TypeScript output
   const output = `// Auto-generated from LaTeX theorem files
 // Run: npm run extract-theorems
@@ -381,15 +172,15 @@ export interface Rule {
 
 export const theorems: Rule[] = [
 ${allRules.map(rule => {
-  const sectionStr = rule.section ? `    section: '${rule.section.replace(/'/g, "\\'")}',` : '';
-  const subsectionStr = rule.subsection ? `    subsection: '${rule.subsection.replace(/'/g, "\\'")}',` : '';
+  const sectionStr = rule.section ? `    section: '${rule.section.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',` : '';
+  const subsectionStr = rule.subsection ? `    subsection: '${rule.subsection.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',` : '';
   
   return `  {
     id: '${rule.id}',
-    name: '${rule.name.replace(/'/g, "\\'")}',
+    name: '${rule.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',
     type: '${rule.type}',
     category: '${rule.category}',
-    description: '${rule.description.replace(/'/g, "\\'")}',
+    description: '${rule.description.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',
     leftSide: '${rule.leftSide}',
     rightSide: '${rule.rightSide}',${sectionStr ? '\n' + sectionStr : ''}${subsectionStr ? '\n' + subsectionStr : ''}
   },`;

@@ -2,7 +2,8 @@ import React, { useState, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
-import { axioms, Rule, RuleType, RuleCategory } from '@/data/axioms';
+import { theorems as axioms } from '@/data/theorems';
+import { Rule, RuleType, RuleCategory } from '@/data/axioms';
 import { usePanelContext } from '@/contexts/PanelContext';
 import { 
   ChevronUp, 

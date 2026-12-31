@@ -27,7 +27,6 @@ proof:\\
 \Rq, \Ot m, \Blb{if(i \Pe m)}{, m \Os,}{, m \Os,}\\\\\\
 \Rq, \Ot m, \Blb{}{, i \Pe m, m \Os,}{, i \nPe m, m \Os,}\\\\\\
 \Rq, \Blb{}{, \Ot m, i \Pe m, m \Os,}{, \Ot m, i \nPe m, m \Os,}\\\\\\
-\Rq, \Blb{}{, i \Pu,}{, \Ot m, i \nPe m, m \Os,}\\\\\\
 \Rq, \Blb{}{, i \Pu,}{, i \nPu,}
 \end{math}
 
@@ -45,11 +44,252 @@ proof:\\
 \Rq, i \Od m, j \Od n, \Blb{if(m \Pe n)}{, m \Os, n \Os,}{, m \Os, n \Os,}\\\\\\
 \Rq, i \Od m, j \Od n, \Blb{}{, m \Pe n, m \Os, n \Os,}{, m \nPe n, m \Os, n \Os,}\\\\\\
 \Rq, \Blb{}{, i \Od m, j \Od n, m \Pe n, m \Os, n \Os,}{, i \Od m, j \Od n, m \nPe n, m \Os, n \Os,}\\\\\\
-\Rq, \Blb{}{, i \Ps j,}{, i \Od m, j \Od n, m \nPe n, m \Os, n \Os,}\\\\\\
 \Rq,  \Blb{}{, i \Ps j,}{, i \nPs j,}
 \end{math}
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+
+\[, i \Pe j, \Blb{if(i \Pe m)}{,}{,} \Rq , i \Pe j, \Blb{if(j \Pe m)}{,}{,}\]
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+, i \Pe j, \Blb{if(i \Pe m)}{,}{,}\\\\
+\Rq, i \Pe j, \Blb{}{,i \Pe m,}{,i \nPe m,}\\\\\\
+\Rq, \Blb{}{, i \Pe j,i \Pe m,}{, i \Pe j,i \nPe m,}\\\\\\
+\Rq, \Blb{}{, i \Pe j,j \Pe m,}{, i \Pe j,j \nPe m,}\\\\\\
+\Rq, i \Pe j, \Blb{}{,j \Pe m,}{,j \nPe m,}\\\\\\
+\Rq, i \Pe j, \Blb{if(j \Pe m)}{,}{,}
+\end{math}
+\bigskip
+\bigskip
+
+\bigskip
+\bigskip
+
+
+\[, i \Pe j, \Blb{if(i \Pu)}{,}{,} \Rq , i \Pe j, \Blb{if(j \Pu)}{,}{,}\]
+
+\bigskip
+\bigskip
+
+\[, i \Pu, \Blb{if(j \Pu)}{,}{,} \Rq , i \Pu, \Blb{if(i \Pe j)}{,}{,}\]
+
+\bigskip
+\bigskip
+
+
+\[, i \Ps j, \Blb{if(i \Ps m)}{,}{,} \Rq , i \Ps j, \Blb{if(j \Ps m)}{,}{,}\]
+\bigskip
+\bigskip
 
 
 
-\newpage
+\[, i \Ps j, \Blb{if(i \Pe m)}{,}{,} \Rq , i \Ps j, \Blb{if(j \Pe m)}{,}{,}\]
+\bigskip
+\bigskip
 
+
+
+\[, i \Ps j, \Blb{if(i \Pu)}{,}{,} \Rq , i \Ps j, \Blb{if(j \Pu)}{,}{,}\]
+\bigskip
+\bigskip
+
+
+
+\bigskip
+\bigskip
+\section{Definition of Null Function}
+\[ ,\Nul:n, \Rq , \Ot n,\]
+
+\[ ,\nNul:n, \Rq , \Ot t, t \Od n, t \Os,\]
+
+
+\bigskip
+\bigskip
+\section{Property of Null Function}
+\[ ,\Nul:n, \Rq \sim, n \Pu,\]
+
+\[ ,\nNul:n, \Rq \sim, n \nPu,\]
+
+
+\[ ,\Nul:n, n \Os, \Rq ,\]
+
+\[ ,\nNul:n, n \Os, \Rq ,\]
+
+
+\bigskip
+\bigskip
+\section{Definition of  Non Null }
+\[ ,\Blb{if(i \nPu)}{,}{,} \Rq ,\Bb{if(i \Pu)}{,\nNul:n,}{,\Nul:n,}, \Blb{if(n \Pu)}{, n \Os,}{, n \Os,}\]
+
+
+\bigskip
+\bigskip
+\section{Property of Non Null }
+\[ ,\Bb{if(i \nPu)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_1,},\]
+
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,\Bb{if(i \nPu)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\
+\Rq,\Bb{if(i \Pu)}{,\nNul:n,}{,\Nul:n,}, \Bb{if(n \Pu)}{, n \Os,\Tc c_1,}{, n \Os, \Tc c_2,},\\\\\\
+\Rq,\Bb{if(i \Pu)}{,\nNul:n, n \nPu,}{,\Nul:n, n \Pu,}, \Bb{if(n \Pu)}{, n \Os,\Tc c_1,}{, n \Os, \Tc c_2,},\\\\\\
+\Rq,\Bb{if(i \Pu)}{,\nNul:n, n \nPu, \Bb{if(n \Pu)}{, n \Os,\Tc c_1,}{, n \Os, \Tc c_2,},}{,\Nul:n, n \Pu, \Bb{if(n \Pu)}{, n \Os,\Tc c_1,}{, n \Os, \Tc c_2,},},\\\\\\
+\Rq,\Bb{if(i \Pu)}{,\nNul:n, n \nPu,  n \Os, \Tc c_2,}{,\Nul:n, n \Pu, n \Os,\Tc c_1,},\\\\\\
+\Rq,\Bb{if(i \Pu)}{,\nNul:n,   n \Os, \Tc c_2,}{,\Nul:n, n \Os,\Tc c_1,},\\\\\\
+\Rq,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_1,},
+\end{math}
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+\[ ,\Bb{if(i \nPu)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,\Bb{if(i \nPu)}{,i \nPu, \Tc c_1,}{,\Tc c_2,}, \]
+\bigskip
+\bigskip
+
+\[ ,\Bb{if(i \nPu)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,\Bb{if(i \nPu)}{, \Tc c_1,}{,i \Pu,\Tc c_2,}, \]
+
+\bigskip
+\bigskip
+
+\[ , i \nPu, \Bb{if(i \nPu)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,i \nPu, \Tc c_1, \]
+\bigskip
+\bigskip
+
+\[ ,i \Pu, \Bb{if(i \nPu)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,i \Pu,\Tc c_2,\]
+
+\bigskip
+\bigskip
+
+
+\[ ,\Blb{if(i \nPu)}{,}{,} \Rq ,\Blb{}{,i \nPu,}{,i \Pu,} \]
+
+\bigskip
+\bigskip
+
+\section{Swap of Empty Branch }
+
+\[ ,\Bb{}{,i \Pe j, \Tc c_1,}{,i \nPe j, \Tc c_2,}, \Rq ,\Bb{}{,i \nPe j, \Tc c_2,}{,i \Pe j, \Tc c_1,},\]
+
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,\Bb{}{,i \Pe j, \Tc c_1,}{,i \nPe j, \Tc c_2,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{,  \Tc c_1,}{,  \Tc c_2,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{, \nNul:n, n \Os, \Tc c_1,}{, \Nul:n, n \Os, \Tc c_2,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{, \nNul:n, n \nPu, n \Os, \Tc c_1,}{, \Nul:n, n \Pu, n \Os, \Tc c_2,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{, \nNul:n, n \nPu, \Bb{if(n \Pu)}{ n \Os, \Tc c_2,}{n \Os, \Tc c_1,},}{, \Nul:n, n \Pu,\Bb{if(n \Pu)}{ n \Os, \Tc c_2,}{n \Os, \Tc c_1,},},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{, \nNul:n, n \nPu, }{, \Nul:n, n \Pu,},\Bb{if(n \Pu)}{ n \Os, \Tc c_2,}{n \Os, \Tc c_1,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{, \nNul:n, n \nPu, }{, \Nul:n, n \Pu,},\Bb{}{ , n \Pu, n \Os, \Tc c_2,}{, n\nPu, n \Os, \Tc c_1,},\\\\\\
+\Rq,\Bb{}{ ,\Bb{if(i \Pe j)}{, \nNul:n, n \nPu, }{, \Nul:n, n \Pu,},  n \Pu, n \Os, \Tc c_2,}{ ,\Bb{if(i \Pe j)}{, \nNul:n, n \nPu, }{, \Nul:n, n \Pu,}, n\nPu, n \Os, \Tc c_1,},\\\\\\
+\Rq,\Bb{}{ ,\Bb{if(i \Pe j)}{, \nNul:n, n \nPu, n \Pu, n \Os, }{, \Nul:n, n \Pu, n \Pu, n \Os,},  \Tc c_2,}{ ,\Bb{if(i \Pe j)}{, \nNul:n, n \nPu,  n\nPu, n \Os,}{, \Nul:n, n \Pu, n\nPu, n \Os,}, \Tc c_1,},\\\\\\
+\Rq,\Bb{}{ ,\Bb{if(i \Pe j)}{, \nNul:n, \Or, n \Os, }{, \Nul:n, n \Os,},  \Tc c_2,}{ ,\Bb{if(i \Pe j)}{, \nNul:n,  n \Os,}{, \Nul:n, \Or, n \Os,}, \Tc c_1,},\\\\\\
+\Rq,\Bb{}{ ,\Bb{if(i \Pe j)}{, \Or, }{, },  \Tc c_2,}{ ,\Bb{if(i \Pe j)}{,}{, \Or, }, \Tc c_1,},\\\\\\
+\Rq,\Bb{}{,i \nPe j, \Tc c_2,}{,i \Pe j, \Tc c_1,},
+\end{math}
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \Pu, \Tc c_1,}{,i \nPu, \Tc c_2,}, \Rq ,\Bb{}{,i \nPu, \Tc c_2,}{,i \Pu, \Tc c_1,},\]
+
+\bigskip
+\bigskip
+
+
+\[ ,\Bb{}{,i \Ps j, \Tc c_1,}{,i \nPs j, \Tc c_2,}, \Rq ,\Bb{}{,i \nPs j, \Tc c_2,}{,i \Ps j, \Tc c_1,},\]
+
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \Pe j, }{,\Or,}, \Rq ,i \Pe j,\]
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,\Bb{}{,i \Pe j, }{,\Or,},\\\\\\
+\Rq,\Bb{}{,i \Pe j, }{,i \nPe j,\Or,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{,}{, \Or,},\\\\\\
+\Rq,i \Pe j,
+\end{math}
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \nPe j, }{,\Or,}, \Rq ,i \nPe j,\]
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,\Bb{}{,i \nPe j, }{,\Or,},\\\\\\
+\Rq,\Bb{}{,i \nPe j, }{,i \Pe j,\Or,},\\\\\\
+\Rq,\Bb{}{,i \Pe j, \Or, }{,i \nPe j,},\\\\\\
+\Rq, \Bb{if(i \Pe j)}{, \Or,}{,},\\\\\\
+\Rq,i \nPe j,
+\end{math}
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,\Or, }{,i \Pe j,}, \Rq ,i \Pe j,\]
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,\Or, }{,i \nPe j,}, \Rq ,i \nPe j,\]
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \Pu, }{,\Or,}, \Rq ,i \Pu,\]
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \nPu, }{,\Or,}, \Rq ,i \nPu,\]
+\bigskip
+\bigskip
+\[ ,\Bb{}{,\Or, }{,i \Pu,}, \Rq ,i \Pu,\]
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,\Or, }{,i \nPu,}, \Rq ,i \nPu,\]
+\bigskip
+\bigskip
+
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \Ps j, }{,\Or,}, \Rq ,i \Ps j,\]
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,i \nPs j, }{,\Or,}, \Rq ,i \nPs j,\]
+\bigskip
+\bigskip
+\[ ,\Bb{}{,\Or, }{,i \Ps j,}, \Rq ,i \Ps j,\]
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,\Or, }{,i \nPs j,}, \Rq ,i \nPs j,\]
+\bigskip
+\bigskip
+
+\[ ,\Bb{}{,\Or, }{,\Or,}, \Rq ,\Or,\]
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+,\Bb{}{,\Or, }{,\Or,},\\\\
+\Rq, \Bb{}{, i \Pe j, \Or,}{,  i \nPe j,  \Or,},\\\\
+\Rq, \Bb{}{, i \Pe j,}{,  i \nPe j,},  \Or,\\\\
+\Rq, \Bb{if(i \Pe j)}{, }{,},  \Or,\\\\
+\Rq,\Or,
+\end{math}
+\bigskip
+\bigskip

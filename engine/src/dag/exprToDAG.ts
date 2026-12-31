@@ -71,15 +71,17 @@ function extractTimesOperations(expr: string): Array<{ op: string; operands: str
 /** Function-like ops: Name(arg1;arg2;...). No backslash prefix. Accepts Rcpm, Rcpo, IsCpo, Rc, R, Ins, Del, In, etc. */
 // R_(i) is the previous-order recursive function. The name includes the underscore.
 // LaTeX writes the same call as R\_(i); exprToDAG folds that spelling before this runs.
-const FUNCLIKE_PATTERN = /\b([A-Z][A-Za-z0-9_]*)\s*\(([^)]*)\)/g;
+const FUNCLIKE_PATTERN = /\b([A-Z][A-Za-z0-9_]*)\s*\(([^)]*)\)(?:\s*:\s*([A-Za-z][A-Za-z0-9_]*))?/g;
 
 function extractFunctionLikeOperations(expr: string): Array<{ op: string; operands: string[]; start: number; end: number }> {
   const ops: Array<{ op: string; operands: string[]; start: number; end: number }> = [];
   let m: RegExpExecArray | null;
   FUNCLIKE_PATTERN.lastIndex = 0;
   while ((m = FUNCLIKE_PATTERN.exec(expr)) !== null) {
-    const opName = m[1]!;
+    // Rd(i):r declares a result; keep it as the last operand.
+    const opName = m[3] ? m[1]! + ':' : m[1]!;
     const args = m[2]!.split(';').map((s) => s.trim()).filter(Boolean);
+    if (m[3]) args.push(m[3]);
     const start = m.index;
     const end = m.index + m[0].length;
     ops.push({ op: opName, operands: args, start, end });

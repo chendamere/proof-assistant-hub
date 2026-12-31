@@ -14,15 +14,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { axioms } from '@/data/axioms';
 import { normalizeSpacing } from '@engine/inferenceRules/utils';
 import { normalizeOperands } from '@engine/operandNormalizer';
-import { trySubstitutionByMatchPairs } from '@engine/inferenceRules/substitution';
-import { checkInferenceRules } from '@engine/inferenceRules';
+import { obligations, schemasBefore, hypothesisRule, type Eq, type InductionSchema as StrictSchema, type ProofStatusFile } from '@engine/strict/proof';
 import { verifyTransitionWorker, type VerifyTransitionResult } from '@/lib/transitionVerificationWorkerClient';
 import type { MatchInfo } from '@/workers/transitionVerificationWorker';
 import type { DiagnosisResult } from '@engine/inferenceRules/errorDiagnosis';
 // LLM diagnosis hidden for now. Re-enable: import { generateLLMDiagnosis } from '@engine/inferenceRules/llmDiagnosis';
 import { definitions } from '@/data/definitions';
 import { theorems } from '@/data/theorems';
-import { earlyRulePosition } from '@/data/rulePosition';
+import { CHAPTER_ORDER, keyPosition, rulePosition } from '@/data/rulePosition';
 import { useExpressionParseMode, type ExpressionParseMode } from '@/contexts/ExpressionParseContext';
 import { Button } from '@/components/ui/button';
 import { Search, ChevronDown, ChevronLeft, ChevronRight, FileText, ListOrdered, CheckCircle2, Check, X, AlertTriangle, Info, Plus, Trash2, CheckCheck, PlayCircle, Loader2, Download, Square, LocateFixed } from 'lucide-react';
@@ -37,11 +36,13 @@ import { MatchInfoDisplay } from '@/components/proof/MatchInfoDisplay';
 
 type ProofStepsTable = Record<string, string[]>;
 
-/** Empty `,` steps split ↔ converse directions (same sentinel as verify-all-chapters). */
-function isConverseBoundaryStep(step: string | undefined | null): boolean {
-  if (step == null) return false;
-  const n = normalizeSpacing(step);
-  return n === ',' || n === '';
+/**
+ * A `,` between two steps separates chains (same sentinel as verify-all-chapters).
+ * At either end of a chain it is the empty expression and is checked like any step.
+ */
+function isConverseBoundaryStep(steps: string[], i: number): boolean {
+  const empty = (s: string | undefined) => s != null && normalizeSpacing(s) === ',';
+  return (i > 0 && empty(steps[i])) || (i + 1 < steps.length - 1 && empty(steps[i + 1]));
 }
 
 const CONVERSE_BOUNDARY_MATCH: MatchInfo = {
@@ -50,40 +51,6 @@ const CONVERSE_BOUNDARY_MATCH: MatchInfo = {
   inferenceRuleName: 'Converse boundary',
 };
 
-/** Chapter order and book indices (1-based). */
-const CHAPTER_ORDER: string[] = [
-  'Rules_of_Operators',
-  'Rules of Three Fundamental Relationships',
-  'Theorems_of_Relationship_of_Node_Value_Comparison',
-  'Theorems_of_Node_Null_Comparison',
-  'Theorems_of_Identical_Node_Comparison',
-  'Rules_of_Empty_Branch_Function',
-  'Swap_Theorems_of_Same_Operand',
-  'Theorems_of_Operators_and_Relationships',
-  'Next_Order_Induction',
-  'Recursive_Function_R',
-  'Previous_Order_Induction',
-  'Recursive_Function_R_Prev',
-  'Rules_of_Node_Ring',
-  'Rules_of_Node_Connectivity',
-  'Rules_of_Node_Continuity',
-  'Rules_of_Relationship_of_Subnode',
-  'Tree_Order_Induction',
-  'Recursive_Function_Rc',
-  'Rules_of_Number_Equal_Relationship',
-  'Rules_of_Number_More_Less_Than',
-  'Rules_of_Assign_Operator_Temp_Space',
-  'Axioms_of_Assign_Operator',
-  'Theorems_of_Insert_Node_Function',
-  'Theorems_of_Delete_Node_Function',
-  'Theorems_of_Assign_Operator',
-  'Function_Cpo',
-  'Recursive_Function_Rcpo',
-  'Addition',
-  'Recursive_Function_Rcpm',
-  'Multiplication',
-  'Paradox',
-];
 /** Book chapter indices (1-based sequential). */
 const CHAPTER_INDICES: number[] = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
@@ -106,6 +73,10 @@ interface TheoremWithSteps {
 interface VerificationResult {
   passed: number;
   total: number;
+  /** True only after every step and every link to the statement passed. */
+  complete?: boolean;
+  /** Problems outside the written steps, such as a proof that stops short of the statement. */
+  issues?: string[];
 }
 
 type ProofStatus = 'proven' | 'failed' | 'open' | 'none';
@@ -146,10 +117,9 @@ function proofStatus(
 ): ProofStatus {
   const count = transitionCount(steps, proofs);
   if (count === 0) return 'none';
-  if (!verification || verification.total === 0) return 'open';
-  if (verification.passed < verification.total) return 'failed';
-  if (verification.passed === count && verification.total === count) return 'proven';
-  return 'open';
+  if (!verification) return 'open';
+  if (verification.passed < verification.total || verification.issues?.length) return 'failed';
+  return verification.complete ? 'proven' : 'open';
 }
 
 /** True when the query contains an operator (\\Pe, \\Bb, \\Or, …), so operand names should be ignored. */
@@ -185,16 +155,6 @@ function parseKey(key: string): { filename: string; index: number; ruleStr: stri
   return { filename: key, index: 0, ruleStr: key };
 }
 
-function parseRuleOverride(ruleStr: string, id: string): { id: string; leftSide: string; rightSide: string } | undefined {
-  const trimmed = ruleStr.trim();
-  if (!trimmed) return undefined;
-  const parts = trimmed.split(/\s*⟺\s*/);
-  const left = parts[0]?.trim();
-  const right = parts.slice(1).join('⟺').trim();
-  if (!left || !right) return undefined;
-  return { id, leftSide: left, rightSide: right };
-}
-
 /** Parse rule drag data from rules panel (application/json with leftSide, rightSide, draggedSide). */
 function parseDroppedRule(e: React.DragEvent): { leftSide: string; rightSide: string; draggedSide?: 'left' | 'right' } | null {
   try {
@@ -210,56 +170,19 @@ function parseDroppedRule(e: React.DragEvent): { leftSide: string; rightSide: st
 
 const allRules = [...axioms, ...definitions, ...theorems];
 
-const axiomIds = new Set(axioms.map((r) => r.id));
-const definitionIds = new Set(definitions.map((r) => r.id));
+type CheckRule = { id: string; leftSide: string; rightSide: string };
+const posOfRule = new Map(allRules.map((r) => [r.id, rulePosition(r.id)]));
+const shortKey = (key: string) => key.split('::').slice(0, 2).join('::');
 
 /**
- * Position for ordering: axioms/definitions = -1 (always before).
- * Theorem IDs in theorems.ts are 0-based; JSON/site keys are 1-based — add 1 so they align.
+ * Rules a proof of `key` may use: those stated before it, minus theorems whose
+ * own proof is incomplete.
  */
-function getPositionForRule(rule: { id: string }): number {
-  const early = earlyRulePosition(rule.id, CHAPTER_ORDER);
-  if (early != null) return early;
-  if (axiomIds.has(rule.id) || definitionIds.has(rule.id)) return -1;
-  const m = rule.id.match(/^(.+)-(\d+)-[a-z0-9]+$/);
-  if (!m) return 999999999;
-  const baseName = m[1];
-  const index = parseInt(m[2], 10) + 1; // 0-based id → 1-based site/JSON number
-  const filename = CHAPTER_ORDER.find(
-    (f) => f.toLowerCase().replace(/[^a-z0-9]+/g, '-') === baseName
-  );
-  if (!filename) return 999999999;
-  const chapterIdx = CHAPTER_ORDER.indexOf(filename);
-  return chapterIdx * 100000 + index;
-}
-
-/** Position for a proof-steps key (Filename::index::...). */
-function getPositionForKey(key: string): number {
-  const { filename, index } = parseKey(key);
-  const chapterIdx = CHAPTER_ORDER.indexOf(filename);
-  if (chapterIdx < 0) return 999999999;
-  return chapterIdx * 100000 + index;
-}
-
-/** Rules that appear before the given theorem key (for pattern sourcing). */
-function getRulesBeforeKey(
-  key: string,
-  rules: Array<{ id: string; leftSide: string; rightSide: string }>
-): Array<{ id: string; leftSide: string; rightSide: string }> {
-  const theoremPos = getPositionForKey(key);
+function getRulesBeforeKey(key: string, rules: CheckRule[], incomplete: Set<number>): CheckRule[] {
+  const limit = keyPosition(key);
   return rules.filter((r) => {
-    const pos = getPositionForRule(r);
-    return pos < theoremPos;
-  });
-}
-
-function ruleExistsInDatabase(leftSide: string, rightSide: string): boolean {
-  const normLeft = normalizeSpacing(leftSide);
-  const normRight = normalizeSpacing(rightSide);
-  return allRules.some((r) => {
-    const rLeft = normalizeSpacing(r.leftSide);
-    const rRight = normalizeSpacing(r.rightSide);
-    return (rLeft === normLeft && rRight === normRight) || (rLeft === normRight && rRight === normLeft);
+    const pos = posOfRule.get(r.id)!;
+    return pos < limit && !incomplete.has(pos);
   });
 }
 
@@ -281,7 +204,7 @@ function getRuleNameForRuleStr(ruleStr: string): string | undefined {
 const ProofSteps: React.FC = () => {
   const { isRulesPanelOpen } = usePanelContext();
   const { toast } = useToast();
-  const { prepare, toBook, mode } = useExpressionParseMode();
+  const { mode } = useExpressionParseMode();
   const [table, setTable] = useState<ProofStepsTable | null>(null);
   const [induction, setInduction] = useState<InductionDisplayData>({ schemas: [], proofs: {} });
   const [loading, setLoading] = useState(true);
@@ -343,449 +266,145 @@ const ProofSteps: React.FC = () => {
       .finally(() => setLoading(false));
   }, []);
 
+  /** Whole-proof verdicts, from the last full run or from checks made here. */
+  const [verdicts, setVerdicts] = useState<Record<string, { complete: boolean; issues: string[] }>>({});
+  const verdictsRef = useRef(verdicts);
+  const setVerdict = React.useCallback((key: string, v: { complete: boolean; issues: string[] } | null) => {
+    const next = { ...verdictsRef.current };
+    if (v) next[shortKey(key)] = v;
+    else delete next[shortKey(key)];
+    verdictsRef.current = next;
+    setVerdicts(next);
+  }, []);
+  useEffect(() => {
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+    fetch(`${base}proof-status.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ProofStatusFile | null) => {
+        if (!data?.incomplete) return;
+        const next = { ...verdictsRef.current };
+        for (const k of Object.keys(data.incomplete)) next[k] ??= { complete: false, issues: [] };
+        verdictsRef.current = next;
+      })
+      .catch(() => {});
+  }, []);
+
+  const ruleCache = useRef<{ sig: string; rules: CheckRule[] } | null>(null);
+  const rulesFor = React.useCallback(
+    (key: string, hypothesis: Eq | null): CheckRule[] => {
+      const limit = keyPosition(key);
+      const incomplete = new Set(
+        Object.entries(verdictsRef.current).filter(([, v]) => !v.complete).map(([k]) => keyPosition(k)).filter((p) => p < limit)
+      );
+      const sig = `${key}|${[...incomplete].join(',')}|${hypothesis ? hypothesis.left + hypothesis.right : ''}`;
+      if (ruleCache.current?.sig === sig) return ruleCache.current.rules;
+      const rules = getRulesBeforeKey(key, rulesForWorker, incomplete);
+      if (hypothesis) rules.unshift(hypothesisRule(hypothesis));
+      ruleCache.current = { sig, rules };
+      return rules;
+    },
+    [rulesForWorker]
+  );
+
+  const record = React.useCallback((key: string, i: number, result: VerifyTransitionResult) => {
+    setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [i]: result.matched } }));
+    setTransitionMatchInfo((prev) => {
+      const next = { ...prev[key] };
+      if (result.matched && result.matchInfo) next[i] = result.matchInfo;
+      else delete next[i];
+      return { ...prev, [key]: next };
+    });
+  }, []);
+
   const verifySingleTransition = React.useCallback(
-    async (key: string, transitionIndex: number, ruleOverride?: string) => {
-      const transitionId = `${key}::${transitionIndex}`;
+    async (key: string, i: number) => {
       if (transitionVerifyingRef.current || theoremVerifyingAllRef.current) return;
       const steps = table?.[key];
-      if (!steps || transitionIndex < 0 || transitionIndex >= steps.length - 1) return;
-      transitionVerifyingRef.current = transitionId;
-      setTransitionVerifying(transitionId);
-      const left = steps[transitionIndex];
-      const right = steps[transitionIndex + 1];
-      if (left != null && right != null && normalizeSpacing(left) === normalizeSpacing(right)) {
-        const matchInfo: MatchInfo = {
-          matchedRuleId: 'spacing',
-          description: 'Same expression after spacing is normalized',
-          ruleLeft: left,
-          ruleRight: right,
-          inferenceRuleName: 'Spacing',
-        };
-        setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [transitionIndex]: true } }));
-        setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [transitionIndex]: matchInfo } }));
-        transitionVerifyingRef.current = null;
-        setTransitionVerifying(null);
-        return;
-      }
-      if (isConverseBoundaryStep(left) || isConverseBoundaryStep(right)) {
-        setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [transitionIndex]: true } }));
-        setTransitionMatchInfo((prev) => ({
-          ...prev,
-          [key]: {
-            ...prev[key],
-            [transitionIndex]: {
-              ...CONVERSE_BOUNDARY_MATCH,
-              ruleLeft: left ?? ',',
-              ruleRight: right ?? ',',
-            },
-          },
-        }));
-        transitionVerifyingRef.current = null;
-        setTransitionVerifying(null);
-        return;
-      }
-      const parsedOverride = parseRuleOverride(ruleOverride ?? '', `${key}-override`);
-      if (parsedOverride && !ruleExistsInDatabase(toBook(parsedOverride.leftSide), toBook(parsedOverride.rightSide))) {
-        setRuleValidationError((prev) => ({ ...prev, [transitionId]: 'Rule not found in database' }));
-        transitionVerifyingRef.current = null;
-        setTransitionVerifying(null);
-        return;
-      }
-      setRuleValidationError((prev) => {
-        const next = { ...prev };
-        delete next[transitionId];
-        return next;
-      });
-      const preferredRule =
-        parsedOverride ??
-        (() => {
-          const { ruleStr } = parseKey(key);
-          const ruleParts = ruleStr.split(/\s*⟺\s*/);
-          return ruleParts[0]?.trim() && ruleParts.slice(1).join('⟺').trim()
-            ? { id: key, leftSide: ruleParts[0].trim(), rightSide: ruleParts.slice(1).join('⟺').trim() }
-            : undefined;
-        })();
-
-      // Only try preferred rule if it's not the current theorem (can't use a theorem to prove itself)
-      const preferredRuleIsCurrentTheorem =
-        preferredRule &&
-        !parsedOverride &&
-        (() => {
-          const { ruleStr } = parseKey(key);
-          const [pLeft, pRight] = [preferredRule.leftSide, preferredRule.rightSide].map(normalizeSpacing);
-          const [kLeft, kRight] = ruleStr
-            .split(/\s*⟺\s*/)
-            .map((s) => normalizeSpacing(s.trim()));
-          return (pLeft === kLeft && pRight === kRight) || (pLeft === kRight && pRight === kLeft);
-        })();
-
-      const rulesToUse = getRulesBeforeKey(key, rulesForWorker);
-
-      // Try preferred rule with trySubstitutionByMatchPairs (handles both pair directions)
-      if (preferredRule && !preferredRuleIsCurrentTheorem) {
-        try {
-          const ruleLeftForCheck = parsedOverride ? prepare(preferredRule.leftSide) : preferredRule.leftSide;
-          const ruleRightForCheck = parsedOverride ? prepare(preferredRule.rightSide) : preferredRule.rightSide;
-          const r = trySubstitutionByMatchPairs(left, right, ruleLeftForCheck, ruleRightForCheck, undefined);
-          if (r?.match && r.reconstructedExpr != null) {
-            const pos = r.position;
-            const matchInfo: MatchInfo = {
-              matchedRuleId: preferredRule.id,
-              description: pos?.description,
-              startPosition: pos?.position,
-              side: pos?.side,
-              ruleLeft: parsedOverride ? toBook(preferredRule.leftSide) : preferredRule.leftSide,
-              ruleRight: parsedOverride ? toBook(preferredRule.rightSide) : preferredRule.rightSide,
-              instantiatedPatternLeft: pos?.instantiatedPatternLeft,
-              instantiatedPatternRight: pos?.instantiatedPatternRight,
-              inferenceRuleName: 'Equivalent Substitution',
-              nodeMap: pos?.nodeMapping ? Object.fromEntries(pos.nodeMapping) : undefined,
-              unmatchedTargetNodeSignatures: pos?.unmatchedTargetNodeSignatures,
-              tcMapping: pos?.tcMapping,
-            };
-            setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [transitionIndex]: true } }));
-            setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [transitionIndex]: matchInfo } }));
-            transitionVerifyingRef.current = null;
-            setTransitionVerifying(null);
-            return;
-          }
-        } catch {
-          // fall through to worker
-        }
-      }
-
+      if (!steps || i < 0 || i >= steps.length - 1) return;
+      transitionVerifyingRef.current = `${key}::${i}`;
+      setTransitionVerifying(`${key}::${i}`);
       try {
-        const result: VerifyTransitionResult = await verifyTransitionWorker({
-          targetLeft: left,
-          targetRight: right,
-          rules: rulesToUse,
-        });
-        setTransitionResults((prev) => ({
-          ...prev,
-          [key]: { ...prev[key], [transitionIndex]: result.matched },
-        }));
-        if (result.matched && result.matchInfo) {
-          setTransitionMatchInfo((prev) => ({
-            ...prev,
-            [key]: { ...prev[key], [transitionIndex]: result.matchInfo! },
-          }));
-        } else if (!result.matched) {
-          setTransitionMatchInfo((prev) => {
-            const keyData = prev[key];
-            if (!keyData || !(transitionIndex in keyData)) return prev;
-            const nextKey = { ...keyData };
-            delete nextKey[transitionIndex];
-            return { ...prev, [key]: nextKey };
-          });
-        }
-        if (result.diagnosis) {
-          const diagnosis = result.diagnosis;
-          setTransitionDiagnoses((prev) => ({
-            ...prev,
-            [key]: { ...prev[key], [transitionIndex]: diagnosis },
-          }));
-          // LLM diagnosis disabled by default. Set VITE_ENABLE_LLM_DIAGNOSIS=true to enable.
-          // Fetch LLM diagnosis (Ollama/Llama) in background
-          // generateLLMDiagnosis(left, right, diagnosis)
-          //   .then((llmResult) => {
-          //     setTransitionDiagnoses((prev) => {
-          //       const current = prev[key]?.[transitionIndex];
-          //       if (!current) return prev;
-          //       return {
-          //         ...prev,
-          //         [key]: {
-          //           ...prev[key],
-          //           [transitionIndex]: { ...current, llmDiagnosis: llmResult },
-          //         },
-          //       };
-          //     });
-          //   })
-          //   .catch(() => { /* ignore LLM errors */ });
-        }
+        const left = steps[i]!, right = steps[i + 1]!;
+        record(key, i, isConverseBoundaryStep(steps, i)
+          ? { matched: true, matchInfo: { ...CONVERSE_BOUNDARY_MATCH, ruleLeft: left, ruleRight: right } }
+          : await verifyTransitionWorker({ targetLeft: left, targetRight: right, rules: rulesFor(key, null) }));
       } catch (err) {
-        // Infrastructure errors (e.g. worker cold start) are not match failures.
-        // Leave the result unset so the UI does not show a false ❌.
         console.error('Transition verification error:', err);
       } finally {
         transitionVerifyingRef.current = null;
         setTransitionVerifying(null);
       }
     },
-    [table, rulesForWorker, prepare, toBook]
+    [table, rulesFor, record]
   );
 
   const verifyCustomTransition = React.useCallback(
-    async (customId: string, left: string, right: string, ruleOverride?: string) => {
+    async (customId: string, left: string, right: string) => {
       if (customTransitionVerifying) return;
-      const parsedOverride = parseRuleOverride(ruleOverride ?? '', `${customId}-override`);
-      if (parsedOverride && !ruleExistsInDatabase(toBook(parsedOverride.leftSide), toBook(parsedOverride.rightSide))) {
-        setRuleValidationError((prev) => ({ ...prev, [customId]: 'Rule not found in database' }));
-        return;
-      }
-      setRuleValidationError((prev) => {
-        const next = { ...prev };
-        delete next[customId];
-        return next;
-      });
       setCustomTransitionVerifying(customId);
-      const preferredRule = parsedOverride;
-
-      // Extract theorem key from customId (e.g. "key::0::insert" -> "key") for rule filtering
-      const theoremKey = customId.replace(/::\d+::(?:insert|insert-above)$/, '');
-      const rulesToUse = getRulesBeforeKey(theoremKey, rulesForWorker);
-
-      if (preferredRule) {
-        try {
-          const r = trySubstitutionByMatchPairs(left, right, prepare(preferredRule.leftSide), prepare(preferredRule.rightSide), undefined);
-          if (r?.match && r.reconstructedExpr != null) {
-            setCustomTransitionResults((prev) => ({ ...prev, [customId]: true }));
-            setCustomTransitionVerifying(null);
-            return;
-          }
-        } catch {
-          // fall through to worker
-        }
-      }
-
       try {
-        const result: VerifyTransitionResult = await verifyTransitionWorker({
-          targetLeft: left,
-          targetRight: right,
-          rules: rulesToUse,
-        });
+        const theoremKey = customId.replace(/::\d+::(?:insert|insert-above)$/, '');
+        const result = await verifyTransitionWorker({ targetLeft: left, targetRight: right, rules: rulesFor(theoremKey, null) });
         setCustomTransitionResults((prev) => ({ ...prev, [customId]: result.matched }));
       } catch (err) {
-        // Infrastructure errors are not match failures; leave result unset.
         console.error('Custom transition verification error:', err);
       } finally {
         setCustomTransitionVerifying(null);
       }
     },
-    [customTransitionVerifying, rulesForWorker, prepare, toBook]
+    [customTransitionVerifying, rulesFor]
   );
 
   const verifyAllTransitions = React.useCallback(
     async (key: string, runId?: number): Promise<Record<number, boolean>> => {
       if (theoremVerifyingAllRef.current || transitionVerifyingRef.current) return {};
       const isStale = () => runId != null && chapterCheckRunIdRef.current !== runId;
-      const steps = table?.[key];
+      const steps = table?.[key] ?? [];
       const proofs = induction.proofs[key] ?? [];
-      const pairs: Array<{ left: string; right: string; hypothesis: { left: string; right: string } | null }> = [];
-      if (proofs.length > 0) {
-        for (const proof of proofs) {
-          for (let i = 0; i < proof.base.length - 1; i++) {
-            pairs.push({ left: proof.base[i]!, right: proof.base[i + 1]!, hypothesis: null });
-          }
-          const hyp =
-            proof.hypothesis?.left && proof.hypothesis.right
-              ? { left: proof.hypothesis.left, right: proof.hypothesis.right }
-              : null;
-          for (let i = 0; i < proof.then.length - 1; i++) {
-            pairs.push({ left: proof.then[i]!, right: proof.then[i + 1]!, hypothesis: hyp });
-          }
-        }
-      } else if (steps && steps.length >= 2) {
-        for (let i = 0; i < steps.length - 1; i++) {
-          pairs.push({ left: steps[i]!, right: steps[i + 1]!, hypothesis: null });
-        }
-      }
-      if (pairs.length === 0) return {};
+      const schemas = schemasBefore(induction.schemas as StrictSchema[], keyPosition(key), keyPosition);
+      const obs = obligations(parseKey(key).ruleStr, steps, proofs, schemas);
+      if (obs.length === 0) return {};
 
       theoremVerifyingAllRef.current = key;
       setTheoremVerifyingAll(key);
       const results: Record<number, boolean> = {};
-      const rulesToUse = getRulesBeforeKey(key, rulesForWorker);
-
+      const issues: string[] = [];
       try {
-        // Let the spinner paint before the first rule index is built.
-        await new Promise<void>((resolve) => {
-          setTimeout(resolve, 0);
-        });
-        if (isStale()) return results;
-
-        // Induction proofs are two chains. The hypothesis is an assumption of the
-        // induction step, not a step between the base case and the conclusion.
-        for (let i = 0; i < pairs.length; i++) {
-          if (isStale()) break;
-          const transitionId = `${key}::${i}`;
-          const left = pairs[i]!.left;
-          const right = pairs[i]!.right;
-          if (isConverseBoundaryStep(left) || isConverseBoundaryStep(right)) {
-            results[i] = true;
-            const matchInfo: MatchInfo = {
-              ...CONVERSE_BOUNDARY_MATCH,
-              ruleLeft: left ?? ',',
-              ruleRight: right ?? ',',
-            };
-            setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [i]: true } }));
-            setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [i]: matchInfo } }));
-            continue;
+        const sequences = proofs.length ? proofs.flatMap((p) => [p.base, p.then]) : [steps];
+        let offset = 0;
+        for (const seq of sequences) {
+          for (let i = 0; i < seq.length - 1; i++) {
+            if (!isConverseBoundaryStep(seq, i)) continue;
+            results[offset + i] = true;
+            record(key, offset + i, { matched: true, matchInfo: { ...CONVERSE_BOUNDARY_MATCH, ruleLeft: seq[i], ruleRight: seq[i + 1] } });
           }
-          if (left != null && right != null && normalizeSpacing(left) === normalizeSpacing(right)) {
-            results[i] = true;
-            const matchInfo: MatchInfo = {
-              matchedRuleId: 'spacing',
-              description: 'Same expression after spacing is normalized',
-              ruleLeft: left,
-              ruleRight: right,
-              inferenceRuleName: 'Spacing',
-            };
-            setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [i]: true } }));
-            setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [i]: matchInfo } }));
-            continue;
-          }
-          
-          // Check if there's a custom rule override for this transition
-          const ruleOverride = (() => {
-            const r = customRuleInputs[transitionId];
-            return (r?.left?.trim() && r?.right?.trim()) ? `${r.left.trim()} ⟺ ${r.right.trim()}` : undefined;
-          })();
-          
-          const parsedOverride = parseRuleOverride(ruleOverride ?? '', `${key}-override`);
-          if (parsedOverride && !ruleExistsInDatabase(toBook(parsedOverride.leftSide), toBook(parsedOverride.rightSide))) {
-            setRuleValidationError((prev) => ({ ...prev, [transitionId]: 'Rule not found in database' }));
-            results[i] = false;
-            setTransitionResults((prev) => ({
-              ...prev,
-              [key]: { ...prev[key], [i]: false },
-            }));
-            continue;
-          }
-          setRuleValidationError((prev) => {
-            if (!(transitionId in prev)) return prev;
-            const next = { ...prev };
-            delete next[transitionId];
-            return next;
-          });
-
-          const preferredRule =
-            parsedOverride ??
-            (() => {
-              const { ruleStr } = parseKey(key);
-              const ruleParts = ruleStr.split(/\s*⟺\s*/);
-              return ruleParts[0]?.trim() && ruleParts.slice(1).join('⟺').trim()
-                ? { id: key, leftSide: ruleParts[0].trim(), rightSide: ruleParts.slice(1).join('⟺').trim() }
-                : undefined;
-            })();
-
-          const preferredRuleIsCurrentTheorem =
-            preferredRule &&
-            !parsedOverride &&
-            (() => {
-              const { ruleStr } = parseKey(key);
-              const [pLeft, pRight] = [preferredRule.leftSide, preferredRule.rightSide].map(normalizeSpacing);
-              const [kLeft, kRight] = ruleStr
-                .split(/\s*⟺\s*/)
-                .map((s) => normalizeSpacing(s.trim()));
-              return (pLeft === kLeft && pRight === kRight) || (pLeft === kRight && pRight === kLeft);
-            })();
-
-          let matched = false;
-          const hypothesis = pairs[i]!.hypothesis;
-          if (hypothesis) {
-            try {
-              const hypResult = checkInferenceRules(left, right, hypothesis.left, hypothesis.right);
-              if (hypResult.match && (hypResult.matchPosition?.instantiatedPatternLeft ?? hypothesis.left).trim()) {
-                const matchInfo: MatchInfo = {
-                  matchedRuleId: 'induction-hypothesis',
-                  description: 'Induction hypothesis, used only inside this induction step',
-                  ruleLeft: hypothesis.left,
-                  ruleRight: hypothesis.right,
-                  instantiatedPatternLeft: hypResult.matchPosition?.instantiatedPatternLeft,
-                  instantiatedPatternRight: hypResult.matchPosition?.instantiatedPatternRight,
-                  inferenceRuleName: hypResult.inferenceRule,
-                };
-                results[i] = true;
-                setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [i]: true } }));
-                setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [i]: matchInfo } }));
-                matched = true;
-              }
-            } catch {
-              // fall through to the library rules
-            }
-          }
-
-          // Try preferred rule first (same as verifySingleTransition)
-          if (preferredRule && !preferredRuleIsCurrentTheorem) {
-            try {
-              const ruleLeftForCheck = parsedOverride ? prepare(preferredRule.leftSide) : preferredRule.leftSide;
-              const ruleRightForCheck = parsedOverride ? prepare(preferredRule.rightSide) : preferredRule.rightSide;
-              const r = trySubstitutionByMatchPairs(left, right, ruleLeftForCheck, ruleRightForCheck, undefined);
-              if (r?.match && r.reconstructedExpr != null) {
-                const pos = r.position;
-                const matchInfo: MatchInfo = {
-                  matchedRuleId: preferredRule.id,
-                  description: pos?.description,
-                  startPosition: pos?.position,
-                  side: pos?.side,
-                  ruleLeft: parsedOverride ? toBook(preferredRule.leftSide) : preferredRule.leftSide,
-                  ruleRight: parsedOverride ? toBook(preferredRule.rightSide) : preferredRule.rightSide,
-                  instantiatedPatternLeft: pos?.instantiatedPatternLeft,
-                  instantiatedPatternRight: pos?.instantiatedPatternRight,
-                  inferenceRuleName: 'Equivalent Substitution',
-                  nodeMap: pos?.nodeMapping ? Object.fromEntries(pos.nodeMapping) : undefined,
-                  unmatchedTargetNodeSignatures: pos?.unmatchedTargetNodeSignatures,
-                  tcMapping: pos?.tcMapping,
-                };
-                results[i] = true;
-                setTransitionResults((prev) => ({ ...prev, [key]: { ...prev[key], [i]: true } }));
-                setTransitionMatchInfo((prev) => ({ ...prev, [key]: { ...prev[key], [i]: matchInfo } }));
-                matched = true;
-              }
-            } catch {
-              // fall through to worker
-            }
-          }
-          
-          // If preferred rule didn't match, try worker
-          if (!matched) {
-            try {
-              const result: VerifyTransitionResult = await verifyTransitionWorker({
-                targetLeft: left,
-                targetRight: right,
-                rules: rulesToUse,
-              });
-              results[i] = result.matched;
-              setTransitionResults((prev) => ({
-                ...prev,
-                [key]: { ...prev[key], [i]: result.matched },
-              }));
-              if (result.matched && result.matchInfo) {
-                setTransitionMatchInfo((prev) => ({
-                  ...prev,
-                  [key]: { ...prev[key], [i]: result.matchInfo! },
-                }));
-              } else if (!result.matched) {
-                setTransitionMatchInfo((prev) => {
-                  const keyData = prev[key];
-                  if (!keyData || !(i in keyData)) return prev;
-                  const nextKey = { ...keyData };
-                  delete nextKey[i];
-                  return { ...prev, [key]: nextKey };
-                });
-              }
-              if (result.diagnosis) {
-                setTransitionDiagnoses((prev) => ({
-                  ...prev,
-                  [key]: { ...prev[key], [i]: result.diagnosis },
-                }));
-              }
-            } catch (err) {
-              // Infrastructure errors are not match failures; leave result unset.
-              console.error(`Transition ${i} verification error:`, err);
-            }
-          }
-          await new Promise<void>((resolve) => {
-            setTimeout(resolve, 0);
-          });
+          offset += Math.max(0, seq.length - 1);
         }
+        for (const o of obs) {
+          if (isStale()) return results;
+          const result: VerifyTransitionResult = o.invalid
+            ? { matched: false, reason: o.invalid }
+            : await verifyTransitionWorker({ targetLeft: o.left, targetRight: o.right, rules: rulesFor(key, o.hypothesis) });
+          if (isStale()) return results;
+          if (o.step >= 0) {
+            results[o.step] = result.matched;
+            record(key, o.step, result);
+          } else if (!result.matched) {
+            results[-1 - issues.length] = false;
+            issues.push(o.invalid ? `${o.part}: ${o.invalid}` : `${o.part} does not connect to the statement: ${o.left} ⟺ ${o.right}`);
+          }
+        }
+        setVerdict(key, { complete: Object.values(results).every(Boolean), issues });
         return results;
+      } catch (err) {
+        console.error('Proof verification error:', err);
+        return { ...results, [-1000]: false };
       } finally {
         theoremVerifyingAllRef.current = null;
         setTheoremVerifyingAll(null);
       }
     },
-    [table, induction, rulesForWorker, customRuleInputs, prepare, toBook]
+    [table, induction, rulesFor, record, setVerdict]
   );
 
   const [chapterCheckingAll, setChapterCheckingAll] = useState(false);
@@ -798,22 +417,40 @@ const ProofSteps: React.FC = () => {
     setTheoremVerifyingAll(null);
   }, []);
 
+  /** Editing a proof discards its earlier results. */
+  const forget = React.useCallback((key: string) => {
+    setTransitionResults((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    setTransitionMatchInfo((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    if (verdictsRef.current[shortKey(key)]?.complete) setVerdict(key, null);
+    else if (verdictsRef.current[shortKey(key)]) setVerdict(key, { complete: false, issues: [] });
+  }, [setVerdict]);
+
   const handleInsertStep = React.useCallback((key: string, insertAtIndex: number, newExpr: string) => {
+    forget(key);
     setTable((prev) => {
       if (!prev || !prev[key]) return prev;
       const steps = [...prev[key]];
       steps.splice(insertAtIndex, 0, newExpr);
       return { ...prev, [key]: steps };
     });
-  }, []);
+  }, [forget]);
 
   const handleDeleteStep = React.useCallback((key: string, stepIndex: number) => {
+    forget(key);
     setTable((prev) => {
       if (!prev || !prev[key]) return prev;
       const steps = prev[key].filter((_, idx) => idx !== stepIndex);
       return { ...prev, [key]: steps };
     });
-  }, []);
+  }, [forget]);
 
   useEffect(() => {
     stopChapterCheck();
@@ -839,24 +476,17 @@ const ProofSteps: React.FC = () => {
     setActiveTheoremKey(key);
   }, []);
 
-  const verificationCache = useRef<Record<string, VerificationResult>>({});
   const verificationResults = React.useMemo(() => {
-    const prev = verificationCache.current;
     const out: Record<string, VerificationResult> = {};
-    for (const [key, results] of Object.entries(transitionResults)) {
-      const indices = Object.keys(results);
-      if (indices.length === 0) continue;
-      let passed = 0;
-      for (const index of indices) {
-        if (results[Number(index)] === true) passed++;
-      }
-      const total = indices.length;
-      const old = prev[key];
-      out[key] = old && old.passed === passed && old.total === total ? old : { passed, total };
+    for (const key of Object.keys(table ?? {})) {
+      const results = transitionResults[key];
+      const v = verdicts[shortKey(key)];
+      if (!results && !v) continue;
+      const values = Object.values(results ?? {});
+      out[key] = { passed: values.filter(Boolean).length, total: values.length, complete: v?.complete, issues: v?.issues };
     }
-    verificationCache.current = out;
     return out;
-  }, [transitionResults]);
+  }, [table, transitionResults, verdicts]);
 
   /** All theorems from the table, including those with no proof steps (e.g. chapter 2 definitions). */
   const theoremsWithSteps: TheoremWithSteps[] = React.useMemo(() => {
@@ -999,6 +629,7 @@ const ProofSteps: React.FC = () => {
         patternLeft?: string;
         patternRight?: string;
         tcMapping?: Record<string, string[]>;
+        chain?: MatchInfo['chain'];
       }>;
     }> = [];
     for (const t of filtered) {
@@ -1017,6 +648,7 @@ const ProofSteps: React.FC = () => {
           patternLeft: matchInfo?.ruleLeft,
           patternRight: matchInfo?.ruleRight,
           tcMapping: matchInfo?.tcMapping,
+          chain: matchInfo?.chain,
         });
       }
       results.push({ key: t.key, ruleStr: t.ruleStr, ruleName: t.ruleName, steps, transitions });
@@ -1531,7 +1163,7 @@ const TheoremCard = React.memo(function TheoremCard({
   const parts = theorem.ruleStr.split(/\s*⟺\s*/);
   const left = parts[0]?.trim() ?? '';
   const right = parts.slice(1).join('⟺').trim();
-  const isFullyVerified = verification && verification.total > 0 && verification.passed === verification.total;
+  const isFullyVerified = !!verification?.complete;
   const canOpenProof =
     theorem.steps.length > 0 || (inductionProofs != null && inductionProofs.length > 0);
 
@@ -1603,6 +1235,9 @@ const TheoremCard = React.memo(function TheoremCard({
       <span className="font-mono text-foreground/90">
         <ExpressionRenderer expression={right || ','} size={EXPR_SIZE} />
       </span>
+      {verification?.issues?.map((issue, i) => (
+        <p key={i} className="w-full text-xs text-destructive font-mono break-all">{issue}</p>
+      ))}
     </div>
   );
 

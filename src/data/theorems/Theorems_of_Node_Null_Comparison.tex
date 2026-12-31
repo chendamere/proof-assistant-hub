@@ -1,6 +1,6 @@
 
 \chapter{Theorems of Relationship of Node Null Comparison}
-\section{Node null comparison propositions to Node value  comparison propositions}
+\section{ Node null comparison propositions to Node value  comparison propositions}
 \[,i \Pu, \Rq , \Ot m, i \Pe m, m \Os, \]
 
 \bigskip
@@ -13,7 +13,6 @@ proof:\\
 \Rq,  \Bb{if(i \Pu)}{, }{, \Or,}, \\\\\\
 \Rq, \Ot m, \Bb{if(i \Pe m)}{, m \Os,}{,m \Os, \Or,}, \\\\\\
 \Rq, \Ot m, \Bb{if(i \Pe m)}{, m \Os,}{, \Or,}, \\\\\\
-\Rq, \Ot m, \Bb{if(i \Pe m)}{, m \Os,}{, \Or, m \Os,}, \\\\\\
 \Rq, \Ot m, \Bb{if(i \Pe m)}{, }{, \Or,},m \Os, \\\\\\
 \Rq, \Ot m, i \Pe m, m \Os,
 \end{math}
@@ -36,7 +35,7 @@ proof:\\
 \bigskip
 
 \section{ Unity}
-\[, \Rq , \Bs{if(i \Pu)}{,}{,},\]
+\[, \Rq , \Bb{if(i \Pu)}{,}{,},\]
 
 \bigskip
 \bigskip
@@ -44,11 +43,10 @@ proof:\\
 \bigskip
 proof:\\
 \begin{math} 
-,
-\Rq, \Ot j, \Os j,\\\\\\
-\Rq, \Ot j, \Bb{if(i \Oe j)}{,}{,}, \Os j,\\\\\\
-\Rq, \Ot j, \Bb{if(i \Pe j)}{,}{,}, \Os j,\\\\\\
-\Rq, \Ot j, \Bb{if(i \Pe j)}{, \Os j,}{, \Os j,},\\\\\\
+ ,\\\\
+\Rq, \Ot j,j \Os ,\\\\\\
+\Rq, \Ot j, \Bb{if(i \Pe j)}{,}{,}, j \Os,\\\\\\
+\Rq, \Ot j, \Bb{if(i \Pe j)}{, j \Os,}{, j \Os,},\\\\\\
 \Rq, \Bb{if(i \Pu)}{,}{,},
 \end{math}
 
@@ -63,7 +61,6 @@ proof:\\
 \begin{math} 
 , i \Pu, \Or, \\\\
 \Rq, \Bb{if( i \Pu)}{,}{, \Or,}, \Or,\\\\\\
-\Rq, \Bb{if( i \Pu)}{, \Or,}{, \Or, \Or,},\\\\\\
 \Rq, \Bb{if( i \Pu)}{, \Or,}{, \Or,},  \\\\\\
 \Rq, \Bb{if( i \Pu)}{,}{,}, \Or,  \\\\\\
 \Rq, \Or,
@@ -79,7 +76,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\section{Swap}
+\section{ Swap}
 \subsection{Branch function and operator}
 \[,\Ot m, \Blb{if(i \Pu)}{,}{,} \Rq , \Blb{if(i \Pu)}{,\Ot m,}{,\Ot m,}\]
 
@@ -93,7 +90,6 @@ proof:\\
 \Rq, \Ot m , \Ot j, \Blb{if(i \Pe j)}{, j \Os,}{, j \Os,}\\\\\\
 \Rq, \Ot j , \Ot m, \Blb{if(i \Pe j)}{, j \Os,}{, j \Os,}\\\\\\
 \Rq, \Ot j, \Blb{if(i \Pe j)}{, \Ot m, j \Os,}{, \Ot m, j \Os,}\\\\\\
-\Rq, \Ot j, \Blb{if(i \Pe j)}{, j \Os, \Ot m,}{, \Ot m, j \Os,}\\\\\\
 \Rq, \Ot j, \Blb{if(i \Pe j)}{, j \Os, \Ot m, }{, j \Os, \Ot m, }  \\\\\\
 \Rq,  \Blb{if(i \Pu)}{,\Ot m,}{,\Ot m,}
 \end{math}
@@ -121,9 +117,6 @@ proof:\\
 \bigskip
 \bigskip
 \subsection{Branch function and Branch function}
-\[, \Bb{if(i \Pu)}{,\Bb{if(m \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pu)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_4,},},\]
-\bigskip
-\bigskip
 
 \[, \Bb{if(i \Pu)}{,\Bb{if(m \Pe n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pe n)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Pe n)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_4,},},\]
 
@@ -136,21 +129,36 @@ proof:\\
 proof:\\
 \begin{math} 
 , \Bb{if(i \Pu)}{,\Bb{if(m \Pe n)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pe n)}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\
-\Rq, \Ot j,\Bb{if(i \Pe j)}{,\Os j,\Bb{if(m \Pe n)}{,  \Tc c_1,}{,\Tc c_2,},}{, \Os j,\Bb{if(m \Pe n)}{ ,\Tc c_3,}{,\Tc c_4,},}, \\\\\\\\
-\Rq, \Ot j,\Bb{if(i \Pe j)}{,\Bb{if(m \Pe n)}{, \Os j, \Tc c_1,}{, \Os j,\Tc c_2,},}{, \Os j, \Bb{if(m \Pe n)}{,\Tc c_3,}{,\Tc c_4,},}, \\\\\\\\
-\Rq, \Ot j,\Bb{if(i \Pe j)}{,\Bb{if(m \Pe n)}{, \Os j, \Tc c_1,}{, \Os j,\Tc c_2,},}{, \Bb{if(m \Pe n)}{, \Os j,\Tc c_3,}{, \Os j,\Tc c_4,},}, \\\\\\\\
-\Rq, \Ot j,\Bb{if(m \Pe n)}{,\Bb{if(i \Pe j)}{, \Os j, \Tc c_1,}{, \Os j,\Tc c_3,},}{, \Bb{if(i \Pe j)}{, \Os j,\Tc c_2,}{, \Os j,\Tc c_4,},},  \\\\\\\\
-\Rq, \Bb{if(m \Pe n)}{,\Ot j,\Bb{if(i \Pe j)}{, \Os j, \Tc c_1,}{, \Os j,\Tc c_3,},}{,\Ot j, \Bb{if(i \Pe j)}{, \Os j,\Tc c_2,}{, \Os j,\Tc c_4,},},\\\\\\\\
-\Rq,  \Bb{if(m \Pe n)}{,\Ot j,\Bb{if(i \Pe j)}{, \Os j, \Tc c_1,}{, \Os j,\Tc c_3,},}{,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_4,},},
+\Rq, \Ot j,\Bb{if(i \Pe j)}{,j \Os,\Bb{if(m \Pe n)}{,  \Tc c_1,}{,\Tc c_2,},}{, j \Os,\Bb{if(m \Pe n)}{ ,\Tc c_3,}{,\Tc c_4,},}, \\\\\\\\
+\Rq, \Ot j,\Bb{if(i \Pe j)}{,\Bb{if(m \Pe n)}{, j \Os, \Tc c_1,}{, j \Os,\Tc c_2,},}{, \Bb{if(m \Pe n)}{, j \Os,\Tc c_3,}{, j \Os,\Tc c_4,},}, \\\\\\\\
+\Rq, \Ot j,\Bb{if(m \Pe n)}{,\Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os,\Tc c_3,},}{, \Bb{if(i \Pe j)}{, j \Os,\Tc c_2,}{, j \Os,\Tc c_4,},},  \\\\\\\\
+\Rq, \Bb{if(m \Pe n)}{,\Ot j,\Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os,\Tc c_3,},}{,\Ot j, \Bb{if(i \Pe j)}{, j \Os,\Tc c_2,}{, j \Os,\Tc c_4,},},\\\\\\\\
 \Rq,  \Bb{if(m \Pe n)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_4,},},
 \end{math}
-
-
-
-
-
 \bigskip
 \bigskip
+\bigskip
+\bigskip
+
+
+\[, \Bb{if(i \Pu)}{,\Bb{if(m \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pu)}{,\Tc c_3,}{,\Tc c_4,},}, \Rq , \Bb{if(m \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_4,},},\]
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+proof:\\
+\begin{math} 
+, \Bb{if(i \Pu)}{,\Bb{if(m \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{,\Bb{if(m \Pu)}{,\Tc c_3,}{,\Tc c_4,},},\\\\\\\\
+\Rq, \Ot j,\Bb{if(i \Pe j)}{,j \Os,\Bb{if(m \Pu)}{,  \Tc c_1,}{,\Tc c_2,},}{, j \Os,\Bb{if(m \Pu)}{ ,\Tc c_3,}{,\Tc c_4,},}, \\\\\\\\
+\Rq, \Ot j,\Bb{if(i \Pe j)}{,\Bb{if(m \Pu)}{, j \Os, \Tc c_1,}{, j \Os,\Tc c_2,},}{, \Bb{if(m \Pu)}{, j \Os,\Tc c_3,}{, j \Os,\Tc c_4,},}, \\\\\\\\
+\Rq, \Ot j,\Bb{if(m \Pu)}{,\Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os,\Tc c_3,},}{, \Bb{if(i \Pe j)}{, j \Os,\Tc c_2,}{, j \Os,\Tc c_4,},},  \\\\\\\\
+\Rq, \Bb{if(m \Pu)}{,\Ot j,\Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os,\Tc c_3,},}{,\Ot j, \Bb{if(i \Pe j)}{, j \Os,\Tc c_2,}{, j \Os,\Tc c_4,},},\\\\\\\\
+\Rq,  \Bb{if(m \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{,\Bb{if(i \Pu)}{,\Tc c_2,}{,\Tc c_4,},},
+\end{math}
+\bigskip
+\bigskip
+
+
 \bigskip
 \bigskip
 \subsection{Branch function and Propositions}
@@ -173,14 +181,10 @@ proof:\\
 \begin{math} 
  ,j \Pu, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},\\\\\\\\
 \Rq, \Bb{if(j \Pu)}{,}{, \Or ,}, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},  \\\\\\\\
-\Rq, \Bb{if(j \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{, \Or , \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},},   \\\\\\\\
 \Rq, \Bb{if(j \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{, \Or ,},   \\\\\\\\
 \Rq, \Bb{if(j \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{, \Bb{if(i \Pu)}{,}{,}, \Or ,},  \\\\\\\\
 \Rq, \Bb{if(j \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{, \Bb{if(i \Pu)}{,\Or ,}{,\Or ,}, },  \\\\\\\\
 \Rq, \Bb{if(i \Pu)}{,\Bb{if(j \Pu)}{,\Tc c_1,}{,\Or ,},}{, \Bb{if(j \Pu)}{,\Tc c_2,}{,\Or ,}, },  \\\\\\\\
-\Rq, \Bb{if(i \Pu)}{,\Bb{if(j \Pu)}{,\Tc c_1,}{,\Or ,},}{, \Bb{if(j \Pu)}{,\Tc c_2,}{,\Or ,\Tc c_2,}, },  \\\\\\\\
-\Rq, \Bb{if(i \Pu)}{,\Bb{if(j \Pu)}{,\Tc c_1,}{,\Or ,},}{, \Bb{if(j \Pu)}{,}{,\Or ,}, \Tc c_2,},  \\\\\\\\
-\Rq, \Bb{if(i \Pu)}{,\Bb{if(j \Pu)}{,\Tc c_1,}{,\Or ,},}{, j \Pu,\Tc c_2, },  \\\\\\\\
 \Rq, \Bb{if(i \Pu)}{,j \Pu,\Tc c_1,}{,j \Pu,\Tc c_2,},
 \end{math}
 
@@ -214,7 +218,6 @@ proof:\\
 \begin{math} 
 , i \Pu, \Ot m,\\\\\\
 \Rq, \Bb{if(i \Pu)}{,}{,\Or,}, \Ot m,\\\\\\
-\Rq, \Bb{if(i \Pu)}{, \Ot m,}{,\Or,\Ot m,},\\\\\\
 \Rq, \Bb{if(i \Pu)}{, \Ot m,}{,\Or,},\\\\\\
 \Rq, \Bb{if(i \Pu)}{, \Ot m,}{, \Ot m,\Or,},\\\\\\
 \Rq, \Ot m, \Bb{if(i \Pu)}{,}{,\Or,},\\\\\\
@@ -252,7 +255,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\subsection{Propositions and Propositions}
+\subsection{ Propositions and Propositions}
 \[,i \Pu, m \Pe n, \Rq , m \Pe n, i \Pu,\]
 
 
@@ -269,20 +272,20 @@ proof:\\
 proof:\\
 \begin{math} 
  ,i \Pu, m \Pu,\\\\\\
-\Rq, \Bb{if(i \Pu)}{,}{, \Or,},  m \Pu,\\\\\\\\
 \Rq, \Bb{if(i \Pu)}{,}{, \Or,}, \Bb{if(m \Pu)}{,}{,\Or,},\\\\\\\\
-\Rq, \Bb{if(i \Pu)}{, \Bb{if(m \Pu)}{,}{,\Or,},}{, \Or,\Bb{if(m \Pu)}{,}{,\Or,},},\\\\\\\\
 \Rq, \Bb{if(i \Pu)}{, \Bb{if(m \Pu)}{,}{,\Or,},}{, \Or,},\\\\\\\\
-\Rq, \Bb{if(i \Pu)}{, m \Pu,}{, \Or,},\\\\\\\\
-\Rq, \Bb{if(i \Pu)}{, m \Pu,}{, m \Pu, \Or,},\\\\\\\\
-\Rq, m \Pu, \Bb{if(i \Pu)}{,}{, \Or,},\\\\\\\\
+\Rq, \Bb{if(i \Pu)}{, \Bb{if(m \Pu)}{,}{,\Or,},}{, \Bb{if(m \Pu)}{,}{,}, \Or,},\\\\\\\\
+\Rq, \Bb{if(i \Pu)}{, \Bb{if(m \Pu)}{,}{,\Or,},}{, \Bb{if(m \Pu)}{, \Or,}{, \Or,},},\\\\\\\\
+\Rq, \Bb{if(m \Pu)}{, \Bb{if(i \Pu)}{,}{,\Or,},}{, \Bb{if(i \Pu)}{, \Or,}{, \Or,},},\\\\\\\\
+\Rq, \Bb{if(m \Pu)}{, \Bb{if(i \Pu)}{,}{,\Or,},}{, \Bb{if(i \Pu)}{,}{,},\Or,}, \\\\\\\\
+\Rq, \Bb{if(m \Pu)}{, \Bb{if(i \Pu)}{,}{,\Or,},}{, \Or,}, \\\\\\\\
 \Rq, \Bb{if(m \Pu)}{, }{, \Or,}, \Bb{if(i \Pu)}{,}{,\Or,},\\\\\\\\
-\Rq, \Bb{if(m \Pu)}{, }{, \Or,}, i \Pu,\\\\\\\\
 \Rq,  m \Pu, i \Pu,
 \end{math}
 
 
 \[,i \Pu, m \nPu, \Rq , m \nPu, i \Pu,\]
+%\[,i \nPu, m \Pu, \Rq , m \Pu, i \nPu,\]
 \[,i \nPu, m \nPu, \Rq , m \nPu, i \nPu,\]
 
 
@@ -296,6 +299,18 @@ proof:\\
 \bigskip
 \bigskip
 \[, \Bb{if(i \Pu)}{,}{,m \Pe n,}, \Rq , \Bb{if(m \Pe n)}{,}{,i \Pu,},\]
+
+
+
+%\bigskip
+%\bigskip
+%\[, \Bb{if(i \Pe j)}{,m \nPu,}{,}, \Rq , \Bb{if(m \Pu)}{,i \nPe j,}{,},\]
+
+%\bigskip
+%\bigskip
+%\[, \Bb{if(i \Pe j)}{,}{,m \Pu,}, \Rq , \Bb{if(m \Pu)}{,}{,i \Pe j,},\]
+
+
 
 \bigskip
 \bigskip
@@ -332,10 +347,8 @@ proof:\\
 \Rq, \Ot j, \Ot m,  \Bb{if(i \Pe m)}{, m \Os, \Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os, \Tc c_3,},}{, m \Os, j \Os, \Tc c_2,}, \\\\\\\\
 \Rq, \Ot m, \Ot j,  \Bb{if(i \Pe m)}{, m \Os, \Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os, \Tc c_3,},}{, m \Os, j \Os, \Tc c_2,}, \\\\\\\\
 \Rq, \Ot m,  \Bb{if(i \Pe m)}{, \Ot j, m \Os, \Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os, \Tc c_3,},}{, \Ot j, m \Os, j \Os, \Tc c_2,}, \\\\\\\\
-\Rq, \Ot m,  \Bb{if(i \Pe m)}{, m \Os, \Ot j, \Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os, \Tc c_3,},}{, \Ot j, m \Os, j \Os, \Tc c_2,}, \\\\\\\\
 \Rq, \Ot m,  \Bb{if(i \Pe m)}{, m \Os, \Ot j, \Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os, \Tc c_3,},}{, m \Os, \Ot j, j \Os, \Tc c_2,}, \\\\\\\\
 \Rq, \Ot m,  \Bb{if(i \Pe m)}{, m \Os,  \Ot j,\Bb{if(i \Pe j)}{, j \Os, \Tc c_1,}{, j \Os, \Tc c_3,},}{, m \Os, \Tc c_2,}, \\\\\\\\
-\Rq, \Ot m, \Bb{if(i \Pe m)}{, m \Os, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{, m \Os, \Tc c_2,}, \\\\\\\\
 \Rq,  \Bb{if(i \Pu)}{,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_3,},}{,\Tc c_2,},
 \end{math}
 
@@ -385,7 +398,6 @@ proof:\\
 \begin{math} 
 ,i \Pu, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,}, \\\\\\\\
 \Rq, \Bb{if(i \Pu)}{,}{, \Or,}, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},  \\\\\\\\
-\Rq, \Bb{if(i \Pu)}{, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{, \Or,\Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},},  \\\\\\\\
 \Rq, \Bb{if(i \Pu)}{, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,},}{, \Or,},  \\\\\\\\
 \Rq, \Bb{if(i \Pu)}{,\Tc c_1,}{, \Or,},  \\\\\\\\
 \Rq, i \Pu, \Tc c_1,
@@ -407,7 +419,8 @@ proof:\\
 proof:\\
 \begin{math} 
  ,i \Pu,\\\\
-\Rq, i \Pu ,\\\\\\
+\Rq, i \Pu, , ,\\\\\\
+\Rq, i \Pu, \Bb{if(i \Pu)}{, , ,}{, \Or,}, \\\\\\
 \Rq, i \Pu, \Bb{if(i \Pu)}{,}{, \Or,}, \\\\\\
 \Rq, i \Pu, i \Pu,
 \end{math}
@@ -422,7 +435,7 @@ proof:\\
 \bigskip
 \bigskip
 \bigskip
-\section{Substitution}
+\section{ Substitution}
 
 \subsection{Propositions with branch function}
 \[,i \Pe j, \Bb{if(i \Pu)}{,\Tc c_1,}{,\Tc c_2,}, \Rq ,i \Pe j, \Bb{if(j \Pu)}{,\Tc c_1,}{,\Tc c_2,}, \]
@@ -463,8 +476,6 @@ proof:\\
 \Rq, \Ot m , \Ot n, m \Pe n, m \Pe i , n \Os,  \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
 \Rq, \Ot m , \Ot n, m \Pe n, n \Pe i , n \Os,  \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
 \Rq, \Ot m , \Ot n,  n \Pe i , n \Os,  \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
-\Rq, \Ot n , \Ot m,  n \Pe i , n \Os,  \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
-\Rq, \Ot n , n \Pe i , \Ot m, n \Os,  \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
 \Rq,  \Ot n,  n \Pe i , n \Os, \Ot m , \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
 \Rq,  \Ot n,  i \Pe n , n \Os, \Ot m , \Bb{if(j \Pe m)}{, m \Os, \Tc c_1,}{, m \Os, \Tc c_2,},\\\\\\
 \Rq,  \Ot n,  i \Pe n , n \Os,  \Bb{if(j \Pu)}{, \Tc c_1,}{, \Tc c_2,},\\\\\\
@@ -527,5 +538,5 @@ proof:\\
 
 
 
-\newpage
+
 
