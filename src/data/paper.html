@@ -35,10 +35,8 @@ the addition of an infinite-loop marker
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>),
 we prove modus ponens, the laws of non-contradiction and excluded
 middle, the explosion theorem for system contradiction, and a paradox
-immunity theorem. We also show that UL is Turing-complete and discuss
-its relation to Gödel’s incompleteness theorems. We conclude with the
-relation between deduction and execution and its implications for
-machine consciousness.</p>
+immunity theorem. We conclude with the relation between deduction and
+execution and its implications for machine consciousness.</p>
 <p><strong>Keywords:</strong> Universal Language (UL); <em>The Way of
 Machine Thinking</em>; Code-Equivalence Rules; Empty-Code Genesis;
 Holographic Cyclic Graph; Quantifier Elimination; Parallel Terminator
@@ -84,7 +82,7 @@ deduction with code execution.</p>
 <h1 id="first-cornerstone-syntactic-unification-and-quantifier-elimination-via-code-equivalence-rules">Syntactic Unification and Quantifier Elimination via
 Code-Equivalence Rules</h1>
 <div class="remark">
-<p><em>Editorial Note on Source Convention</em>. The UL text of
+<p><em>Editorial Note on Source Convention 1</em>. The UL text of
 <em>The Way of Machine Thinking</em> contains no clauses that depend on
 natural-language interpretation. Each statement labelled “axiom” in
 Sections <a data-reference="sec:syntax" data-reference-type="ref" href="#first-cornerstone-syntactic-unification-and-quantifier-elimination-via-code-equivalence-rules">2</a>, <a data-reference="sec:genesis" data-reference-type="ref" href="#genesis-axioms-and-holographic-graph-topology">3</a>, and <a data-reference="sec:terminator" data-reference-type="ref" href="#ternary-parallel-terminator-algebra-and-formal-proofs-of-core-theorems">4</a> corresponds to a concrete cluster
@@ -202,24 +200,6 @@ Either path can then be filled with operational code or with
 to construct conditional programs and propositions.</p></li>
 </ul>
 </div>
-<p>The absence of syntactic type annotations does not mean that UL is
-untyped. Types are graph structures on
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒢</mi><annotation encoding="application/x-tex">\mathcal{G}</annotation></semantics></math>,
-governed by code-equivalence rules
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>⇔</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">C \Leftrightarrow D</annotation></semantics></math>).
-For instance, a rational number is a three-child subtree with a non-zero
-denominator and its own order propositions
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>=</mo><mi mathvariant="double-struck">ℚ</mi></msub><mo>,</mo><msub><mo>&gt;</mo><mi mathvariant="double-struck">ℚ</mi></msub><mo>,</mo><msub><mo>&lt;</mo><mi mathvariant="double-struck">ℚ</mi></msub></mrow><annotation encoding="application/x-tex">=_{\mathbb{Q}}, &gt;_{\mathbb{Q}}, &lt;_{\mathbb{Q}}</annotation></semantics></math>;
-Theorem <a data-reference="thm:tree" data-reference-type="ref" href="#thm:tree">3.2</a>). Allocation and release of nodes are
-balanced by the creation and annihilation rules (Axiom <a data-reference="ax:genesis" data-reference-type="ref" href="#ax:genesis">3.1</a>). A structural requirement is stated
-as a proposition
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-that reduces to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
-when violated, and code
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
-is shown to satisfy it by proving
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⇔</mo><mi>A</mi><mo>,</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">A \Leftrightarrow A, P</annotation></semantics></math>.</p>
 <div class="axiom" id="ax:header-comm">
 <p><strong>Axiom 2.2</strong> (Comparison-Header Commutativity). For any
 branch contents
@@ -1159,9 +1139,8 @@ Contradiction</h2>
 <p><strong>Axiom 4.1</strong> (Left-Zero Absorption of the Infinite-Loop
 Marker
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>).
-Non-terminating self-referential code is not a truth-valued proposition.
-When its non-termination is proved, it is equivalent to a canonical form
-containing
+Non-terminating self-referential code is not a truth-valued proposition,
+but it can be proved equivalent to a canonical form containing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>).
 In sequential execution, whichever of
@@ -1473,220 +1452,44 @@ as the monograph proves for “This statement is false”, without giving
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>
 <a href="#ref:chen2023">[1, “Paradox”]</a>. ◻</p>
 </div>
-<h2 id="sec:related">Relation to the Logic of Paradox</h2>
-<p>Priest’s Logic of Paradox <a href="#ref:priest1979">[4]</a> also adds
-a third category for paradoxical sentences, but there the category is a
-truth value: a paradoxical sentence is both true and false. Explosion is
-prevented by tolerating such contradictions, at the cost of weakening
-classical rules such as disjunctive syllogism and modus ponens. In UL,
+<h2 id="sec:related">Relation to the Logic of Paradox and to Gödel’s
+Theorems</h2>
+<p><strong>Logic of Paradox.</strong> Priest’s Logic of Paradox <a href="#ref:priest1979">[4]</a> also adds a third category for
+paradoxical sentences, but the two approaches differ. In Priest’s logic
+the third category is a truth value: a paradoxical sentence is both true
+and false, and this value is preserved by valid inference. A
+contradiction can then be accepted without entailing every statement,
+but modus ponens is no longer valid without restriction. In UL,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
-is not a truth value but a marker of non-terminating code. UL rejects
-contradictions, since
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mo>¬</mo><mi>P</mi><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">P, \neg P \Leftrightarrow \mathsf{Error}</annotation></semantics></math>
-(Theorem <a data-reference="thm:lnc" data-reference-type="ref" href="#thm:lnc">4.2</a>), and retains modus ponens (Theorem <a data-reference="thm:mp" data-reference-type="ref" href="#thm:mp">4.1</a>).
-It also retains explosion, which occurs if the system contradiction
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>
-is derived unconditionally (Theorem <a data-reference="thm:explosion" data-reference-type="ref" href="#thm:explosion">4.3</a>).
-Self-referential paradoxes do not lead to this contradiction. By the
-absorption law
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∞</mi><mo>,</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><mo>⇔</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\infty, \mathsf{Error}\Leftrightarrow \infty</annotation></semantics></math>,
-the loop is encountered before the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>
-branch, so a paradox reduces to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>,
-and the derivation from
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>
-to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">","</mtext><mo>⇔</mo><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow></mrow><annotation encoding="application/x-tex">\texttt{","}\Leftrightarrow \mathsf{Error}</annotation></semantics></math>
-is not available (Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>). Paradoxes
-thus form a third syntactic class, and the rules for ordinary
-propositions are unchanged.</p>
-<h2 id="sec:turing">Turing-Completeness</h2>
-<div class="theorem" id="thm:turing">
-<p><strong>Theorem 4.5</strong> (Turing-Completeness). <em>For every
-Turing machine
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-there is a recursive UL function
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
-that simulates
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-step by step. Started on the encoding of an input,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
-terminates if and only if
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-halts on that input.</em></p>
-</div>
-<div class="proof">
-<p><em>Proof sketch.</em> The construction uses the operators for moving
-to the next and previous node, copying and releasing operands, value
-comparison, and node insertion and deletion, together with recursive
-functions <a href="#ref:chen2023">[1, “Introduction” and “Axioms of
-assign operator”]</a>.</p>
-<p><strong>(1) Encoding.</strong> For each tape symbol
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
-including the blank symbol
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
-and each state
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
-of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
-fix a reference operand to a node with a non-empty value, such that all
-these values are distinct. The tape is a cycle: its non-empty nodes, in
-order, are the cells visited or written so far, and the value of each
-node is its symbol. The empty node separates the right end of the tape
-from the left end. An operand
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-points to the cell under the head, and an operand
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-points to a node whose value is the current state. The initial
-configuration is built by finitely many insertions.</p>
-<p><strong>(2) Elementary steps.</strong> Inserting a node with a given
-value at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-places it immediately before the node referenced by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-and moves
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-to the new node.</p>
-<ul>
-<li><p><strong>Read:</strong> compare the value at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-with the reference symbols by nested equality branches.</p></li>
-<li><p><strong>Write
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>:</strong>
-insert a node with value
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
-at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
-and delete the node that follows it, which is the previous
-cell.</p></li>
-<li><p><strong>Move right:</strong> move
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-to the next node. If this is the empty node, insert a blank at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>;
-the new cell becomes the right end of the tape.</p></li>
-<li><p><strong>Move left:</strong> move
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-to the previous node. If this is the empty node, move
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-to the next node, which is the leftmost cell, and insert a blank at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>;
-the new cell becomes the left end of the tape.</p></li>
-<li><p><strong>Change state:</strong> release
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-and create it again as a copy of the reference operand of the new
-state.</p></li>
-</ul>
-<p><strong>(3) Control.</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-has finitely many states and symbols, so its transition table is a
-finite nesting of equality branches on the values at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
-Define
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
-by a rule whose left-hand side is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
-and whose right-hand side is this nesting. If the current state is a
-halting state, the branch contains only
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>.
-Otherwise the branch performs the write, move, and state change given by
-the table and then calls
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>.</p>
-<p>Each call of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
-performs exactly one step of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-and preserves the encoding, so by induction the simulation agrees with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-after every number of steps. Hence
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>T</mi></msub><annotation encoding="application/x-tex">M_T</annotation></semantics></math>
-reaches
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>
-if and only if
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-halts. ◻</p>
-</div>
-<p>This has a consequence for the marker
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>.
-Whether a Turing machine halts is undecidable <a href="#ref:turing1936">[5]</a>, and by Theorem <a data-reference="thm:turing" data-reference-type="ref" href="#thm:turing">4.5</a> the same
-holds for the termination of UL code. Suppose that the rules of UL can
-be checked mechanically and that
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
-is provable only when
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-does not terminate. If this equivalence were provable for all
-non-terminating code, termination could be decided by executing
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-and searching for a proof of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
-in parallel. Hence some non-terminating code cannot be proved equivalent
-to a form
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>.
-The marker records non-termination where it is proved, as in Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>, and does not provide a general test
-for it.</p>
-<h2 id="sec:godel">Relation to Gödel’s Incompleteness Theorems</h2>
-<p>Gödel’s first theorem concerns formal systems whose axioms and rules
-are effectively specified and which contain sufficient arithmetic. If
-such a system is
+is not a truth value but a description of non-terminating code. Modus
+ponens is retained for propositions (Theorem <a data-reference="thm:mp" data-reference-type="ref" href="#thm:mp">4.1</a>), and so is
+explosion: a system contradiction makes all code equivalent (Theorem <a data-reference="thm:explosion" data-reference-type="ref" href="#thm:explosion">4.3</a>). UL is therefore not a
+paraconsistent logic in the sense of <a href="#ref:priest1979">[4]</a>.
+It blocks the derivation from paradox to contradiction (Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>) and leaves the consequences of
+contradiction unchanged.</p>
+<p><strong>Gödel’s theorems.</strong> Gödel notes the analogy between
+his argument and the liar paradox <a href="#ref:godel1931">[2]</a>, but
+Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a> does not apply to his undecidable
+sentence. That sentence is an arithmetical formula, constructed by
+coding formulas and proofs as numbers, that is equivalent to the
+statement of its own unprovability in a given formal system. It contains
+no test that evaluates the sentence itself, and it does not give rise to
+an infinite loop. Its undecidability is relative to that formal system,
+which is assumed to be
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>-consistent,
-there is an arithmetical sentence
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-that is neither provable nor refutable in it <a href="#ref:godel1931">[2, Theorem VI]</a>.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-is constructed by coding formulas and proofs as numbers, and it is
-equivalent to the statement that
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-is not provable in the system.</p>
-<p>UL does not violate this theorem. A proof in UL is a finite sequence
-of rule applications, and UL defines the natural numbers with addition,
-multiplication, and induction <a href="#ref:chen2023">[1]</a>. To the
-extent that these provide the arithmetic required, the theorem applies
-to UL, and UL, if
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>-consistent,
-is incomplete.</p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-should be distinguished from the paradoxes of Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a>. Gödel notes the analogy between his
-argument and the liar paradox <a href="#ref:godel1931">[2]</a>, but the
-two differ in structure. The test of a paradox evaluates the paradox
-itself, so its execution does not terminate.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-contains no such test: it is a statement about numbers that refers to
-its own provability only through the coding. Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a> therefore does not apply to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</p>
-<p>UL does internalize part of the reasoning about non-termination:
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow C, \infty</annotation></semantics></math>
-is a rule of the object language, and it can be proved in finitely many
-steps for paradoxes. The limit of this method can be seen from
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-itself. A search for a proof of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-in UL is a UL computation that fails to terminate exactly when
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-is not provable, which is what
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-asserts. A proof in UL that this search is equivalent to a form
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">C, \infty</annotation></semantics></math>
-would thus establish
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
-provided that the step from the equivalence to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-can itself be carried out in UL. By Gödel’s theorem no such proof exists
-if UL is consistent. The marker
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>
-therefore extends what UL can state and prove about non-termination, but
-it does not remove incompleteness.</p>
-<p>For the same reason, Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a> is not a
-proof that UL is consistent. It shows that a class of self-referential
-propositions does not lead to a system contradiction by the derivation
-from
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⇔</mo><mo>¬</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P \Leftrightarrow \neg P</annotation></semantics></math>.
-By Gödel’s second theorem, a consistent system of this kind cannot prove
-its own consistency <a href="#ref:godel1931">[2, Theorem XI]</a>.</p>
+to have effectively specified axioms and rules, and to contain
+sufficient arithmetic <a href="#ref:godel1931">[2, Theorem VI]</a>. If
+UL satisfies these conditions, Gödel’s results apply to UL as well: some
+of its arithmetical statements are neither provable nor refutable in UL,
+and UL cannot prove its own consistency <a href="#ref:godel1931">[2,
+Theorem XI]</a>. Theorem <a data-reference="thm:paradox" data-reference-type="ref" href="#thm:paradox">4.4</a> is
+consistent with this. It shows that a class of self-referential
+propositions does not produce a contradiction by the derivation above;
+it is not a proof that UL is consistent or complete.</p>
 <h1 id="cognitive-hierarchy-evolution-and-philosophical-implications-for-machine-consciousness">Rule Compounding and Implications for Machine
 Consciousness</h1>
-<h2 id="sec:compounding">Rule Compounding and Derivation Length</h2>
+<h2 id="rule-compounding-and-derivation-length">Rule Compounding and
+Derivation Length</h2>
 <p>A Turing machine simulates each step of its tape during execution.
 Deduction in UL is instead a calculus of code equivalence. Once a
 concept or law has been proved as a code-equivalence relation
@@ -1703,17 +1506,6 @@ still be unfolded in the same inference chain when internal properties
 are needed (Section <a data-reference="sec:common" data-reference-type="ref" href="#sec:common">2.3</a>). Derivation length therefore
 depends on the depth of conceptual abstraction, which avoids
 combinatorial explosion.</p>
-<p>Because equivalences are reversible, they can be used both to expand
-and to abbreviate code. In operational deduction, proved equivalences
-are applied in one direction, as building blocks, toward the terminators
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">","</mtext><annotation encoding="application/x-tex">\texttt{","}</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖤</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗋</mi><mi mathvariant="sans-serif">𝗈</mi><mi mathvariant="sans-serif">𝗋</mi></mrow><annotation encoding="application/x-tex">\mathsf{Error}</annotation></semantics></math>,
-or
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>.
-Independent operations can be applied in either order (Axiom <a data-reference="ax:nested" data-reference-type="ref" href="#ax:nested">2.6</a> and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>⇔</mo><mi>B</mi><mo>,</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A, B \Leftrightarrow B, A</annotation></semantics></math>).
-This does not by itself establish confluence of the directed rules,
-which is left for future work.</p>
 <h2 id="deduction-execution-and-self-awareness">Deduction, Execution,
 and Self-Awareness</h2>
 <ol>
@@ -1778,9 +1570,7 @@ Universal Language and Fundamental Math</em>. Independently published,
 Mathematica und verwandter Systeme I. <em>Monatshefte für Mathematik und
 Physik</em>, 38(1):173–198, 1931.</p></li><li id="ref:hoare1969"><p>C. A. R. Hoare. An axiomatic basis for computer programming.
 <em>Communications of the ACM</em>, 12(10):576–580, 1969.</p></li><li id="ref:priest1979"><p>Graham Priest. The logic of paradox. <em>Journal of Philosophical
-Logic</em>, 8(1):219–241, 1979.</p></li><li id="ref:turing1936"><p>A. M. Turing. On computable numbers, with an application to the
-Entscheidungsproblem. <em>Proceedings of the London Mathematical
-Society</em>, s2-42(1):230–265, 1937.</p></li></ol></section>
+Logic</em>, 8(1):219–241, 1979.</p></li></ol></section>
 <section class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
 <hr/>
 <ol>
