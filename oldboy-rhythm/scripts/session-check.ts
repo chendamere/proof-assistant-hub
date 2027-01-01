@@ -153,6 +153,36 @@ function run(): void {
     )
   }
 
+  {
+    const easy = createSession(makeChart([{ time: 1, lane: 'D' }], 2), {
+      timingWindow: 0.16,
+      maxHp: 130,
+      missDamage: 10,
+      wrongDamage: 10,
+    })
+    const easyHit = pressLane(easy, 'D', 1.15)
+    const easySnap = snapshot(easy)
+    check(
+      'easy window and health',
+      easyHit === 'hit' && easySnap.maxHp === 130 && easySnap.hp === 130,
+      `judgment=${easyHit} hp=${easySnap.hp}/${easySnap.maxHp}`,
+    )
+
+    const hard = createSession(makeChart([{ time: 1, lane: 'F' }], 2), {
+      timingWindow: 0.065,
+      maxHp: 75,
+      missDamage: 25,
+      wrongDamage: 25,
+    })
+    tickSession(hard, 1.08)
+    const hardSnap = snapshot(hard)
+    check(
+      'hard window and health',
+      hardSnap.maxHp === 75 && hardSnap.misses === 1 && hardSnap.hp === 50,
+      `hp=${hardSnap.hp}/${hardSnap.maxHp} misses=${hardSnap.misses}`,
+    )
+  }
+
   const failed = results.filter((result) => !result.ok)
   if (failed.length > 0) {
     console.error(`\n${failed.length} check(s) failed`)

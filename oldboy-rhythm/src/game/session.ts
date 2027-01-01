@@ -205,19 +205,14 @@ function resolveConfig(partial: Partial<GameplayConfig>): GameplayConfig {
   }
 }
 
-function liveNotesFromChart(chart: PregeneratedChart, fallbackWindow: number): LiveNote[] {
-  return chart.notes.map((note, index) => {
-    const fight = chart.fight[index]
-    const windowStart = fight?.strikeWindowStart ?? Math.max(0, note.time - fallbackWindow)
-    const windowEnd = fight?.strikeWindowEnd ?? note.time + fallbackWindow
-    return {
-      ...note,
-      windowStart,
-      windowEnd,
-      judged: false,
-      hit: false,
-    }
-  })
+function liveNotesFromChart(chart: PregeneratedChart, timingWindow: number): LiveNote[] {
+  return chart.notes.map((note) => ({
+    ...note,
+    windowStart: Math.max(0, note.time - timingWindow),
+    windowEnd: note.time + timingWindow,
+    judged: false,
+    hit: false,
+  }))
 }
 
 function expireNotes(session: PlaySession, time: number): void {

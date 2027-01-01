@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+Play the demo beat, or drop a local mp3/wav/ogg. Dropped audio stays in the browser and is never uploaded.
+
 ## Production build
 
 ```bash
@@ -24,4 +26,4 @@ Output is `dist/`. `index.html` uses relative asset paths so the folder can late
 - `src/chart/generate.ts` — DFJK chart and fight timeline
 - `src/game/` — session, DFJK timing, health, KO, and song-end victory
 - `src/render/` — hallway, stick figures, camera zoom/shake, and HUD
-- `src/ui/` — menu, drop zone, ready, fail, victory (later)
+- `src/ui/` — menu, audio drop, demo, settings, loading, and ready screens
