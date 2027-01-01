@@ -5,7 +5,6 @@ import { playEncodedSong, stopSongPlayback, type SongPlayback } from './game/pla
 import {
   createSession,
   laneForKey,
-  nextPendingNote,
   pressLane,
   resetSession,
   snapshot,
@@ -13,6 +12,15 @@ import {
   type PlaySession,
   type SessionSnapshot,
 } from './game/session.ts'
+import {
+  createFightView,
+  decayFightView,
+  drawFightView,
+  resetFightView,
+  updateFightView,
+  type FightRenderInfo,
+} from './render/fight.ts'
+import { drawHud } from './render/hud.ts'
 
 /** Player-flow states from the HALLWAY plan. Later work fills in each screen. */
 export type GameState =
@@ -63,6 +71,8 @@ let session: PlaySession | null = null
 let playback: SongPlayback | null = null
 let buttons: ButtonHit[] = []
 let starting = false
+const fightView = createFightView()
+let fightInfo: FightRenderInfo | null = null
 
 function setState(next: GameState): void {
   state = next
@@ -94,6 +104,13 @@ function syncDataset(snap: SessionSnapshot | null): void {
     delete canvas.dataset.misses
     delete canvas.dataset.progress
     delete canvas.dataset.outcome
+    delete canvas.dataset.zoom
+    delete canvas.dataset.shake
+    delete canvas.dataset.cameraX
+    delete canvas.dataset.playerX
+    delete canvas.dataset.playerScreenX
+    delete canvas.dataset.cues
+    delete canvas.dataset.motion
     return
   }
   canvas.dataset.hp = String(snap.hp)
@@ -107,24 +124,30 @@ function syncDataset(snap: SessionSnapshot | null): void {
   canvas.dataset.time = snap.time.toFixed(3)
 }
 
-function update(_dt: number): void {
+function update(dt: number): void {
   if (state !== 'play' || !session) {
+    if (session && (state === 'fail' || state === 'win')) {
+      decayFightView(fightView, dt)
+    }
     syncDataset(session ? snapshot(session) : null)
     return
   }
 
   tickSession(session, songTime())
   const snap = snapshot(session)
+  updateFightView(fightView, session, snap, dt)
   syncDataset(snap)
 
   if (session.outcome === 'ko') {
     stopPlayback()
     setState('fail')
+    updateFightView(fightView, session, snapshot(session), 0)
     return
   }
   if (session.outcome === 'won') {
     stopPlayback()
     setState('win')
+    updateFightView(fightView, session, snapshot(session), 0)
   }
 }
 
@@ -133,28 +156,27 @@ function draw(): void {
   ctx.fillStyle = '#000'
   ctx.fillRect(0, 0, viewWidth, viewHeight)
 
+  if (state === 'ready') {
+    ctx.fillStyle = '#fff'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.font = '600 42px ui-sans-serif, system-ui, sans-serif'
+    ctx.fillText('HALLWAY', viewWidth / 2, 56)
+    drawReady()
+    return
+  }
+  if ((state === 'play' || state === 'fail' || state === 'win') && session) {
+    drawFightScene(snapshot(session))
+    if (state === 'fail') drawFail(snapshot(session))
+    if (state === 'win') drawWin(snapshot(session))
+    return
+  }
+
   ctx.fillStyle = '#fff'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.font = '600 42px ui-sans-serif, system-ui, sans-serif'
   ctx.fillText('HALLWAY', viewWidth / 2, 56)
-
-  if (state === 'ready') {
-    drawReady()
-    return
-  }
-  if (state === 'play' && session) {
-    drawPlay(snapshot(session))
-    return
-  }
-  if (state === 'fail' && session) {
-    drawFail(snapshot(session))
-    return
-  }
-  if (state === 'win' && session) {
-    drawWin(snapshot(session))
-    return
-  }
 
   ctx.font = '14px ui-sans-serif, system-ui, sans-serif'
   ctx.fillStyle = '#bbb'
@@ -184,31 +206,22 @@ function drawReady(): void {
   drawButton('start', 'Start', viewWidth / 2, viewHeight / 2 + 88, 160, 44)
 }
 
-function drawPlay(snap: SessionSnapshot): void {
-  const pad = 28
-  drawHud(snap, pad)
-
-  const upcoming = session ? nextPendingNote(session) : null
+function drawFightScene(snap: SessionSnapshot): void {
+  if (!session) return
+  fightInfo = drawFightView(ctx, fightView, session, snap, viewWidth, viewHeight)
+  drawHud(ctx, snap, viewWidth, viewHeight)
   ctx.fillStyle = '#fff'
-  ctx.font = '600 72px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText(upcoming ? upcoming.lane : '·', viewWidth / 2, viewHeight / 2 - 8)
-
-  ctx.font = '16px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#bbb'
-  if (upcoming) {
-    const wait = Math.max(0, upcoming.time - snap.time)
-    ctx.fillText(`next ${upcoming.lane} in ${wait.toFixed(2)}s`, viewWidth / 2, viewHeight / 2 + 48)
-  } else {
-    ctx.fillText('chart clear', viewWidth / 2, viewHeight / 2 + 48)
-  }
-
-  ctx.fillStyle = judgmentColor(snap.lastJudgment)
-  ctx.font = '600 20px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText(judgmentLabel(snap), viewWidth / 2, viewHeight / 2 + 84)
-
-  ctx.fillStyle = '#888'
-  ctx.font = '14px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('D   F   J   K', viewWidth / 2, viewHeight - 40)
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.font = '600 18px ui-sans-serif, system-ui, sans-serif'
+  ctx.fillText('HALLWAY', viewWidth / 2, 28)
+  canvas.dataset.zoom = fightInfo.zoom.toFixed(3)
+  canvas.dataset.shake = fightInfo.shake.toFixed(3)
+  canvas.dataset.cameraX = fightInfo.cameraX.toFixed(2)
+  canvas.dataset.playerX = fightInfo.playerWorldX.toFixed(2)
+  canvas.dataset.playerScreenX = fightInfo.playerScreenX.toFixed(2)
+  canvas.dataset.motion = fightInfo.playerMotion
+  canvas.dataset.cues = fightInfo.cues.map((cue) => `${cue.lane}:${cue.side}:${cue.strike}`).join(',')
 }
 
 function drawFail(snap: SessionSnapshot): void {
@@ -243,35 +256,6 @@ function drawWin(snap: SessionSnapshot): void {
   drawButton('return', 'Return', viewWidth / 2, viewHeight / 2 + 84, 160, 44)
 }
 
-function drawHud(snap: SessionSnapshot, pad: number): void {
-  const barW = Math.min(280, viewWidth - pad * 2)
-  const barH = 12
-  const x = pad
-  const y = 92
-
-  ctx.fillStyle = '#333'
-  ctx.fillRect(x, y, barW, barH)
-  ctx.fillStyle = '#fff'
-  ctx.fillRect(x, y, barW * (snap.hp / Math.max(1, snap.maxHp)), barH)
-
-  ctx.textAlign = 'left'
-  ctx.fillStyle = '#eee'
-  ctx.font = '14px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText(`HP ${snap.hp}/${snap.maxHp}`, x, y + 28)
-  ctx.fillText(`Combo ${snap.combo}`, x, y + 48)
-
-  ctx.textAlign = 'right'
-  ctx.fillText(`${Math.round(snap.progress * 100)}%`, viewWidth - pad, y + 8)
-  ctx.fillText(`${snap.hits} hit  ${snap.misses + snap.wrongs} miss`, viewWidth - pad, y + 28)
-
-  const progW = viewWidth - pad * 2
-  ctx.fillStyle = '#333'
-  ctx.fillRect(pad, viewHeight - 18, progW, 6)
-  ctx.fillStyle = '#fff'
-  ctx.fillRect(pad, viewHeight - 18, progW * snap.progress, 6)
-  ctx.textAlign = 'center'
-}
-
 function drawButton(
   id: ButtonHit['id'],
   label: string,
@@ -291,19 +275,6 @@ function drawButton(
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(label, cx, cy)
-}
-
-function judgmentLabel(snap: SessionSnapshot): string {
-  if (snap.lastJudgment === 'hit') return `HIT ${snap.lastLane ?? ''}`.trim()
-  if (snap.lastJudgment === 'miss') return `MISS ${snap.lastLane ?? ''}`.trim()
-  if (snap.lastJudgment === 'wrong') return `WRONG ${snap.lastLane ?? ''}`.trim()
-  return ' '
-}
-
-function judgmentColor(kind: SessionSnapshot['lastJudgment']): string {
-  if (kind === 'hit') return '#fff'
-  if (kind === 'miss' || kind === 'wrong') return '#888'
-  return '#000'
 }
 
 function frame(time: number): void {
@@ -353,6 +324,8 @@ async function startPlay(): Promise<void> {
   try {
     stopPlayback()
     session = createSession(pregenerated.chart)
+    resetFightView(fightView)
+    fightInfo = null
     playback = await playEncodedSong(songWav)
     setState('play')
     syncDataset(snapshot(session))
@@ -368,6 +341,8 @@ async function startPlay(): Promise<void> {
 function restartPlay(): void {
   if (!session || !songWav) return
   resetSession(session)
+  resetFightView(fightView)
+  fightInfo = null
   void (async () => {
     try {
       stopPlayback()
@@ -385,6 +360,8 @@ function restartPlay(): void {
 function returnToReady(): void {
   stopPlayback()
   session = null
+  resetFightView(fightView)
+  fightInfo = null
   setState('ready')
   syncDataset(null)
 }
@@ -399,6 +376,7 @@ function handleLanePress(lane: LaneId): void {
   if (state !== 'play' || !session) return
   pressLane(session, lane, songTime())
   const snap = snapshot(session)
+  updateFightView(fightView, session, snap, 0)
   syncDataset(snap)
   if (session.outcome === 'ko') {
     stopPlayback()
@@ -489,6 +467,7 @@ declare global {
       press: (lane: LaneId) => void
       restart: () => void
       returnToReady: () => void
+      render: () => FightRenderInfo | null
     }
   }
 }
@@ -502,4 +481,5 @@ window.hallwayDebug = {
   press: (lane) => handleLanePress(lane),
   restart: () => restartPlay(),
   returnToReady: () => returnToReady(),
+  render: () => fightInfo,
 }
