@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:session": "node --experimental-strip-types --no-warnings scripts/session-check.ts"
   },
   "devDependencies": {
     "typescript": "~7.1.2",
