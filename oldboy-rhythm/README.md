@@ -20,8 +20,8 @@ Output is `dist/`. `index.html` uses relative asset paths so the folder can late
 ## Layout
 
 - `index.html`, `src/main.ts` — boot, resize, game loop, state machine
-- `src/audio/` — decode and analysis (later)
-- `src/chart/` — chart generation (later)
+- `src/audio/analyze.ts` — decode, mono mix, onsets, BPM, energy
+- `src/chart/generate.ts` — DFJK chart and fight timeline
 - `src/game/` — session, input timing, health (later)
 - `src/render/` — hallway and fight drawing (later)
 - `src/ui/` — menu, drop zone, ready, fail, victory (later)
