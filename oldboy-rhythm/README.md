@@ -1,0 +1,27 @@
+# HALLWAY
+
+Black-and-white browser rhythm game. Vite, TypeScript, and Canvas 2D. No game engine.
+
+## Local run
+
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```
+
+Output is `dist/`. `index.html` uses relative asset paths so the folder can later sit at an itch.io HTML5 zip root.
+
+## Layout
+
+- `index.html`, `src/main.ts` — boot, resize, game loop, state machine
+- `src/audio/` — decode and analysis (later)
+- `src/chart/` — chart generation (later)
+- `src/game/` — session, input timing, health (later)
+- `src/render/` — hallway and fight drawing (later)
+- `src/ui/` — menu, drop zone, ready, fail, victory (later)
