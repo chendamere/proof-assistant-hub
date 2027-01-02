@@ -10,6 +10,26 @@ let sharedContext: AudioContext | null = null
 let currentSource: AudioBufferSourceNode | null = null
 let gainNode: GainNode | null = null
 let currentVolume = 0.85
+const RESUME_TIMEOUT_MS = 4000
+const DECODE_TIMEOUT_MS = 15000
+
+function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(message))
+    }, ms)
+    promise.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error: unknown) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
+  })
+}
 
 function getAudioContext(): AudioContext {
   if (!sharedContext || sharedContext.state === 'closed') {
@@ -28,12 +48,23 @@ export function setSongVolume(volume: number): void {
 export async function playEncodedSong(data: ArrayBuffer, volume = currentVolume): Promise<SongPlayback> {
   const context = getAudioContext()
   if (context.state === 'suspended') {
-    await context.resume()
+    try {
+      await withTimeout(context.resume(), RESUME_TIMEOUT_MS, 'Audio output did not start')
+    } catch (error) {
+      const resumed = context.state as AudioContextState
+      if (resumed !== 'running') {
+        throw error instanceof Error ? error : new Error('Audio output did not start')
+      }
+    }
   }
 
   stopCurrentSource()
   setSongVolume(volume)
-  const buffer = await context.decodeAudioData(data.slice(0))
+  const buffer = await withTimeout(
+    context.decodeAudioData(data.slice(0)),
+    DECODE_TIMEOUT_MS,
+    'Audio decoding timed out',
+  )
   const source = context.createBufferSource()
   source.buffer = buffer
   source.connect(ensureGain(context))

@@ -265,8 +265,13 @@ function applySettings(next: PlayerSettings): void {
 }
 
 async function prepareDemo(): Promise<void> {
-  const demo = createDemoBeat()
-  await prepareAudio(demo.wav, 'Demo beat')
+  try {
+    const demo = createDemoBeat()
+    await prepareAudio(demo.wav, 'Demo beat')
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Could not prepare the demo beat'
+    showMenu(message)
+  }
 }
 
 async function prepareDroppedFile(file: File): Promise<void> {
@@ -288,7 +293,11 @@ async function prepareAudio(data: ArrayBuffer, title: string): Promise<void> {
   try {
     overlay.setLoadingStatus('Analyzing beats and estimating BPM')
     await nextFrame()
-    const analysis = await analyzeAudio(data.slice(0))
+    const analysis = await withTimeout(
+      analyzeAudio(data.slice(0)),
+      45000,
+      'Analysis timed out',
+    )
     overlay.setLoadingStatus('Pregenerating chart and fight timeline')
     await nextFrame()
     const chart = generateChart(analysis)
@@ -457,7 +466,32 @@ function onFilePicked(): void {
 
 function nextFrame(): Promise<void> {
   return new Promise((resolve) => {
-    requestAnimationFrame(() => resolve())
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      resolve()
+    }
+    requestAnimationFrame(() => finish())
+    setTimeout(finish, 50)
+  })
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(message))
+    }, ms)
+    promise.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error: unknown) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
   })
 }
 
