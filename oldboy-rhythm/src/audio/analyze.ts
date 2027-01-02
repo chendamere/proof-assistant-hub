@@ -45,14 +45,49 @@ const DEFAULT_BPM = 120
 const MIN_BPM = 70
 const MAX_BPM = 180
 const ONSET_WAIT_SEC = 0.075
+const DECODE_TIMEOUT_MS = 15000
 
-let sharedContext: AudioContext | null = null
+function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(message))
+    }, ms)
+    promise.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error: unknown) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
+  })
+}
 
-function getAudioContext(): AudioContext {
-  if (!sharedContext || sharedContext.state === 'closed') {
-    sharedContext = new AudioContext()
-  }
-  return sharedContext
+function decodeAudioData(context: BaseAudioContext, data: ArrayBuffer): Promise<AudioBuffer> {
+  const copy = data.slice(0)
+  return new Promise<AudioBuffer>((resolve, reject) => {
+    let settled = false
+    const succeed = (buffer: AudioBuffer) => {
+      if (settled) return
+      settled = true
+      resolve(buffer)
+    }
+    const fail = (error: unknown) => {
+      if (settled) return
+      settled = true
+      reject(error instanceof Error ? error : new Error('Unable to decode audio data'))
+    }
+    try {
+      const maybePromise = context.decodeAudioData(copy, succeed, fail)
+      if (maybePromise && typeof maybePromise.then === 'function') {
+        maybePromise.then(succeed, fail)
+      }
+    } catch (error) {
+      fail(error)
+    }
+  })
 }
 
 export function mixToMono(buffer: AudioBuffer): Float32Array {
@@ -73,12 +108,21 @@ export function mixToMono(buffer: AudioBuffer): Float32Array {
 }
 
 export async function decodeToMono(data: ArrayBuffer): Promise<DecodedMono> {
-  const context = getAudioContext()
-  if (context.state === 'suspended') {
-    await context.resume()
+  if (data.byteLength < 16) {
+    throw new Error('That audio file is empty')
   }
-  const copy = data.slice(0)
-  const buffer = await context.decodeAudioData(copy)
+  // Decode offline so analysis never waits on AudioContext.resume().
+  // A live context can stay suspended, and resume() may never settle, which
+  // left the analyzing screen up with no error.
+  const context = new OfflineAudioContext(1, 1, 44100)
+  const buffer = await withTimeout(
+    decodeAudioData(context, data),
+    DECODE_TIMEOUT_MS,
+    'Audio decoding timed out',
+  )
+  if (!buffer || buffer.length === 0 || buffer.sampleRate <= 0) {
+    throw new Error('Unable to decode audio data')
+  }
   return {
     samples: mixToMono(buffer),
     sampleRate: buffer.sampleRate,
