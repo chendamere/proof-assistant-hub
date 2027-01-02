@@ -1,12 +1,11 @@
 import './style.css'
-import { createDemoBeat } from './audio/analyze.ts'
-import { pregenerateFromEncodedAudio, type LaneId, type PregeneratedSession } from './chart/generate.ts'
-import { playEncodedSong, stopSongPlayback, type SongPlayback } from './game/playback.ts'
+import { analyzeAudio, createDemoBeat } from './audio/analyze.ts'
+import { generateChart, type LaneId, type PregeneratedSession } from './chart/generate.ts'
+import { playEncodedSong, setSongVolume, stopSongPlayback, type SongPlayback } from './game/playback.ts'
 import {
   createSession,
   laneForKey,
   pressLane,
-  resetSession,
   snapshot,
   tickSession,
   type PlaySession,
@@ -21,8 +20,16 @@ import {
   type FightRenderInfo,
 } from './render/fight.ts'
 import { drawHud } from './render/hud.ts'
+import { firstAudioFile, readLocalAudio } from './ui/drop.ts'
+import { Overlay } from './ui/overlay.ts'
+import {
+  gameplayFromSettings,
+  loadSettings,
+  saveSettings,
+  type PlayerSettings,
+} from './ui/settings.ts'
 
-/** Player-flow states from the HALLWAY plan. Later work fills in each screen. */
+/** Player-flow states from the HALLWAY plan. */
 export type GameState =
   | 'boot'
   | 'menu'
@@ -32,19 +39,12 @@ export type GameState =
   | 'play'
   | 'win'
   | 'fail'
+  | 'settings'
 
 export interface ReadySummary {
   songLength: number
   estimatedBpm: number
   noteCount: number
-}
-
-interface ButtonHit {
-  id: 'start' | 'restart' | 'return'
-  x: number
-  y: number
-  w: number
-  h: number
 }
 
 const canvasEl = document.querySelector<HTMLCanvasElement>('#game')
@@ -59,20 +59,50 @@ if (!context) {
 }
 const ctx: CanvasRenderingContext2D = context
 
+const uiRoot = document.querySelector<HTMLElement>('#ui')
+if (!uiRoot) {
+  throw new Error('Missing #ui overlay')
+}
+
+const fileInputEl = document.querySelector<HTMLInputElement>('#audio-file')
+if (!fileInputEl) {
+  throw new Error('Missing #audio-file input')
+}
+const fileInput: HTMLInputElement = fileInputEl
+
 let state: GameState = 'boot'
 let lastTime = 0
 let viewWidth = 0
 let viewHeight = 0
-let statusLine = 'analyzing demo beat'
 let readySummary: ReadySummary | null = null
 let pregenerated: PregeneratedSession | null = null
 let songWav: ArrayBuffer | null = null
+let songTitle = 'Demo beat'
 let session: PlaySession | null = null
 let playback: SongPlayback | null = null
-let buttons: ButtonHit[] = []
 let starting = false
+let settings: PlayerSettings = loadSettings()
+let settingsReturn: 'menu' | 'ready' = 'menu'
 const fightView = createFightView()
 let fightInfo: FightRenderInfo | null = null
+
+const overlay = new Overlay(uiRoot, settings, {
+  playDemo: () => {
+    void prepareDemo()
+  },
+  pickFile: () => fileInput.click(),
+  openSettings: () => openSettings(),
+  closeSettings: () => closeSettings(),
+  startPlay: () => {
+    void startPlay()
+  },
+  backToMenu: () => returnToMenu(),
+  restart: () => restartPlay(),
+  settingsChanged: (next) => applySettings(next),
+  dropFile: (file) => {
+    void prepareDroppedFile(file)
+  },
+})
 
 function setState(next: GameState): void {
   state = next
@@ -92,11 +122,14 @@ function resize(): void {
 
 function songTime(): number {
   if (!playback) return session?.time ?? 0
-  return playback.now()
+  return playback.now() - settings.offsetMs / 1000
 }
 
 function syncDataset(snap: SessionSnapshot | null): void {
   canvas.dataset.state = state
+  canvas.dataset.difficulty = settings.difficulty
+  canvas.dataset.offsetMs = String(settings.offsetMs)
+  canvas.dataset.songVolume = settings.volume.toFixed(2)
   if (!snap) {
     delete canvas.dataset.hp
     delete canvas.dataset.combo
@@ -141,69 +174,25 @@ function update(dt: number): void {
   if (session.outcome === 'ko') {
     stopPlayback()
     setState('fail')
+    overlay.showFail(snapshot(session))
     updateFightView(fightView, session, snapshot(session), 0)
     return
   }
   if (session.outcome === 'won') {
     stopPlayback()
     setState('win')
+    overlay.showWin(snapshot(session))
     updateFightView(fightView, session, snapshot(session), 0)
   }
 }
 
 function draw(): void {
-  buttons = []
   ctx.fillStyle = '#000'
   ctx.fillRect(0, 0, viewWidth, viewHeight)
 
-  if (state === 'ready') {
-    ctx.fillStyle = '#fff'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    ctx.font = '600 42px ui-sans-serif, system-ui, sans-serif'
-    ctx.fillText('HALLWAY', viewWidth / 2, 56)
-    drawReady()
-    return
-  }
   if ((state === 'play' || state === 'fail' || state === 'win') && session) {
     drawFightScene(snapshot(session))
-    if (state === 'fail') drawFail(snapshot(session))
-    if (state === 'win') drawWin(snapshot(session))
-    return
   }
-
-  ctx.fillStyle = '#fff'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.font = '600 42px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('HALLWAY', viewWidth / 2, 56)
-
-  ctx.font = '14px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#bbb'
-  ctx.fillText(state, viewWidth / 2, viewHeight / 2)
-  ctx.font = '16px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#eee'
-  ctx.fillText(statusLine, viewWidth / 2, viewHeight / 2 + 28)
-}
-
-function drawReady(): void {
-  ctx.font = '14px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#bbb'
-  ctx.fillText('ready', viewWidth / 2, viewHeight / 2 - 28)
-
-  ctx.font = '16px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#eee'
-  if (readySummary) {
-    const lengthLabel = `${readySummary.songLength.toFixed(2)}s`
-    const bpmLabel = `${readySummary.estimatedBpm.toFixed(1)} BPM`
-    const noteLabel = `${readySummary.noteCount} notes`
-    ctx.fillText(`${lengthLabel}  ·  ${bpmLabel}  ·  ${noteLabel}`, viewWidth / 2, viewHeight / 2)
-  }
-
-  ctx.fillStyle = '#ccc'
-  ctx.font = '15px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('Press Enter or click Start  ·  hit notes with D F J K', viewWidth / 2, viewHeight / 2 + 36)
-  drawButton('start', 'Start', viewWidth / 2, viewHeight / 2 + 88, 160, 44)
 }
 
 function drawFightScene(snap: SessionSnapshot): void {
@@ -224,59 +213,6 @@ function drawFightScene(snap: SessionSnapshot): void {
   canvas.dataset.cues = fightInfo.cues.map((cue) => `${cue.lane}:${cue.side}:${cue.strike}`).join(',')
 }
 
-function drawFail(snap: SessionSnapshot): void {
-  ctx.fillStyle = '#fff'
-  ctx.font = '600 36px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('KO', viewWidth / 2, viewHeight / 2 - 48)
-
-  ctx.font = '16px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#ccc'
-  ctx.fillText(`HP 0  ·  ${snap.hits} hits  ·  ${snap.misses + snap.wrongs} misses`, viewWidth / 2, viewHeight / 2 - 8)
-  ctx.fillStyle = '#999'
-  ctx.fillText('R Restart    Esc Return', viewWidth / 2, viewHeight / 2 + 24)
-
-  drawButton('restart', 'Restart', viewWidth / 2 - 100, viewHeight / 2 + 84, 160, 44)
-  drawButton('return', 'Return', viewWidth / 2 + 100, viewHeight / 2 + 84, 160, 44)
-}
-
-function drawWin(snap: SessionSnapshot): void {
-  ctx.fillStyle = '#fff'
-  ctx.font = '600 36px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('Victory', viewWidth / 2, viewHeight / 2 - 48)
-
-  ctx.font = '16px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillStyle = '#ccc'
-  ctx.fillText(
-    `HP ${snap.hp}/${snap.maxHp}  ·  ${snap.hits} hits  ·  combo ${snap.maxCombo}`,
-    viewWidth / 2,
-    viewHeight / 2 - 8,
-  )
-  ctx.fillStyle = '#999'
-  ctx.fillText('Esc or Enter to Return', viewWidth / 2, viewHeight / 2 + 24)
-  drawButton('return', 'Return', viewWidth / 2, viewHeight / 2 + 84, 160, 44)
-}
-
-function drawButton(
-  id: ButtonHit['id'],
-  label: string,
-  cx: number,
-  cy: number,
-  w: number,
-  h: number,
-): void {
-  const x = cx - w / 2
-  const y = cy - h / 2
-  buttons.push({ id, x, y, w, h })
-  ctx.strokeStyle = '#fff'
-  ctx.lineWidth = 2
-  ctx.strokeRect(x, y, w, h)
-  ctx.fillStyle = '#fff'
-  ctx.font = '600 16px ui-sans-serif, system-ui, sans-serif'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(label, cx, cy)
-}
-
 function frame(time: number): void {
   const dt = lastTime === 0 ? 0 : (time - lastTime) / 1000
   lastTime = time
@@ -285,35 +221,111 @@ function frame(time: number): void {
   requestAnimationFrame(frame)
 }
 
-async function runPregen(): Promise<void> {
-  setState('analyze')
-  statusLine = 'decoding and charting demo beat'
+function showMenu(error = ''): void {
+  stopPlayback()
+  session = null
+  resetFightView(fightView)
+  fightInfo = null
+  setState('menu')
+  overlay.showMenu(error)
+  syncDataset(null)
+}
+
+function openSettings(): void {
+  settingsReturn = state === 'ready' ? 'ready' : 'menu'
+  setState('settings')
+  overlay.setSettings(settings)
+  overlay.showSettings()
+}
+
+function closeSettings(): void {
+  if (settingsReturn === 'ready' && readySummary && pregenerated) {
+    setState('ready')
+    overlay.showReady(
+      {
+        title: songTitle,
+        songLength: readySummary.songLength,
+        estimatedBpm: readySummary.estimatedBpm,
+        noteCount: readySummary.noteCount,
+      },
+      settings,
+    )
+    return
+  }
+  showMenu()
+}
+
+function applySettings(next: PlayerSettings): void {
+  settings = next
+  saveSettings(settings)
+  setSongVolume(settings.volume)
+  canvas.dataset.difficulty = settings.difficulty
+  canvas.dataset.offsetMs = String(settings.offsetMs)
+  canvas.dataset.songVolume = settings.volume.toFixed(2)
+}
+
+async function prepareDemo(): Promise<void> {
+  const demo = createDemoBeat()
+  await prepareAudio(demo.wav, 'Demo beat')
+}
+
+async function prepareDroppedFile(file: File): Promise<void> {
   try {
-    const demo = createDemoBeat()
-    songWav = demo.wav
-    const generated = await pregenerateFromEncodedAudio(demo.wav.slice(0))
-    pregenerated = generated
+    setState('drop')
+    overlay.showLoading('Reading local audio')
+    const local = await readLocalAudio(file)
+    await prepareAudio(local.data, local.name)
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Could not read that file'
+    showMenu(message)
+  }
+}
+
+async function prepareAudio(data: ArrayBuffer, title: string): Promise<void> {
+  setState('analyze')
+  overlay.showLoading('Decoding audio')
+  await nextFrame()
+  try {
+    overlay.setLoadingStatus('Analyzing beats and estimating BPM')
+    await nextFrame()
+    const analysis = await analyzeAudio(data.slice(0))
+    overlay.setLoadingStatus('Pregenerating chart and fight timeline')
+    await nextFrame()
+    const chart = generateChart(analysis)
+    songWav = data.slice(0)
+    songTitle = title
+    pregenerated = { analysis, chart }
     readySummary = {
-      songLength: generated.chart.songLength,
-      estimatedBpm: generated.chart.estimatedBpm,
-      noteCount: generated.chart.noteCount,
+      songLength: chart.songLength,
+      estimatedBpm: chart.estimatedBpm,
+      noteCount: chart.noteCount,
     }
-    statusLine = 'chart ready'
     setState('ready')
     canvas.dataset.songLength = readySummary.songLength.toFixed(3)
     canvas.dataset.estimatedBpm = readySummary.estimatedBpm.toFixed(1)
     canvas.dataset.noteCount = String(readySummary.noteCount)
-    canvas.dataset.fightCount = String(generated.chart.fight.length)
-    canvas.dataset.onsetCount = String(generated.analysis.onsets.length)
+    canvas.dataset.fightCount = String(chart.fight.length)
+    canvas.dataset.onsetCount = String(analysis.onsets.length)
+    canvas.dataset.songName = title
+    overlay.showReady(
+      {
+        title,
+        songLength: readySummary.songLength,
+        estimatedBpm: readySummary.estimatedBpm,
+        noteCount: readySummary.noteCount,
+      },
+      settings,
+    )
     console.info('HALLWAY pregen', {
       ...readySummary,
-      fightEvents: generated.chart.fight.length,
-      onsets: generated.analysis.onsets.length,
-      demoBpm: demo.bpm,
+      fightEvents: chart.fight.length,
+      onsets: analysis.onsets.length,
+      title,
     })
   } catch (error) {
-    statusLine = error instanceof Error ? error.message : 'analysis failed'
+    const message = error instanceof Error ? error.message : 'analysis failed'
     console.error(error)
+    showMenu(message)
   }
 }
 
@@ -323,47 +335,53 @@ async function startPlay(): Promise<void> {
   starting = true
   try {
     stopPlayback()
-    session = createSession(pregenerated.chart)
+    session = createSession(pregenerated.chart, gameplayFromSettings(settings))
     resetFightView(fightView)
     fightInfo = null
-    playback = await playEncodedSong(songWav)
+    playback = await playEncodedSong(songWav, settings.volume)
+    overlay.hide()
     setState('play')
     syncDataset(snapshot(session))
   } catch (error) {
-    statusLine = error instanceof Error ? error.message : 'playback failed'
     console.error(error)
     setState('ready')
+    if (readySummary) {
+      overlay.showReady(
+        {
+          title: songTitle,
+          songLength: readySummary.songLength,
+          estimatedBpm: readySummary.estimatedBpm,
+          noteCount: readySummary.noteCount,
+        },
+        settings,
+      )
+    }
   } finally {
     starting = false
   }
 }
 
 function restartPlay(): void {
-  if (!session || !songWav) return
-  resetSession(session)
+  if (!pregenerated || !songWav) return
   resetFightView(fightView)
   fightInfo = null
   void (async () => {
     try {
       stopPlayback()
-      playback = await playEncodedSong(songWav as ArrayBuffer)
+      session = createSession(pregenerated.chart, gameplayFromSettings(settings))
+      playback = await playEncodedSong(songWav as ArrayBuffer, settings.volume)
+      overlay.hide()
       setState('play')
       syncDataset(snapshot(session as PlaySession))
     } catch (error) {
-      statusLine = error instanceof Error ? error.message : 'playback failed'
       console.error(error)
-      setState('ready')
+      returnToMenu()
     }
   })()
 }
 
-function returnToReady(): void {
-  stopPlayback()
-  session = null
-  resetFightView(fightView)
-  fightInfo = null
-  setState('ready')
-  syncDataset(null)
+function returnToMenu(): void {
+  showMenu()
 }
 
 function stopPlayback(): void {
@@ -381,6 +399,7 @@ function handleLanePress(lane: LaneId): void {
   if (session.outcome === 'ko') {
     stopPlayback()
     setState('fail')
+    overlay.showFail(snap)
   }
 }
 
@@ -388,9 +407,17 @@ function onKeyDown(event: KeyboardEvent): void {
   if (event.repeat) return
   const key = event.key
 
+  if (state === 'settings') return
+
   if (state === 'ready' && (key === 'Enter' || key === ' ')) {
     event.preventDefault()
     void startPlay()
+    return
+  }
+
+  if (state === 'ready' && key === 'Escape') {
+    event.preventDefault()
+    returnToMenu()
     return
   }
 
@@ -411,39 +438,38 @@ function onKeyDown(event: KeyboardEvent): void {
     }
     if (key === 'Escape') {
       event.preventDefault()
-      returnToReady()
+      returnToMenu()
     }
     return
   }
 
   if (state === 'win' && (key === 'Escape' || key === 'Enter' || key === ' ')) {
     event.preventDefault()
-    returnToReady()
+    returnToMenu()
   }
 }
 
-function onPointerDown(event: PointerEvent): void {
-  const rect = canvas.getBoundingClientRect()
-  const x = event.clientX - rect.left
-  const y = event.clientY - rect.top
-  const hit = buttons.find((button) => x >= button.x && x <= button.x + button.w && y >= button.y && y <= button.y + button.h)
-  if (!hit) {
-    if (state === 'ready') void startPlay()
-    return
-  }
-  if (hit.id === 'start') void startPlay()
-  if (hit.id === 'restart') restartPlay()
-  if (hit.id === 'return') returnToReady()
+function onFilePicked(): void {
+  const file = firstAudioFile(fileInput.files)
+  fileInput.value = ''
+  if (file) void prepareDroppedFile(file)
+}
+
+function nextFrame(): Promise<void> {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => resolve())
+  })
 }
 
 function boot(): void {
   resize()
+  applySettings(settings)
   window.addEventListener('resize', resize)
   window.addEventListener('keydown', onKeyDown)
-  canvas.addEventListener('pointerdown', onPointerDown)
+  fileInput.addEventListener('change', onFilePicked)
   setState('menu')
+  overlay.showMenu()
   requestAnimationFrame(frame)
-  void runPregen()
 }
 
 boot()
@@ -467,6 +493,10 @@ declare global {
       press: (lane: LaneId) => void
       restart: () => void
       returnToReady: () => void
+      returnToMenu: () => void
+      playDemo: () => Promise<void>
+      dropFile: (file: File) => Promise<void>
+      settings: () => PlayerSettings
       render: () => FightRenderInfo | null
     }
   }
@@ -480,6 +510,30 @@ window.hallwayDebug = {
   start: () => startPlay(),
   press: (lane) => handleLanePress(lane),
   restart: () => restartPlay(),
-  returnToReady: () => returnToReady(),
+  returnToReady: () => {
+    if (readySummary && pregenerated) {
+      stopPlayback()
+      session = null
+      resetFightView(fightView)
+      fightInfo = null
+      setState('ready')
+      overlay.showReady(
+        {
+          title: songTitle,
+          songLength: readySummary.songLength,
+          estimatedBpm: readySummary.estimatedBpm,
+          noteCount: readySummary.noteCount,
+        },
+        settings,
+      )
+      syncDataset(null)
+    } else {
+      returnToMenu()
+    }
+  },
+  returnToMenu: () => returnToMenu(),
+  playDemo: () => prepareDemo(),
+  dropFile: (file) => prepareDroppedFile(file),
+  settings: () => settings,
   render: () => fightInfo,
 }

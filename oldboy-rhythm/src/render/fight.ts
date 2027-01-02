@@ -194,7 +194,7 @@ export function drawFightView(
   for (const note of session.notes) {
     const event = session.chart.fight[note.index]
     if (!event) continue
-    drawEnemy(ctx, view, note, event, time, playerWorldX, cameraX, layout, cues)
+    drawEnemy(ctx, view, note, event, time, playerWorldX, cameraX, layout, cues, session.config.keys[event.lane])
   }
 
   const playerPose = poseForPlayer(view, time)
@@ -240,6 +240,7 @@ function drawEnemy(
   cameraX: number,
   layout: HallwayLayout,
   cues: FightCue[],
+  keyLabel: string,
 ): void {
   const after = view.aftermath.get(note.index)
   const sideSign = event.side === 'left' ? -1 : 1
@@ -307,7 +308,7 @@ function drawEnemy(
     color: '#ececec',
     scale: 1.08,
   })
-  drawGlyph(ctx, event.lane, event.strike, screenX, figureHeadY(layout.floorY, pose, 1.08))
+  drawGlyph(ctx, keyLabel, event.strike, screenX, figureHeadY(layout.floorY, pose, 1.08))
   cues.push({
     noteIndex: note.index,
     lane: event.lane,
@@ -320,7 +321,7 @@ function drawEnemy(
 
 function drawGlyph(
   ctx: CanvasRenderingContext2D,
-  lane: LaneId,
+  label: string,
   strike: StrikeHeight,
   x: number,
   headY: number,
@@ -336,7 +337,7 @@ function drawGlyph(
   ctx.font = '700 13px ui-sans-serif, system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText(lane, x, y + 0.5)
+  ctx.fillText(label.length === 1 ? label.toUpperCase() : label, x, y + 0.5)
   ctx.restore()
 }
 
@@ -357,8 +358,9 @@ function drawKeyPrompt(
     const x = playerScreenX - 36 + index * 24
     const y = floorY + 22
     const active = upcoming?.lane === lane && upcoming.time - snap.time < 0.55
+    const label = session.config.keys[lane]
     ctx.fillStyle = active ? '#fff' : '#777'
-    ctx.fillText(lane, x, y)
+    ctx.fillText(label.length === 1 ? label.toUpperCase() : label, x, y)
   })
   ctx.restore()
 }

@@ -1,6 +1,8 @@
 :root {
   color-scheme: dark;
   background: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
@@ -17,4 +19,239 @@ body {
   width: 100vw;
   height: 100vh;
   background: #000;
+}
+
+#audio-file {
+  display: none;
+}
+
+.ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #000;
+  z-index: 2;
+}
+
+.ui[hidden] {
+  display: none;
+}
+
+.ui-end {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.ui.drop-active .dropzone,
+.ui.drop-active {
+  outline: 2px solid #fff;
+  outline-offset: -10px;
+}
+
+.panel {
+  width: min(560px, 100%);
+  text-align: center;
+}
+
+.panel.wide {
+  width: min(640px, 100%);
+}
+
+.panel.compact {
+  width: min(420px, 100%);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(40px, 8vw, 64px);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cfcfcf;
+}
+
+.lede,
+.meta,
+.hint,
+.status,
+.song-title,
+.error {
+  margin: 0 0 16px;
+  color: #d0d0d0;
+  line-height: 1.45;
+}
+
+.song-title {
+  color: #fff;
+  font-size: 18px;
+}
+
+.hint,
+.meta {
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+.error {
+  min-height: 1.2em;
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+button {
+  appearance: none;
+  border: 2px solid #fff;
+  background: #fff;
+  color: #000;
+  min-width: 132px;
+  min-height: 44px;
+  padding: 0 16px;
+  font: 650 15px ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: #fff;
+}
+
+button.small {
+  min-width: 0;
+  min-height: 36px;
+  margin-top: 10px;
+}
+
+.dropzone {
+  border: 1px dashed #888;
+  padding: 18px 16px;
+  display: grid;
+  gap: 6px;
+  cursor: pointer;
+  color: #ddd;
+}
+
+.dropzone span {
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.stats div {
+  border: 1px solid #444;
+  padding: 12px 8px;
+}
+
+.stats dt {
+  color: #9a9a9a;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stats dd {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+
+section {
+  margin: 0 0 22px;
+}
+
+.choices,
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keys {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.choice,
+.keybind {
+  min-width: 0;
+  background: transparent;
+  color: #fff;
+  display: grid;
+  gap: 4px;
+  padding: 10px 8px;
+}
+
+.choice.active,
+.keybind.listening {
+  background: #fff;
+  color: #000;
+}
+
+.choice span,
+.keybind span {
+  font-size: 12px;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.slider input {
+  width: 100%;
+}
+
+.loader {
+  width: 42px;
+  height: 42px;
+  margin: 8px auto 16px;
+  border: 3px solid #333;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats,
+  .choices,
+  .keys {
+    grid-template-columns: 1fr 1fr;
+  }
 }
